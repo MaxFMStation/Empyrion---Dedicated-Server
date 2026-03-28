@@ -1,0 +1,82 @@
+[00:42:16.493] ========================================
+[00:42:16.493] MicroWarpLogger v1.0.0 - Session Start
+[00:42:16.493] Session ID: 9e96ea9b
+[00:42:16.493] Timestamp: 2026-03-10 00:42:16
+[00:42:16.493] Log File: F:\SteamLibrary\steamapps\common\Empyrion - Dedicated Server\PlayfieldServer\Logs\MicroWarp_LOG-20260310-0042-9e96ea9b.txt
+[00:42:16.493] ========================================
+[00:42:16.493] [MicroWarp] [NETWORK:EVENT] NetPackageRequestMicroWarp received: PlayerID=1080, ShipID=17159, BookmarkCoords=(1252.11, 7780.08, -9254.27)
+[00:42:16.510] [MicroWarp] [REQUEST:EVENT] HandleMicroWarpRequest received: PlayerID=1080, ShipID=17159, BookmarkCoords=(1252.11, 7780.08, -9254.27), IsPlanetTarget=True
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Check 1: Playfield DenyMicroWarp restriction
+[00:42:16.535] [MicroWarp] [VALIDATION:EVENT] Check 1 PASSED
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Check 2: Entity validation (player/ship found)
+[00:42:16.535] [MicroWarp] [VALIDATION:EVENT] Check 2 PASSED
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Check 2.1: Player spawned state
+[00:42:16.535] [MicroWarp] [VALIDATION:EVENT] Check 2.1 PASSED
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Check 2.2: Player piloting state
+[00:42:16.535] [MicroWarp] [VALIDATION:EVENT] Check 2.2 PASSED
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Check 2.3: Warp drive and fuel item
+[00:42:16.535] [MicroWarp] [VALIDATION:EVENT] Check 2.3 PASSED
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Check 2.3.1: MicroWarp configuration check
+[00:42:16.535] [MicroWarp] [VALIDATION:EVENT] Check 2.3.1 PASSED
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Check 2.3.2: Planet already-near check
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Target planet: Akua Moon, ship dist=10760m, threshold=3656m
+[00:42:16.535] [MicroWarp] [VALIDATION:EVENT] Check 2.3.2 PASSED
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Check 2.4: Departure area obstruction
+[00:42:16.535] [MicroWarp] [VALIDATION:EVENT] Check 2.4 PASSED
+[00:42:16.535] [MicroWarp] [ASTEROID:MARKER] === ASTEROID FIELD CHECKS START (Physics Only) ===
+[00:42:16.535] [MicroWarp] [VALIDATION:INFO] Check 2.5.1: Player inside asteroid field (departure)
+[00:42:16.536] [MicroWarp] [PHYSICS:INFO] Ship position (world): (-1718.5, 4536.6, -2867.0)
+[00:42:16.536] [MicroWarp] [PHYSICS:INFO] Ship position (physics): (-1718.5, 4536.6, -2867.0), WorldOrigin: (0.0, 0.0, 0.0)
+[00:42:16.536] [MicroWarp] [PHYSICS:INFO] OverlapSphere at (-1718.5, 4536.6, -2867.0), radius=1,0m, layerMask=262144 (0x40000), results=0
+[00:42:16.536] [MicroWarp] [VALIDATION:EVENT] Check 2.5.1 PASSED
+[00:42:16.536] [MicroWarp] [VALIDATION:MARKER] === SERVER VALIDATION CHECKS START ===
+[00:42:16.536] [MicroWarp] [VALIDATION:INFO] Check 3: Max range (detector check)
+[00:42:16.537] [MicroWarp] [RANGE:INFO] Using fixed RangeKM from BlocksConfig: 20000m (RangeKMuseDetector=false)
+[00:42:16.537] [MicroWarp] [VALIDATION:EVENT] Check 3 PASSED
+[00:42:16.537] [MicroWarp] [VALIDATION:INFO] Check 4: Bookmark area obstruction
+[00:42:16.537] [MicroWarp] [VALIDATION:EVENT] Check 4 PASSED
+[00:42:16.537] [MicroWarp] [VALIDATION:INFO] Check 5: Calculate base offset
+[00:42:16.537] [MicroWarp] [VALIDATION:INFO] Bookmark area clear. Using CLOSE offset: 260,5m
+[00:42:16.537] [MicroWarp] [VALIDATION:EVENT] Check 5 PASSED
+[00:42:16.537] [MicroWarp] [VALIDATION:INFO] Check 6/7: Iterative arrival area check
+[00:42:16.537] [MicroWarp] [VALIDATION:INFO] Starting arrival checks near initial base target: (1152.32, 7671.12, -9039.69)
+[00:42:16.537] [MicroWarp] [VALIDATION:INFO] Arrival spot clear at (1152.32, 7671.12, -9039.69) after 1 attempts.
+[00:42:16.537] [MicroWarp] [VALIDATION:EVENT] Check 6/7 PASSED
+[00:42:16.537] [MicroWarp] [VALIDATION:INFO] Check 7.5.2: Target inside asteroid field (arrival)
+[00:42:16.537] [MicroWarp] [PHYSICS:INFO] Target position (world): (1152.3, 7671.1, -9039.7)
+[00:42:16.538] [MicroWarp] [PHYSICS:INFO] Target position (physics): (1152.3, 7671.1, -9039.7)
+[00:42:16.538] [MicroWarp] [PHYSICS:INFO] OverlapSphere at (1152.3, 7671.1, -9039.7), radius=150,0m, layerMask=262144 (0x40000), results=0
+[00:42:16.538] [MicroWarp] [VALIDATION:EVENT] Check 7.5.2 PASSED
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO] Check 7.5.3: Path intersects asteroid field
+[00:42:16.538] [MicroWarp] [PHYSICS:INFO] Raycast from (-1718.5, 4536.6, -2867.0) dir=(0.38, 0.42, -0.82) dist=7494,6m layerMask=262144 (0x40000) -> NO HIT
+[00:42:16.538] [MicroWarp] [VALIDATION:EVENT] Check 7.5.3 PASSED
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO] Check 7.5.4: Decorative obstacle fallback (far exit)
+[00:42:16.538] [MicroWarp] [VALIDATION:EVENT] Check 7.5.4 PASSED
+[00:42:16.538] [MicroWarp] [ASTEROID:MARKER] === ASTEROID FIELD CHECKS COMPLETE ===
+[00:42:16.538] [MicroWarp] [VALIDATION:EVENT] Check 8 PASSED
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO] Check 9: Path intersection check
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO] PathCheck START - Sector: (18999980, 1499996, 5000020)
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO]   startPos: (-1718.49, 4536.58, -2866.99), endPos: (1152.32, 7671.12, -9039.69)
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO] Found 3 playfield(s) in sector to check
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO] PathCheck END - Obstruction result: False
+[00:42:16.538] [MicroWarp] [VALIDATION:EVENT] Check 9 PASSED
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO] Check 10: Minimum distance to bookmark
+[00:42:16.538] [MicroWarp] [VALIDATION:EVENT] Check 10 PASSED
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO] Check 11: Minimum speed
+[00:42:16.538] [MicroWarp] [VALIDATION:EVENT] Check 11 PASSED
+[00:42:16.538] [MicroWarp] [VALIDATION:INFO] Check 12: Fuel, passenger, timeout checks
+[00:42:16.540] [MicroWarp] [COST:INFO] Distance: 7495m (7,49km), CostPerKM: 1, Multiplier: 1,00x, Crystals: 8 (regular: 8)
+[00:42:16.540] [MicroWarp] [VALIDATION:EVENT] Check 12 PASSED
+[00:42:16.540] [MicroWarp] [VALIDATION:INFO] Check 13: MicroWarp Cooldown
+[00:42:16.540] [MicroWarp] [VALIDATION:EVENT] Check 13 PASSED
+[00:42:16.540] [MicroWarp] [VALIDATION:MARKER] === ALL CHECKS PASSED ===
+[00:42:16.540] [MicroWarp] [JUMP:EVENT] Initiating jump sequence for Ship 17159
+[00:42:16.541] [MicroWarp] [NETWORK:INFO] Sent MicroWarpConfirm to Remote PlayerID=1080
+[00:42:16.541] [MicroWarp] [ExecuteMicroWarpServer called for ship 17159 (initiated by player 1080). Starting Coroutine...:EVENT] JUMP
+[00:42:16.543] [MicroWarp] [ExecuteMicroWarpLater coroutine started for ship 17159. Waiting for 3,5s...:EVENT] JUMP
+[00:42:20.001] [MicroWarp] [ExecuteMicroWarpLater wait finished for ship 17159. Finding entities...:EVENT] JUMP
+[00:42:20.001] [MicroWarp] [Attempting SetPosition/Rotation: Entity 17159, FinalTarget=(1159.79, 7644.76, -9052.34):EVENT] JUMP
+[00:42:20.001] [MicroWarp] [SetPosition/SetRotation CALLED for entity 17159.:EVENT] JUMP
+[00:42:20.001] [MicroWarp] [COOLDOWN:INFO] Recorded MicroWarp cooldown for ship 17159 at tick 2611308
+[00:42:20.001] [MicroWarp] [Calling Respawn(Teleport) for player 1080.:EVENT] JUMP
+[00:42:20.001] [MicroWarp] [Sent NetPackageMicroWarpComplete to initiator PlayerID=1080 regarding ship 17159.:EVENT] NETWORK

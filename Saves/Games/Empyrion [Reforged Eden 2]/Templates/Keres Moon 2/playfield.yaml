@@ -1,0 +1,1625 @@
+PlayfieldType: Moon
+Gravity: -10.3890667
+PlanetAxis: 3.43242431
+AtmosphereDensity: 0.9444471
+AtmosphereO2: 0.00767838303
+TemperatureNight: 54
+Radiation: 16.7684441
+SeaLevel: 23
+TerrainLevel: 121
+BaseLevel: 3
+PlanetType: Methane Moon
+Water: WaterBlue
+Difficulty: 2
+SunFlare: EnvironmentalEffects/SunFlareYellow
+SpecialEffectsLocal:
+- Name: Grime
+SpecialEffectsGlobal:
+- Name: CloudsDark
+  InitialDelay: 0
+  Delay: 36
+  Lifetime: 600
+  Type: Weather
+- Name: Wind
+  InitialDelay: 0
+  Delay: 12
+  Lifetime: 600
+  Type: Weather
+- Name: Hail
+  InitialDelay: 48
+  Delay: 24
+  Lifetime: 300
+  Type: Weather
+- Name: ColdWave
+  InitialDelay: 48
+  Delay: 24
+  Lifetime: 5
+  Type: Weather
+- Name: MeteorShower
+  SpawnY: 100
+  Time: Day
+  InitialDelay: 1
+  Delay: 5
+  PlyDist: 200
+  Struct: Avoid
+  Lifetime: 60
+- Name: ThunderAndLightningPurple
+  SpawnY: 500
+  Time: Night
+  InitialDelay: 1.5
+  Delay: 4
+  Struct: Avoid
+  Lifetime: 300
+AtmosphereColor: 1, 1, 0
+AtmosphereParams:
+- 1
+- 1.60000002
+SkyColor: 0.2, 0.01, 0.0
+SkyHorizonColor: 0.5, 0.01, 0
+LightZenithColor: 1, 0.95, 0.95
+LightHorizonColor: 1, 0.4, 0
+CloudsZenithColor: 1, 0.4, 0
+CloudsHorizonColor: 1, .6, 0
+CloudsNightZenithColor: 1, 0.3, 0
+CloudsNightHorizonColor: 1, 0.3, 0
+CloudsOpacity: 1
+FogCloudIntensity: 1
+DayLightIntensity: 0.800000012
+NightLightIntensity: 0.75
+DayShadowStrength: 0.949999988
+NightShadowStrength: 0.5
+CloudsDensity: 1
+CloudsSharpness: 0.200000003
+CloudsBrightness: 0.300000012
+WindSpeed: 3
+FogColor: 1, 1, 0
+FogIntensity: 1
+FogStartDistance: 300
+GroundFogIntensity: 0.270809412
+GroundFogHeight: 297.0354
+Description: "Difficulty: [c][ffff00]Medium[-][/c] \n\nThis cold moon is covered in thick layers of sulfur and deep pools of liquid methane.\n\n[c][808080][i]Originally created by Techie.[/i][-][/c]"
+Seed: 433175
+TemperatureMinMax:
+- -172
+- -11
+HumidityMinMax:
+- 0.140155435
+- 0.281260729
+LandWaterRatio: 0.187671468
+TemperatureHeightRange:
+- 14
+- 160
+TemperatureGradientRange:
+- 0.75
+- 0.100000001
+TemperatureNoiseFac: 0.49000001
+HumidityHeightFac:
+- 20
+- 325
+HumidityNoiseFac: 0.540000021
+TerrainHeightMapMax: 490
+BiomeStampTries: 20
+PlayfieldLevel: 2
+PlanetClass: Methane Moon
+UseRandom: true
+Build: 4960
+Music: Encryptor
+LandClaimZone: Device
+RandomResources:
+- Name: CopperResource
+  IsScalingCount: true
+  CountMinMax:
+  - 2
+  - 3
+  SizeMinMax:
+  - 5
+  - 7
+  DepthMinMax:
+  - 0
+  - 3
+  DroneProb: 0.200000003
+  MaxDroneCount: 2
+- Name: SathiumResource
+  IsScalingCount: true
+  CountMinMax:
+  - 2
+  - 3
+  SizeMinMax:
+  - 7
+  - 9
+  DepthMinMax:
+  - 1
+  - 1
+  DroneProb: 1
+  MaxDroneCount: 5
+- Name: NeodymiumResource
+  IsScalingCount: true
+  CountMinMax:
+  - 2
+  - 3
+  SizeMinMax:
+  - 7
+  - 9
+  DepthMinMax:
+  - 1
+  - 1
+  DroneProb: 1
+  MaxDroneCount: 5
+- Name: PromethiumResource
+  IsScalingCount: true
+  CountMinMax:
+  - 2
+  - 3
+  SizeMinMax:
+  - 7
+  - 8
+  DepthMinMax:
+  - 0
+  - 1
+  DroneProb: 0.699999988
+  MaxDroneCount: 2
+AsteroidResources:
+- Name: CopperResource
+  Threshold: 0.200000003
+  Amount: 0.100000001
+  InitialDelay: -1
+  Delay: -1
+- Name: SathiumResource
+  Threshold: 0.200000003
+  Amount: 0.100000001
+  InitialDelay: -1
+  Delay: -1
+- Name: NeodymiumResource
+  Threshold: 0.200000003
+  Amount: 0.100000001
+  InitialDelay: -1
+  Delay: -1
+- Name: PromethiumResource
+  Threshold: 0.200000003
+  Amount: 0.100000001
+  InitialDelay: -1
+  Delay: -1
+Biome:
+- BiomeClusterData:
+  - Name: MethaneLake
+    Temperature: -250
+    Texture:
+    - 7
+    - 0
+    - 0.25
+    Color:
+    - 0
+    - 0
+    - 1
+    SelectionCriteria:
+    - Height < SeaLevel
+    StampProb: 1
+    IgnoreForcedBiome: true
+    UndergroundLayers:
+    - - 15
+      - 1
+    - - 15
+      - -1
+    - - 15
+      - 1
+  - Name: IceCap
+    Decorations:
+    - - CrystalsPyramidBlue
+      - 0.01
+    Texture:
+    - 8
+    - 11
+    - 0.200000003
+    Color:
+    - 1
+    - 1
+    - 1
+    SelectionCriteria:
+    - Height < 200
+    - Temperature < -50
+    StampProb: 1
+    IgnoreForcedBiome: true
+    UndergroundLayers:
+    - - 10
+      - 4
+    - - 11
+      - -1
+    - - 10
+      - 1
+    PoleBiome: true
+  - Name: Mountains
+    AmbientSound: Mountains
+    Decorations:
+    - - Boulder1
+      - 0.01
+      - Free
+    - - Boulder2
+      - 0.01
+      - Free
+    - - Boulder3
+      - 0.01
+      - Free
+    - - Boulder4
+      - 0.01
+      - Free
+    - - Boulder5
+      - 0.01
+      - Free
+    - - DesertRock1
+      - 0.001
+      - Free
+    - - DesertRock2
+      - 0.001
+      - Free
+    Texture:
+    - 1
+    - 10
+    - 0.5
+    - 11
+    - 2
+    - 0.800000012
+    - 0.200000003
+    Color:
+    - 0.600000024
+    - 0.600000024
+    - 0.600000024
+    SelectionCriteria:
+    - Height > 150
+    - Temperature > -50
+    StampTries: 60
+    StampProb: 0.600000024
+    Stamps:
+    - Mountain_3b, 0.5
+    - Mountain_10b, 0.3
+    - Mountain_21, 0.3
+    - Mountain_9, 0.4
+    - Mountain_11, 0.3
+    - Mountain_13, 0.5
+    - Mountain_14, 0.3
+    - Mountain_15, 0.3
+    - Mountain_23, 0.5
+    - Volcano_2, 0.2
+    - Mountain_14a, 0.9
+    - Mountain_15a, 0.9
+    IgnoreForcedBiome: true
+    UndergroundLayers:
+    - - 10
+      - 0
+    - - 10
+      - -1
+    - - 10
+      - 1
+  - Name: SulfuricDesert
+    Temperature: -150
+    Decorations:
+    - - Boulder1
+      - 0.01
+      - Free
+    - - Boulder2
+      - 0.01
+      - Free
+    - - Boulder3
+      - 0.01
+      - Free
+    - - Boulder4
+      - 0.01
+      - Free
+    - - Boulder5
+      - 0.01
+      - Free
+    - - DesertRock1
+      - 0.001
+      - Free
+    - - DesertRock2
+      - 0.001
+      - Free
+    - - DesertRockMedium1
+      - 0.001
+      - Free
+    - - DesertRockMedium2
+      - 0.001
+      - Free
+    - - DesertRockLarge
+      - 0.001
+      - BigPlant
+    - - ModRocksBrown01
+      - 0.002
+      - BigPlant
+    - - ModRocksBrown02
+      - 0.002
+      - BigPlant
+    - - ModRocksBrown03
+      - 0.002
+      - BigPlant
+    - - ModRocksBrown04
+      - 0.002
+      - BigPlant
+    - - AridRockYellow01
+      - 0.0001
+      - Tree
+    - - AridRockYellow02
+      - 0.0001
+      - Tree
+    - - AridRockYellow03
+      - 0.0001
+      - Tree
+    Texture:
+    - 1
+    - 6
+    - 0.550000012
+    - 11
+    - 11
+    - 0.5
+    - 0.200000003
+    Color:
+    - 1
+    - 1
+    - 0
+    SelectionCriteria:
+    - true
+    StampProb: 1
+    UndergroundLayers:
+    - - 11
+      - 8
+    - - 13
+      - 5
+    - - 14
+      - 5
+    - - 15
+      - -1
+    - - 15
+      - 1
+POIs:
+  Random:
+  - GroupName: R2DroneBase
+    DroneBaseSetup: DroneBaseSetup
+    Faction: Zirax
+    IsCommandCenter: true
+    IsImportant: true
+    Count:
+      Min: 1
+      Max: 1
+    CountMinMax:
+    - 1
+    - 1
+    DroneProb: 1
+    Drones:
+      Min: 2
+      Max: 4
+    DronesMinMax:
+    - 2
+    - 4
+    ReserveCount: 3
+    Properties:
+    - Key: RegenAfter
+      Value: 4320
+    SpawnResource:
+    - NeodymiumResource:1-2
+    - SathiumResource:1-2
+    SpawnResourceRange:
+    - 150
+    - 400
+  - GroupName: R2XenuDefenseT1
+    Faction: Zirax
+    Territory: false
+    Count:
+      Min: 2
+      Max: 3
+    CountMinMax:
+    - 2
+    - 3
+    DroneProb: 1
+    TroopTransport: true
+    Drones:
+      Min: 1
+      Max: 2
+    DronesMinMax:
+    - 1
+    - 2
+    ReserveCount: 2
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2DroneBase
+    SpawnPOIAvoid:
+    - R2XenuDefenseT1
+    SpawnPOINearRange:
+    - 300
+    - 400
+    SpawnPOIAvoidDistance: 250
+  - GroupName: R2XenuDeco
+    Faction: Zirax
+    Territory: false
+    Count:
+      Max: 2
+    CountMinMax:
+    - 0
+    - 2
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2DroneBase
+    SpawnPOINearRange:
+    - 150
+    - 300
+  - GroupName: CrashedShip
+    Faction: None
+    Count:
+      Max: 1
+    CountMinMax:
+    - 0
+    - 1
+    DroneProb: 0.300000012
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2DroneBase
+    SpawnPOINearRange:
+    - 400
+    - 600
+  - GroupName: R2RadosMainT3
+    Faction: Rados
+    FactionTerritory:
+    - Zirax
+    IsImportant: true
+    Count:
+      Min: 1
+      Max: 1
+    CountMinMax:
+    - 1
+    - 1
+    DroneProb: 1
+    TroopTransport: true
+    Drones:
+      Min: 2
+      Max: 3
+    DronesMinMax:
+    - 2
+    - 3
+    ReserveCount: 2
+    Properties:
+    - Key: RegenAfter
+      Value: 4320
+    SpawnPOIAvoid:
+    - R2DroneBase
+    SpawnResource:
+    - NeodymiumResource:1-2
+    - SathiumResource:1-2
+    SpawnPOIAvoidDistance: 1500
+    SpawnResourceRange:
+    - 100
+    - 600
+    BiomesExcluded:
+    - PolarSnow
+    - Radiated
+    - RadiatedFog
+  - GroupName: R2RadosMainT3
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    Territory: false
+    IsImportant: true
+    Count:
+      Max: 1
+    CountMinMax:
+    - 0
+    - 1
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOIAvoid:
+    - R2DroneBase
+    SpawnResource:
+    - NeodymiumResource:1-2
+    - SathiumResource:1-2
+    SpawnPOIAvoidDistance: 1500
+    SpawnResourceRange:
+    - 100
+    - 600
+    BiomesExcluded:
+    - PolarSnow
+    - Radiated
+    - RadiatedFog
+  - GroupName: R2RadosAuxT1
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    Count:
+      Min: 1
+      Max: 2
+    CountMinMax:
+    - 1
+    - 2
+    DroneProb: 1
+    TroopTransport: true
+    Drones:
+      Min: 3
+      Max: 5
+    DronesMinMax:
+    - 3
+    - 5
+    ReserveCount: 2
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2RadosMainT3
+    SpawnPOINearRange:
+    - 150
+    - 300
+    BiomesExcluded:
+    - PolarSnow
+    - Radiated
+    - RadiatedFog
+  - GroupName: R2RadosDefenseT1
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    Territory: false
+    Count:
+      Min: 3
+      Max: 4
+    CountMinMax:
+    - 3
+    - 4
+    DroneProb: 0.300000012
+    Drones:
+      Min: 1
+      Max: 2
+    DronesMinMax:
+    - 1
+    - 2
+    ReserveCount: 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2RadosMainT3
+    SpawnPOIAvoid:
+    - R2RadosDefenseT1
+    SpawnPOINearRange:
+    - 150
+    - 300
+    SpawnPOIAvoidDistance: 250
+  - GroupName: R2RadosDecoMining
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    Territory: false
+    Count:
+      Min: 8
+      Max: 12
+    CountMinMax:
+    - 8
+    - 12
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2RadosMainT3
+    SpawnPOINearRange:
+    - 75
+    - 300
+  - GroupName: R2RadosDeco
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    Territory: false
+    Count:
+      Min: 6
+      Max: 8
+    CountMinMax:
+    - 6
+    - 8
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2RadosMainT3
+    SpawnPOINearRange:
+    - 75
+    - 300
+  - GroupName: Eden_DummyPolaris
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    IsImportant: true
+    Count:
+      Max: 1
+    CountMinMax:
+    - 0
+    - 1
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 4320
+    SpawnPOIAvoid:
+    - Eden_DummyRados2
+    SpawnResource:
+    - TitanResource:1-2
+    - CobaltResource:1-2
+    - PentaxidResource:1-2
+    SpawnPOIAvoidDistance: 100000
+    SpawnResourceRange:
+    - 100
+    - 600
+  - GroupName: R2PolarisAuxT1
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Count:
+      Min: 1
+      Max: 2
+    CountMinMax:
+    - 1
+    - 2
+    DroneProb: 0.300000012
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris
+    SpawnPOINearRange:
+    - 75
+    - 150
+  - GroupName: MineT2PolarisRG
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    Count:
+      Max: 1
+    CountMinMax:
+    - 0
+    - 1
+    DroneProb: 0.300000012
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris
+    SpawnPOINearRange:
+    - 75
+    - 250
+  - GroupName: MineT1PolarisRG
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    Count:
+      Min: 1
+      Max: 2
+    CountMinMax:
+    - 1
+    - 2
+    DroneProb: 0.300000012
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris
+    SpawnPOINearRange:
+    - 150
+    - 300
+  - GroupName: R2PolarisDefenseT1
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    Count:
+      Min: 2
+      Max: 3
+    CountMinMax:
+    - 2
+    - 3
+    DroneProb: 0.300000012
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris
+    SpawnPOINearRange:
+    - 150
+    - 350
+  - GroupName: R2PolarisDecoMining
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    Count:
+      Min: 3
+      Max: 5
+    CountMinMax:
+    - 3
+    - 5
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris
+    SpawnPOINearRange:
+    - 25
+    - 150
+  - GroupName: R2PolarisDeco
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    Count:
+      Max: 2
+    CountMinMax:
+    - 0
+    - 2
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris
+    SpawnPOINearRange:
+    - 25
+    - 150
+  - GroupName: R2PolarisAuxT2
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    IsImportant: true
+    Count:
+      Max: 1
+    CountMinMax:
+    - 0
+    - 1
+    DroneProb: 0.5
+    Drones:
+      Min: 1
+      Max: 2
+    DronesMinMax:
+    - 1
+    - 2
+    ReserveCount: 2
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOIAvoid:
+    - R2RadosMainT3
+    - Eden_DummyPolaris
+    SpawnResource:
+    - PromethiumResource:0-1
+    SpawnPOIAvoidDistance: 100000
+    SpawnResourceRange:
+    - 150
+    - 600
+    BiomesExcluded:
+    - PolarSnow
+    - Radiated
+    - RadiatedFog
+  - GroupName: R2FactoryPolaris2
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    IsImportant: true
+    Count:
+      Min: 1
+      Max: 2
+    CountMinMax:
+    - 1
+    - 2
+    DroneProb: 0.5
+    Drones:
+      Min: 1
+      Max: 2
+    DronesMinMax:
+    - 1
+    - 2
+    ReserveCount: 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2PolarisAuxT2
+    SpawnPOINearRange:
+    - 100
+    - 250
+  - GroupName: R2PolarisAuxT1
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Count:
+      Min: 2
+      Max: 3
+    CountMinMax:
+    - 2
+    - 3
+    DroneProb: 0.300000012
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2PolarisAuxT2
+    SpawnPOINearRange:
+    - 100
+    - 300
+  - GroupName: R2PolarisDefenseT2
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    Count:
+      Min: 3
+      Max: 4
+    CountMinMax:
+    - 3
+    - 4
+    DroneProb: 0.300000012
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2PolarisAuxT2
+    SpawnPOINearRange:
+    - 250
+    - 500
+  - GroupName: R2PolarisDeco
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    Count:
+      Max: 2
+    CountMinMax:
+    - 0
+    - 2
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - R2PolarisAuxT2
+    SpawnPOINearRange:
+    - 100
+    - 300
+  - GroupName: Eden_DummyPolaris2
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    IsImportant: true
+    Count:
+      Min: 1
+      Max: 1
+    CountMinMax:
+    - 1
+    - 1
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 4320
+    SpawnPOIAvoid:
+    - R2PolarisTradePlanet
+    - R2PolarisAuxT2
+    SpawnPOIAvoidDistance: 1500
+    BiomesExcluded:
+    - PolarSnow
+    - Radiated
+    - RadiatedFog
+  - GroupName: R2FactoryPolaris2
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Count:
+      Min: 1
+      Max: 2
+    CountMinMax:
+    - 1
+    - 2
+    DroneProb: 0.200000003
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris2
+    SpawnPOINearRange:
+    - 100
+    - 300
+  - GroupName: R2PolarisAuxT1
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Count:
+      Min: 2
+      Max: 3
+    CountMinMax:
+    - 2
+    - 3
+    DroneProb: 0.200000003
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris2
+    SpawnPOINearRange:
+    - 100
+    - 300
+  - GroupName: R2PolarisDefenseT1
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    Count:
+      Min: 3
+      Max: 4
+    CountMinMax:
+    - 3
+    - 4
+    DroneProb: 0.300000012
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris2
+    SpawnPOIAvoid:
+    - R2PolarisDefenseT1
+    SpawnPOINearRange:
+    - 500
+    - 600
+    SpawnPOIAvoidDistance: 300
+  - GroupName: R2PolarisDeco
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Territory: false
+    Count:
+      Min: 2
+      Max: 3
+    CountMinMax:
+    - 2
+    - 3
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINear:
+    - Eden_DummyPolaris2
+    SpawnPOINearRange:
+    - 100
+    - 300
+  - GroupName: R2RadosAuxT1
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    AuxiliaryPOIs:
+    - R2RadosDefenseT1
+    - R2RadosDecoMining
+    - R2RadosDeco
+    IsScalingCount: true
+    Count:
+      Min: 2
+      Max: 3
+    CountMinMax:
+    - 2
+    - 3
+    DroneProb: 1
+    TroopTransport: true
+    Drones:
+      Min: 5
+      Max: 5
+    DronesMinMax:
+    - 5
+    - 5
+    ReserveCount: 2
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOIAvoid:
+    - R2DroneBase
+    - R2RadosAuxT1
+    SpawnResource:
+    - SathiumResource:1-1
+    - PromethiumResource:0-1
+    SpawnPOIAvoidDistance: 500
+    SpawnResourceRange:
+    - 75
+    - 150
+    BiomesExcluded:
+    - PolarSnow
+    - Radiated
+    - RadiatedFog
+  - GroupName: R2RadosAuxT1
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    AuxiliaryPOIs:
+    - R2RadosDefenseT1
+    - R2RadosDecoMining
+    - R2RadosDeco
+    IsScalingCount: true
+    Count:
+      Min: 2
+      Max: 3
+    CountMinMax:
+    - 2
+    - 3
+    DroneProb: 1
+    TroopTransport: true
+    Drones:
+      Min: 5
+      Max: 5
+    DronesMinMax:
+    - 5
+    - 5
+    ReserveCount: 2
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOIAvoid:
+    - R2DroneBase
+    - R2RadosAuxT1
+    SpawnResource:
+    - NeodymiumResource:1-1
+    - PromethiumResource:0-1
+    SpawnPOIAvoidDistance: 500
+    SpawnResourceRange:
+    - 75
+    - 150
+    BiomesExcluded:
+    - PolarSnow
+    - Radiated
+    - RadiatedFog
+  - GroupName: R2RadosDefenseT1
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    Territory: false
+    IsAuxPOI: true
+    Count:
+      Min: 2
+      Max: 3
+    CountMinMax:
+    - 2
+    - 3
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINearRange:
+    - 150
+    - 300
+  - GroupName: R2RadosDecoMining
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    Territory: false
+    IsAuxPOI: true
+    Count:
+      Min: 3
+      Max: 5
+    CountMinMax:
+    - 3
+    - 5
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINearRange:
+    - 75
+    - 200
+  - GroupName: R2RadosDeco
+    Faction: Zirax
+    FactionTerritory:
+    - Zirax
+    Territory: false
+    IsAuxPOI: true
+    Count:
+      Max: 3
+    CountMinMax:
+    - 0
+    - 3
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 500
+    - Key: RegenAfter
+      Value: 720
+    SpawnPOINearRange:
+    - 75
+    - 200
+  - GroupName: Eden_HarvestVoidiumT2
+    Faction: None
+    Count:
+      Min: 1
+      Max: 1
+    CountMinMax:
+    - 1
+    - 1
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapMarker
+      Value: Neutral
+    - Key: SI
+      Value: Off
+    - Key: RegenAfter
+      Value: 4320
+  - GroupName: Eden_HarvestVoidiumT2
+    Faction: None
+    FactionTerritory:
+    - Kriel
+    - Eden_DroneHome
+    - TheLegacy
+    - Tesch
+    Count:
+      Max: 1
+    CountMinMax:
+    - 0
+    - 1
+    Drones:
+      Min: 1
+      Max: 1
+    DronesMinMax:
+    - 1
+    - 1
+    Properties:
+    - Key: MapMarker
+      Value: Neutral
+    - Key: SI
+      Value: Off
+    - Key: RegenAfter
+      Value: 4320
+    SpawnPOINear:
+    - Eden_HarvestVoidiumT2
+    SpawnPOINearRange:
+    - 35
+    - 250
+  - GroupName: Eden_HarvestPalladium
+    Faction: None
+    FactionTerritory:
+    - Kriel
+    - Tesch
+    - TheLegacy
+    - Eden_DroneHome
+    - Xenu
+    Count:
+      Min: 2
+      Max: 3
+    CountMinMax:
+    - 2
+    - 3
+    DroneProb: 0.75
+    Drones:
+      Min: 2
+      Max: 4
+    DronesMinMax:
+    - 2
+    - 4
+    ReserveCount: 3
+    Properties:
+    - Key: MapMarker
+      Value: Neutral
+    - Key: SI
+      Value: Off
+    - Key: RegenAfter
+      Value: 4320
+  - GroupName: Eden_HarvestPalladium
+    Faction: None
+    FactionTerritory:
+    - Wastelanders
+    Count:
+      Min: 1
+      Max: 2
+    CountMinMax:
+    - 1
+    - 2
+    DroneProb: 0.5
+    Drones:
+      Min: 1
+      Max: 3
+    DronesMinMax:
+    - 1
+    - 3
+    ReserveCount: 3
+    Properties:
+    - Key: MapMarker
+      Value: Neutral
+    - Key: SI
+      Value: Off
+    - Key: RegenAfter
+      Value: 4320
+DroneBaseSetup:
+  Random:
+  - GroupName: DroneBaseSetup
+    Difficulty: 6
+    PresetStyle: 3
+    Stock:
+    - Name: DroneAeroZiraxCannon
+      Amount: 200
+      Extra: 0
+    - Name: DroneAeroZiraxRocket
+      Amount: 200
+      Extra: 0
+    - Name: DroneBomberAttackBase
+      Amount: Infinite
+      Extra: 1
+    - Name: EnemyDroneV2Plasma
+      Amount: Infinite
+      Extra: 1
+    - Name: DroneTroopsTransport
+      Amount: Infinite
+      Extra: 2
+    - Name: ZiraxMinigun
+      Amount: 500
+      Extra: 3
+    - Name: ZiraxRocket
+      Amount: 500
+      Extra: 3
+    - Name: RipperDog
+      Amount: 150
+      Extra: 3
+    - Name: Mechanoid
+      Amount: 300
+      Extra: 3
+DroneSpawning:
+  Random:
+  - DronesMinMax:
+    - 2
+    - 3
+    CenterX: 5000
+    Radius: 3000
+  - DronesMinMax:
+    - 2
+    - 3
+    CenterX: -5000
+    Radius: 3000
+  - DronesMinMax:
+    - 2
+    - 3
+    CenterX: 2500
+    Radius: 3000
+  - DronesMinMax:
+    - 2
+    - 3
+    CenterX: -2500
+    Radius: 3000
+CreatureSpawning:
+- Biomes:
+  - LowMountains
+  - LowMountainsEdge
+  - Flats
+  Entities:
+  - Name: Overseers
+    Amount: 5
+    Color: 1.0, 1.0, 1.0, 0.0
+    DelayMinMax:
+    - 10
+    - 20
+    Period: Always
+    Delay: -1
+- Biomes:
+  - Crater
+  Entities:
+  - Name: GolemsDesert
+    Amount: 8
+    Color: 1.0, 0, 0
+    DelayMinMax:
+    - 20
+    - 24
+    Period: Always
+    Delay: -1
+SpawnZones:
+- SpawnAt:
+  - NeodymiumResource
+  - SathiumResource
+  BiomesExcluded:
+  - LowMountains
+  - Mountains
+  Radius: 200
+  RadiusRandom: 100
+  RateMultiplyerCenter: 1
+  RateMultiplyerEdge: 0.5
+  Color: 1.0, 1.0, 1.0, 1.0
+  Entities:
+  - Names:
+    - GolemsDesert
+    Biomes:
+    - Any
+    Amount: 10
+    DelayMinMax:
+    - -1
+    - -1
+    Period: Always
+- SpawnAt:
+  - R2DroneBase
+  - R2XenuMain
+  - R2EpsilonMain
+  - R2GhystMain
+  - R2RadosMainT3
+  - R2RadosMainT3Snow
+  - R2RadosMainT3Desert
+  BiomesExcluded:
+  - LowMountains
+  - Mountains
+  Radius: 400
+  RadiusRandom: 50
+  RateMultiplyerCenter: 1
+  RateMultiplyerEdge: 0.100000001
+  SpawnOnlyIfPoiIsAlien: true
+  Color: 1.0, 0.0, 0.0, 1.0
+  Entities:
+  - Names:
+    - ZiraxMinigunPatrol
+    - ZiraxRocketPatrol
+    - ZiraxShotgunPatrol
+    - ZiraxMechanoidPatrol
+    - ZiraxRipperDogPatrol
+    Biomes:
+    - Any
+    Amount: 50
+    DelayMinMax:
+    - -1
+    - -1
+    Period: Always
+- SpawnAt:
+  - R2XenuAuxT2
+  - R2EpsilonAuxT2
+  - R2GhystAuxT2
+  - R2RadosAuxT2
+  - R2RadosAuxT2Snow
+  - R2RadosAuxT2Desert
+  BiomesExcluded:
+  - LowMountains
+  - Mountains
+  Radius: 350
+  RadiusRandom: 50
+  RateMultiplyerCenter: 1
+  RateMultiplyerEdge: 0.100000001
+  SpawnOnlyIfPoiIsAlien: true
+  Color: 1.0, 0.0, 0.0, 1.0
+  Entities:
+  - Names:
+    - ZiraxMinigunPatrol
+    - ZiraxRocketPatrol
+    - ZiraxShotgunPatrol
+    - ZiraxMechanoidPatrol
+    - ZiraxRipperDogPatrol
+    Biomes:
+    - Any
+    Amount: 25
+    DelayMinMax:
+    - -1
+    - -1
+    Period: Always
+- SpawnAt:
+  - R2RadosAuxT1
+  BiomesExcluded:
+  - LowMountains
+  - Mountains
+  Radius: 250
+  RadiusRandom: 50
+  RateMultiplyerCenter: 1
+  RateMultiplyerEdge: 0.5
+  SpawnOnlyIfPoiIsAlien: true
+  Color: 1.0, 0.0, 0.0, 1.0
+  Entities:
+  - Names:
+    - Eden_ZiraxMiningDronesGuarded
+    Biomes:
+    - Any
+    Amount: 50
+    DelayMinMax:
+    - -1
+    - -1
+    Period: Always
+- SpawnAt:
+  - MineT1PolarisRG
+  - MineT2PolarisRG
+  - MineT3PolarisRG
+  - MineT4PolarisRG
+  BiomesExcluded:
+  - LowMountains
+  - Mountains
+  Radius: 250
+  RadiusRandom: 50
+  RateMultiplyerCenter: 1
+  RateMultiplyerEdge: 0.5
+  SpawnOnlyIfPoiIsAlien: true
+  Color: 1.0, 0.0, 0.0, 1.0
+  Entities:
+  - Names:
+    - Eden_PolarisMiningDronesGuarded
+    Biomes:
+    - Any
+    Amount: 50
+    DelayMinMax:
+    - -1
+    - -1
+    Period: Always

@@ -1,0 +1,378 @@
+PlayfieldType: Space
+TemperatureDay: -196
+Radiation: 3.54745317
+PlanetType: Hades Orbit
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  Difficulty: [c][ffff00]Medium[-][/c]
+
+
+  Space around a cold star.
+
+
+  [c][ffffff][i]Mining asteroids claimed by a faction is considered an act of war. Presence of POIs affected by galaxy faction territory.[/i][-][/c]
+PlayfieldLevel: 1
+BaseAttackCount: 0
+PlanetClass: Hades Orbit
+UseFixed: true
+Build: 4960
+Music: 2473
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: AsteroidRingPlanet
+    Name: Asteroid Field
+    Properties:
+    - Key: Color
+      Value: 0.0, 0.7, 0.7 - 0.0, 0.0, 0.5
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 10
+  - Type: AsteroidVoxel01Silicon
+    Prefab: AsteroidVoxel01Silicon
+    Name: Silicon Asteroid
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 14862
+    - -1461
+    - -14637
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Cobalt
+    Prefab: AsteroidVoxel03Cobalt
+    Name: Cobalt Asteroid
+    Properties: &o0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 10725
+    - -217
+    - 2634
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Cobalt
+    Prefab: AsteroidVoxel01Cobalt
+    Name: Cobalt Asteroid
+    Properties: *o0
+    Pos:
+    - 13023
+    - -1661
+    - -4766
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel02Sathium
+    Prefab: AsteroidVoxel02Sathium
+    Name: Sathium Asteroid
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -19408
+    - 1429
+    - 7647
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel02Erestrum
+    Prefab: AsteroidVoxel02Erestrum
+    Name: Erestrum Asteroid
+    Properties: &o1
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 20159
+    - 452
+    - -5362
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Erestrum
+    Prefab: AsteroidVoxel01Erestrum
+    Name: Erestrum Asteroid
+    Properties: *o1
+    Pos:
+    - -16603
+    - -1833
+    - -12630
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Ice
+    Prefab: AsteroidVoxel03Ice
+    Name: Ice Asteroid
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 18999
+    - -612
+    - 8612
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Admin
+    Prefab: Eden_BAO_LostArtemis
+    Mode: Survival
+    Name: UCHN Artemis
+    InitPower: true
+    Faction: UCH
+    FactionTerritory:
+    - All
+    Properties:
+    - Key: Discovery
+      Value: False
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 14500
+    - 3000
+    - 13000
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_BAO_LostAbyss
+    Mode: Survival
+    Name: Abyssal Vessel
+    InitPower: true
+    Faction: Warlord
+    FactionTerritory:
+    - All
+    Properties:
+    - Key: MapDistance
+      Value: 1000
+    - Key: HudDistance
+      Value: 1000
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 16500
+    - 500
+    - -1500
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_SectorNebulaIceField
+    Prefab: Eden_SectorNebulaIceField
+    Mode: Survival
+    Name: Ice Field
+    InitPower: true
+    Faction: None
+    FactionTerritory:
+    - All
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 16500
+    - 500
+    - -1500
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_1
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: &o2
+    - All
+    Properties: &o3
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 4320
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - 16788.9629
+    - 517.090393
+    - -1470.16919
+    Rot:
+    - 105
+    - 14
+    - 189
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_3
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 16200.4678
+    - 253.496613
+    - -1305.39075
+    Rot:
+    - 350
+    - 79
+    - 275
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_6
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 16340.8408
+    - 267.030701
+    - -1728.39148
+    Rot:
+    - 195
+    - 111
+    - 189
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_4
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 16226.1563
+    - 261.947571
+    - -1460.43274
+    Rot:
+    - 51
+    - 219
+    - 300
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_1
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 16703.9492
+    - 918.661377
+    - -1555.57178
+    Rot:
+    - 171
+    - 3
+    - 80
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_4
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 16805.4902
+    - 375.050079
+    - -1711.4895
+    Rot:
+    - 113
+    - 313
+    - 331
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_1
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 16459.1289
+    - 768.515625
+    - -1604.45093
+    Rot:
+    - 168
+    - 23
+    - 191
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_5
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 17004.5918
+    - 641.822571
+    - -1436.29871
+    Rot:
+    - 352
+    - 4
+    - 10
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_6
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 16746.9004
+    - 422.73761
+    - -1619.56653
+    Rot:
+    - 119
+    - 140
+    - 41
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3Rich_2
+    Mode: Survival
+    Name: Rich Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 16204.085
+    - 751.721741
+    - -1447.7074
+    Rot:
+    - 23
+    - 178
+    - 35
+    SpaceDefenseOverrideDefaults: true

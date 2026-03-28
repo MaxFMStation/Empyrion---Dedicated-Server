@@ -1,0 +1,272 @@
+PlayfieldType: Space
+TemperatureDay: -109
+Radiation: 5.97203493
+PlanetType: EdenSpace_POI_CombatT3_1
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  Type: [c][ff0000]Combat Site[-][/c] - [c][ffff00]Class 3[-][/c]
+
+
+  Sensors pick up high levels of radio signals indicating the presence of hostile ships or stations.
+
+
+  [c][ffffff][i]Mining asteroids claimed by a faction is considered an act of war. Presence of POIs affected by galaxy faction territory.[/i][-][/c]
+PlayfieldLevel: 2
+BaseAttackCount: 0
+PlanetClass: EdenSpace_POI_CombatT3_1
+UseFixed: true
+Build: 4960
+Music: Ghost
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: AsteroidVoxel03Titan
+    Prefab: AsteroidVoxel03Titan
+    Name: Titan Asteroid
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 2457
+    - -37
+    - 871
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: RE2_BAO_CombatT3_1A
+    Mode: Survival
+    Name: Syndicate Munitions Depot
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: Discovery
+      Value: False
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: RE2_BAO_CombatT3_1B
+    Mode: Survival
+    Name: Syndicate Shield Control 1
+    InitPower: true
+    Faction: Eden_EnemySupport
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - 500
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: RE2_BAO_CombatT3_1C
+    Mode: Survival
+    Name: Syndicate Shield Control 2
+    InitPower: true
+    Faction: Eden_EnemySupport
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - -500
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI2
+    Mode: Survival
+    Name: Patrol Route
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 750
+    - 100
+    - 750
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI2
+    Mode: Survival
+    Name: Patrol Route
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - -750
+    - -100
+    - 750
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI2
+    Mode: Survival
+    Name: Patrol Route
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - -750
+    - -100
+    - -750
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI2
+    Mode: Survival
+    Name: Patrol Route
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 750
+    - 100
+    - -750
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI
+    Mode: Survival
+    Name: Dummy
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+DroneBaseSetup:
+  Fixed:
+  - Pos:
+    - 1255.59656
+    - -1094
+    - -1763.71814
+    DroneOnDuty:
+    - Name: SpaceDronePlasma
+      Faction: Warlord
+      POINameAsPositionRef: &o0
+      - Eden_DummyPOI
+      Pos:
+      - -893.121826
+      - 1425
+      - 169.157944
+      Radius: 2399
+      Properties: &o1
+      - Key: AIManPatrolFactions
+        Value: Warlord
+      - Key: AIManMaxPursuitRange
+        Value: 5000
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      POINameAsPositionRef: *o0
+      Pos:
+      - 213.819031
+      - -1115
+      - 1454.36633
+      Radius: 1303
+      Properties: *o1
+    - Name: SpaceDronePlasma
+      Faction: Warlord
+      POINameAsPositionRef: *o0
+      Pos:
+      - 455.257141
+      - -2206
+      - -6268.48975
+      Radius: 1318
+      Properties: *o1
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      POINameAsPositionRef: *o0
+      Pos:
+      - -204.592865
+      - 428
+      - -2639.0813
+      Radius: 1344
+      Properties: *o1
+    SpaceVessel:
+    - Name: Eden_OPVSyndicateT1
+      Faction: Warlord
+      FixedMaxSpeed: 26
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 6366.35742
+        - 1731.47266
+        - 7583.95068
+        POINameAsPositionRef:
+        - Eden_BA_DummyPOI
+        Radius: 1889
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 4
+        Extra: 0
+      Properties:
+      - Key: MapDistance
+        Value: 3000
+      - Key: HudDistance
+        Value: 3000
+      - Key: AIManPatrolFactions
+        Value: Warlord
+      - Key: AIManMaxPursuitRange
+        Value: 7500

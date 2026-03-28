@@ -1,0 +1,170 @@
+---
+
+
+
+# SYSTEM SUMMARY: Md star system- Dying star
+# Resource rich, possibly exotic worlds due to the expansion of the host star. Star can be easily seen on galaxy map.
+
+# - Very few and partially molten planets, resource rich (Lava...)
+# - Exotic playfields with high spawn chances: E.g. BarrenMetal
+
+# A mining system / penal colony / battlefield of the large factions.
+# By that, there is usually a trading outpost somewhere.
+
+
+GenerationParams:
+
+  MapScale: 1.0
+  SolarSystemSqueezeMinMax: [0.2, 0.9]  # Highly disturbed by planets that got flung out or enveloped by the star
+  OneWayWarpProb: 0
+  UniqueStarterPlanet: false
+
+
+
+  PlanetCountProbs:
+# ======================================================================================================================================================== PlanetCounts
+
+
+
+      # (Few gas giants here, extremely far out... The star gobbled half of the system up)
+# ------------------------------- Gas Giants ----------------------------------------------------------------- Count ---------------------------------------- Gas 
+     - '0 : 0.7,   1 : 0.2,  2 : 0.1,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  1 - Gas Burned - These have much less moons, and mostly dry/molten/dead ones
+
+
+# ------------------------------- Planet Playfields ---------------------------------------------------------- Count ---------------------------------------- Planet
+
+                                                                                                             # -- Inner --------------------------------------
+     - '0 : 0.4,   1 : 0.6,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  1 - DeadMolten (Lava)
+     - '0 : 0.7,   1 : 0.3,  2 : 0.00, 3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  2 - DeadScorched / Barren / GasGiantCores
+                                                                                                             # -- "Habitable" ----------------------------------
+     - '0 : 0.6,   1 : 0.4,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  3 - DeadBaked
+     - '0 : 0.7,   1 : 0.2,  2 : 0.1,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  4 - GasGiantCores
+
+                                                                                                             # -- Outer --------------------------------------
+     - '0 : 0.5,   1 : 0.4,  2 : 0.1,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  7 - DeadDried
+     - '0 : 0.2,   1 : 0.6,  2 : 0.2,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  8 - DeadThawed
+
+                                                                                                             # # -- Cataclysmic --------------------------------
+     - '0 : 0.75,  1 : 0.20, 2 : 0.0,  3 : 0.05,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                #  9 - LavaCollided1
+     - '0 : 0.75,  1 : 0.25, 2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 # 10 - LavaCollided2 (Has different orbit & moon)
+
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------
+# ------------------------------- Sector POIs ----------------------------------------------------------------- Count --------------------------------------  POI
+
+
+# -------------------------------- Asteroids ------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Main
+     - '0 : 0.0,  1 : 0.1,  2 : 0.4,  3 : 0.2,  4 : 0.2,  5 : 0.1,  6 : 0.0,  7 : 0.0,  8 : 0.0'                               # 1 - Asteroid Fields - Spawn everywhere except Silent Quarter
+
+# ------------------------------------------------------------------------------------------------- LGC
+     - '0 : 0.6,    1 : 0.1,  2 : 0.1,  3 : 0.2,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.00,  8 : 0.0'                            # 1 - Asteroid Fields - Uninfected (Silent Quarter).
+     - '0 : 0.35,   1 : 0.2,  2 : 0.3,  3 : 0.1,  4 : 0.05, 5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                             # 2 - Asteroid Fields - Legacy infected (Silent Quarter)
+
+
+## Strong trading presence
+# -------------------------------- Stations -------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Unaffiliated
+     - '0 : 0.65,   1 : 0.35,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                            # 1 - Trading Stations (very few)
+# ------------------------------------------------------------------------------------------------- Prenn
+     - '0 : 0.1,   1 : 0.7,  2 : 0.2,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 2 - Trading Stations (lots)
+# ------------------------------------------------------------------------------------------------- Polaris / Arkenian
+     - '0 : 0.3,   1 : 0.6,  2 : 0.1,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 3 - Trading Stations (many) - Also in smaller factions
+# ------------------------------------------------------------------------------------------------- Zirax
+     - '0 : 0.5,   1 : 0.5,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 4 - Trading Stations (few)
+
+
+# ------------------------------------------------------------------------------------------------- Pirate outpost
+     - '0 : 0.8,   1 : 0.2,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 6 - Trading Stations (minimal) - Unclaimed space & Zrx-Krl battlefield.
+# ------------------------------------------------------------------------------------------------- Pirate exploration
+     - '0 : 0.9,   1 : 0.1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 7 - Trading Stations (minimal) - Silent Quarter
+
+
+
+  PlanetLists:           # Each name entry here represents a group of playfields and their group spawn chances. 
+                         # (For the definitions of individual playfields and their spawn chancee: See below, or in SolarSystemConfig_Defines)
+# ======================================================================================================================================================== PlanetLists
+
+
+
+### (( ADD HERE variant playfield with different star colours? ))
+
+# ------------------------------- Gas Giants ----------------------------------------------------------------- List ----------------------------------------
+    - 'JupiterBurnt:0.65, SaturnBurnt: 0.35, NeptuneBurnt: 0.1'                                              #  1 - Gas Burned
+
+# ------------------------------- Planet Playfields ---------------------------------------------------------- List ----------------------------------------
+
+                                                                                                             # -- Inner --------------------------------------
+    - 'DeadMolten:1.0'                                                                                              #  1 - DeadMolten (Lava)
+    - 'DeadScorched:1'                                                                                              #  2 - DeadScorched / Barren
+                                                                                                             # -- Habitable ----------------------------------
+    - 'DeadBaked:1.0'                                                                                               #  3 - DeadBaked
+    - 'GasGiantCore:1.0'                                                                                            #  4 - GasGiantCores
+
+                                                                                                             # -- Outer --------------------------------------
+    - 'DeadDried:1.0'                                                                                               #  7 - DeadDried
+    - 'DeadThawed'                                                                                                  #  8 - DeadThawed
+ 
+                                                                                                             # # -- Cataclysmic --------------------------------
+    - 'LavaCollided1:1.0'                                                                                           #  9 - LavaCollided1
+    - 'LavaCollided2-Md:1.0'                                                                                        # 10 - LavaCollided2 (Has different orbit & moon)
+
+
+
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------
+# ------------------------------- Sector POIs ----------------------------------------------------------------------- List ---------------------------------
+
+
+
+# -------------------------------- Asteroids ------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- 1 Asteroids (only habHot to outer)
+    - 'SpaceEmptyField_H_O:0.45, AsteroidFieldFew_H_O:0.2, AsteroidField_H-O:0.1, AsteroidFieldRich_H_O:0.075, AsteroidFieldJunkyard_H_O:0.1, AsteroidFieldPirates_H_O:0.05'
+
+
+# ------------------------------------------------------------------------------------------------- 2 Legacy Special
+    - 'SpaceEmptyField:0.45, AsteroidFieldFew:0.2, AsteroidField:0.1, AsteroidFieldRich:0.075, AsteroidFieldPirates:0.15'
+    - 'AsteroidFieldLGCFaction: 1:0'
+
+
+# -------------------------------- Stations -------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Trading (Farr, None )
+    - 'SpaceTradingStationGeneral:1.0'                                       # 1 Unaffiliated 
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationPrenn:1.0'                                          # 2 Prenn Trading
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationArkenian:1.0'                                      # 3 Polaris / Arkenian
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationZirax:1.0'                                         # 4 Zirax
+
+
+# ------------------------------------------------------------------------------------------------- Trading (None, Zrx-Krl battlefield)
+    - 'SpaceTradingStationPirates:1.0'                                       # 6 Pirate 'Trading' 
+# ------------------------------------------------------------------------------------------------- Trading (Silent Quarter)
+    - 'SpaceTradingStationPiratesExplore:1.0'                                # 7 Pirate Exploration 
+
+
+
+# ======================================================================================================================================================== "Space POIs" (playfields)
+
+  # (Using additionally the POI count placements, to have less 'map overlaps' of playfields.
+  POICountProbs: '0 : 0.00,  1 : 0.10,  2 : 0.30,  3 : 0.50,  4 : 0.00,  5 : 0.00,  6 : 0.00,  7 : 0.00,  8: 0.00'
+  POIs: 'SpaceEmpty_V2: 0.5, AsteroidFieldFew_V2: 0.2, AsteroidField_V2: 0.1, AsteroidFieldJunkyard_V2: 0.1, AsteroidFieldRich_V2: 0.075, AsteroidFieldPirates_V2: 0.05'
+
+
+
+# ======================================================================================================================================================== Star arrival playfield
+
+  WarpTargetOrbitTypes:
+
+      - Name: WarpTargetGg
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceWarpTarget_Gg
+
+
+

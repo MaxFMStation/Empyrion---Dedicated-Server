@@ -1,0 +1,512 @@
+PlayfieldType: Space
+TemperatureDay: -103
+Radiation: 12.1461391
+PlanetType: Beacon
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  A warp beacon of Kriel origin.
+
+  [c][ffff00]WARNING:[-][/c] A Kriel blockade guards the warp arrival point of this beacon.
+
+
+  [c][ffff00]Warp Rift:[-][/c] [c][ffffff]This sector cannot be locked or directly warped to. You can only warp to it from a different star system. Building here is disabled.[-][/c]
+
+  [c][ffffff][i]Don't leave anything behind.[/i][-][/c]
+PlayfieldLevel: 1
+BaseAttackCount: 0
+PlanetClass: Beacon
+UseFixed: true
+Build: 4960
+Music: DistantWorlds
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: AsteroidVoxel01Iron
+    Prefab: AsteroidVoxel01Iron
+    Name: Iron Asteroid
+    Properties: &o0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -15354
+    - -50
+    - 14121
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel02Iron
+    Prefab: AsteroidVoxel02Iron
+    Name: Iron Asteroid
+    Properties: *o0
+    Pos:
+    - -10891
+    - 41
+    - -17792
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Copper
+    Prefab: AsteroidVoxel01Copper
+    Name: Copper Asteroid
+    Properties: &o1
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -8831
+    - -45
+    - 5551
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Copper
+    Prefab: AsteroidVoxel03Copper
+    Name: Copper Asteroid
+    Properties: *o1
+    Pos:
+    - 16888
+    - -21
+    - -12244
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyKriel
+    Mode: Survival
+    Name: Kriel Rally Point
+    InitPower: true
+    Faction: Kriel
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 10500
+    - -4250
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_KrielBeacon1
+    Mode: Survival
+    Name: Kriel Warp Beacon
+    InitPower: true
+    Faction: Kriel
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 10500
+    - -4250
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_KrielBeacon1
+    Mode: Survival
+    Name: Kriel Warp Beacon
+    InitPower: true
+    Faction: Kriel
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 7500
+    - -3500
+    - 1000
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_KrielBeacon1
+    Mode: Survival
+    Name: Kriel Warp Beacon
+    InitPower: true
+    Faction: Kriel
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 11500
+    - -3500
+    - 1000
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+DroneBaseSetup:
+  Fixed:
+  - Pos:
+    - -77.9623718
+    - -1499
+    - -5248.4209
+    DroneOnDuty:
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: &o2
+      - Eden_DummyKriel
+      Pos:
+      - 4136.39014
+      - -1034
+      - 4157.94385
+      Radius: 1356
+      Properties: &o3
+      - Key: AIManPatrolFactions
+        Value: Kriel
+      - Key: AIManMaxPursuitRange
+        Value: 15000
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -1667.64063
+      - -2076
+      - 4085.77368
+      Radius: 6939
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - 5568.99512
+      - -1867
+      - -5589.13184
+      Radius: 5667
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - 2068.39575
+      - 1769
+      - 3279.15674
+      Radius: 8843
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - 1377.17749
+      - -463
+      - -4519.84619
+      Radius: 6965
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -2391.95117
+      - -711
+      - 5126.42383
+      Radius: 2154
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - 211.433289
+      - -2409
+      - -180.499191
+      Radius: 3171
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -1153.34912
+      - 1341
+      - 741.233459
+      Radius: 5384
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -4575.28076
+      - -1971
+      - -3153.89453
+      Radius: 3235
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - 2669.62915
+      - 2493
+      - 3986.71313
+      Radius: 2106
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -3973.92627
+      - -1576
+      - -2401.11597
+      Radius: 6194
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -2998.75806
+      - -1008
+      - -2157.10107
+      Radius: 2591
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - 1281.01318
+      - 415
+      - -6368.43945
+      Radius: 7188
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - 149.152328
+      - -285
+      - -470.945465
+      Radius: 7316
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -2878.13013
+      - 280
+      - -2493.43774
+      Radius: 8919
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -3745.8396
+      - 2286
+      - 3124.67065
+      Radius: 2244
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - 1238.16284
+      - -2331
+      - -1107.19189
+      Radius: 3752
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - 87.885788
+      - -1338
+      - 604.64624
+      Radius: 4986
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -265.155914
+      - 2204
+      - 21.1741028
+      Radius: 2789
+      Properties: *o3
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      POINameAsPositionRef: *o2
+      Pos:
+      - -3570.29321
+      - 834
+      - 3574.31274
+      Radius: 2958
+      Properties: *o3
+    SpaceVessel:
+    - Name: Eden_OPVKrielBlockadeT1
+      Faction: Kriel
+      FixedMaxSpeed: 82
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3706
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 8197.38574
+        - -1446.58411
+        - 6441.20996
+        POINameAsPositionRef: &o4
+        - Eden_BA_DummyKriel
+        Radius: 3938
+      Stock:
+      - Name: SpaceDroneKrielLaser
+        Amount: 19
+        Extra: 0
+      Properties: &o5
+      - Key: AIManMaxPursuitRange
+        Value: 25000
+    - Name: Eden_OPVKrielBlockadeT1
+      Faction: Kriel
+      FixedMaxSpeed: 84
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 4030
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -4940.02783
+        - -7627.62646
+        - -5624.18262
+        POINameAsPositionRef: *o4
+        Radius: 7627
+      Stock:
+      - Name: SpaceDroneKrielLaser
+        Amount: 18
+        Extra: 0
+      Properties: *o5
+    - Name: Eden_OPVKrielBlockadeT1
+      Faction: Kriel
+      FixedMaxSpeed: 82
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 4101
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 8567.72266
+        - -351.430817
+        - 3425.90283
+        POINameAsPositionRef: *o4
+        Radius: 1501
+      Stock:
+      - Name: SpaceDroneKrielLaser
+        Amount: 15
+        Extra: 0
+      Properties: *o5
+    - Name: Eden_OPVKrielBlockadeT1
+      Faction: Kriel
+      FixedMaxSpeed: 93
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3915
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -4773.08789
+        - -610.51123
+        - 3103.88916
+        POINameAsPositionRef: *o4
+        Radius: 5643
+      Stock:
+      - Name: SpaceDroneKrielLaser
+        Amount: 18
+        Extra: 0
+      Properties: *o5
+    - Name: Eden_OPVKrielBlockadeT1
+      Faction: Kriel
+      FixedMaxSpeed: 84
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3973
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 1126.30273
+        - 1924.64075
+        - -7751.8125
+        POINameAsPositionRef: *o4
+        Radius: 3874
+      Stock:
+      - Name: SpaceDroneKrielLaser
+        Amount: 12
+        Extra: 0
+      Properties: *o5
+    - Name: Eden_OPVKrielBlockadeT1
+      Faction: Kriel
+      FixedMaxSpeed: 94
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3839
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -1782.38831
+        - -7583.88135
+        - -1310.61389
+        POINameAsPositionRef: *o4
+        Radius: 5252
+      Stock:
+      - Name: SpaceDroneKrielLaser
+        Amount: 17
+        Extra: 0
+      Properties: *o5
+    - Name: Eden_OPVKrielBlockadeT2
+      Faction: Kriel
+      FixedMaxSpeed: 41
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 4285
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -4612.00049
+        - -583.670715
+        - -4399.83545
+        POINameAsPositionRef: &o6
+        - Eden_BA_DummyKriel
+        Radius: 4012
+      Stock:
+      - Name: SpaceDroneKrielLaser
+        Amount: 16
+        Extra: 0
+      Properties: &o7
+      - Key: AIManMaxPursuitRange
+        Value: 25000
+    - Name: Eden_OPVKrielBlockadeT2
+      Faction: Kriel
+      FixedMaxSpeed: 49
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3750
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -12572.6543
+        - 4236.8999
+        - 201.063797
+        POINameAsPositionRef: *o6
+        Radius: 2758
+      Stock:
+      - Name: SpaceDroneKrielLaser
+        Amount: 17
+        Extra: 0
+      Properties: *o7
+    - Name: Eden_OPVKrielBlockadeT2
+      Faction: Kriel
+      FixedMaxSpeed: 46
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 4214
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -3386.65137
+        - 1361.08521
+        - 5089.01855
+        POINameAsPositionRef: *o6
+        Radius: 7332
+      Stock:
+      - Name: SpaceDroneKrielLaser
+        Amount: 14
+        Extra: 0
+      Properties: *o7

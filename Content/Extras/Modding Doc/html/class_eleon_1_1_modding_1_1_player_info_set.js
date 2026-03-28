@@ -1,0 +1,26 @@
+var class_eleon_1_1_modding_1_1_player_info_set =
+[
+    [ "PlayerInfoSet", "class_eleon_1_1_modding_1_1_player_info_set.html#a794e32d4ea30b22b9ae910a8fec23027", null ],
+    [ "bodyTemp", "class_eleon_1_1_modding_1_1_player_info_set.html#a1a7fd84edb1f8ed0d91350da54237ec6", null ],
+    [ "bodyTempMax", "class_eleon_1_1_modding_1_1_player_info_set.html#a269ed0ae23278a7c62e1bf73780812d5", null ],
+    [ "bpRemainingTime", "class_eleon_1_1_modding_1_1_player_info_set.html#a3b9b8a7a313804d2a9999f6106d390c3", null ],
+    [ "entityId", "class_eleon_1_1_modding_1_1_player_info_set.html#a94dd4397f33b113055313d5b13c9f062", null ],
+    [ "experiencePoints", "class_eleon_1_1_modding_1_1_player_info_set.html#a1368dc99fa88a0fe002264538e426b22", null ],
+    [ "factionGroup", "class_eleon_1_1_modding_1_1_player_info_set.html#a5b72b6fa53f71c4afcee664225b083d1", null ],
+    [ "factionId", "class_eleon_1_1_modding_1_1_player_info_set.html#a1d31bd34c6a30733507a49f1674c832a", null ],
+    [ "factionRole", "class_eleon_1_1_modding_1_1_player_info_set.html#a33acae8640ea7e9f1359554d00eeb5f2", null ],
+    [ "food", "class_eleon_1_1_modding_1_1_player_info_set.html#a5df4e43c6d3238b88474432b95ab393b", null ],
+    [ "foodMax", "class_eleon_1_1_modding_1_1_player_info_set.html#aba63e725f687afd29c58312ec17ababe", null ],
+    [ "health", "class_eleon_1_1_modding_1_1_player_info_set.html#aa7821feaf28e53cb76c93c26b31b343e", null ],
+    [ "healthMax", "class_eleon_1_1_modding_1_1_player_info_set.html#ae0d5f11fa90bd1b6ddfcf4b06665590c", null ],
+    [ "origin", "class_eleon_1_1_modding_1_1_player_info_set.html#a3072e8085ec27f9fd8170429b64cd384", null ],
+    [ "oxygen", "class_eleon_1_1_modding_1_1_player_info_set.html#a284e60abd8292faca5e160105f6fde4d", null ],
+    [ "oxygenMax", "class_eleon_1_1_modding_1_1_player_info_set.html#ab32563a20f7d913bc02cc56f51420bdb", null ],
+    [ "radiation", "class_eleon_1_1_modding_1_1_player_info_set.html#af6af27ea0a7e78e744fc90c8ec0b813c", null ],
+    [ "radiationMax", "class_eleon_1_1_modding_1_1_player_info_set.html#af2168f9f0ee26f6ee5df82e67f493eb0", null ],
+    [ "sendLastNLogs", "class_eleon_1_1_modding_1_1_player_info_set.html#a554e5b19ff19650103da9440a0a1f396", null ],
+    [ "stamina", "class_eleon_1_1_modding_1_1_player_info_set.html#aaede46d21773c2e45ea4cab71dfd7e81", null ],
+    [ "staminaMax", "class_eleon_1_1_modding_1_1_player_info_set.html#a835175e3a538eef72dad6d2d9d71d180", null ],
+    [ "startPlayfield", "class_eleon_1_1_modding_1_1_player_info_set.html#aba6dc0eabe9f6d015c0470517d96c44c", null ],
+    [ "upgradePoints", "class_eleon_1_1_modding_1_1_player_info_set.html#a30ac7fe137ceb33c3ee6b73640748525", null ]
+];

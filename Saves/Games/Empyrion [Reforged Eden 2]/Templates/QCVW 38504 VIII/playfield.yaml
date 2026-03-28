@@ -1,0 +1,311 @@
+PlayfieldType: Space
+TemperatureDay: -224
+Radiation: 8.81711674
+PlanetType: Dense Ice Field
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  Difficulty: [c][00ff00]Easy[-][/c]
+
+
+  An unclaimed ice field. Specialized mining equipment is required.
+
+  [c][00ff00]Turrets set to target NPC factions + bases + warp drives will fire on these asteroids. Adjust your turret targeting options accordingly.[-][/c]
+
+
+  [c][ffffff][i]Mining asteroids claimed by a faction is considered an act of war. Presence of POIs affected by galaxy faction territory.[/i][-][/c]
+PlayfieldLevel: 1
+BaseAttackCount: 0
+PlanetClass: Dense Ice Field
+UseFixed: true
+Build: 4960
+Music: 2473
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI
+    Mode: Survival
+    Name: Dense Ice Field
+    InitPower: true
+    Faction: None
+    Properties:
+    - Key: MapMarker
+      Value: Neutral
+    - Key: Discovery
+      Value: False
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: AsteroidVoxel01Ice
+    Prefab: AsteroidVoxel03Ice
+    Mode: Survival
+    Name: Ice Asteroid
+    Faction: None
+    Properties: &o0
+    - Key: RegenAfter
+      Value: 180
+    Pos:
+    - 624.770508
+    - -1053.37061
+    - 151.08992
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Ice
+    Prefab: AsteroidVoxel01Ice
+    Mode: Survival
+    Name: Ice Asteroid
+    Faction: None
+    Properties: *o0
+    Pos:
+    - 261.015228
+    - -862.814697
+    - 683.068665
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Ice
+    Prefab: AsteroidVoxel03Ice
+    Mode: Survival
+    Name: Ice Asteroid
+    Faction: None
+    Properties: *o0
+    Pos:
+    - -446.093109
+    - -1008.94305
+    - -147.661346
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_SectorNebulaIceField
+    Prefab: Eden_SectorNebulaIceField
+    Mode: Survival
+    Name: Rich Ice Field
+    InitPower: true
+    Faction: None
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_5
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: &o1
+    - All
+    Properties: &o2
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 4320
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -113.741531
+    - 93.2657623
+    - -269.468628
+    Rot:
+    - 313
+    - 28
+    - 267
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_5
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o1
+    Properties: *o2
+    Pos:
+    - -11.9767532
+    - -390.777924
+    - 220.794434
+    Rot:
+    - 49
+    - 265
+    - 151
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_6
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o1
+    Properties: *o2
+    Pos:
+    - 64.9689331
+    - -65.5476761
+    - -41.0309563
+    Rot:
+    - 93
+    - 245
+    - 185
+    SpaceDefenseOverrideDefaults: true
+DroneBaseSetup:
+  Fixed:
+  - Pos:
+    - 1171.57483
+    - -1321
+    - 6151.42725
+    DroneOnDuty: []
+    SpaceVessel:
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 7
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -3036.38965
+        - 311.537415
+        - 81.7489471
+        POINameAsPositionRef: &o3
+        - Eden_BA_DummyPOI
+        Radius: 1155
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: &o4
+      - Key: AIManPatrolFactions
+        Value: Eden_Resource
+      - Key: AIManMaxPursuitRange
+        Value: 0
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 3
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 4215.56445
+        - 1835.81165
+        - -2089.10645
+        POINameAsPositionRef: *o3
+        Radius: 1133
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 5
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 1071.34302
+        - -920.84845
+        - -2896.35815
+        POINameAsPositionRef: *o3
+        Radius: 1476
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 8
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -2093.04224
+        - 39.4725304
+        - -2536.4873
+        POINameAsPositionRef: *o3
+        Radius: 1350
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 6
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -2572.33252
+        - 909.604675
+        - 1275.91541
+        POINameAsPositionRef: *o3
+        Radius: 1141
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 9
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 6098.90967
+        - 3330.94873
+        - -5862.85791
+        POINameAsPositionRef: *o3
+        Radius: 1068
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 3
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -2914.96729
+        - -3664.40845
+        - 7738.15039
+        POINameAsPositionRef: *o3
+        Radius: 1027
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o4

@@ -1,0 +1,173 @@
+---
+
+
+
+# SYSTEM SUMMARY: L substellar system - 'Hot Jupiter' - Uncommon
+# Low mass, few planets, cold/frozen and dark. Not a place where civilisation wants to be.
+
+# Mostly asteroid fields and few ice-containing planets. Gas giants extremely rare.
+# Long star lineage, by that might have collected lots of water, and a bit of valuable space dust (asteroid fields, deposits...)
+
+# Mostly overlooked by the big factions. Loved by Pirates as hidden outposts / hub worlds.
+#### Good chance for Alien artifcacts? 
+
+
+
+
+GenerationParams:
+
+  MapScale: 1.0
+  SolarSystemSqueezeMinMax: [0.005, 0.01]
+  OneWayWarpProb: 0
+  UniqueStarterPlanet: false
+
+
+  PlanetCountProbs:
+# ======================================================================================================================================================== PlanetCounts
+
+
+      # (Only Freeze zone: Keeping gas giants away from the 'star')
+# ------------------------------- Gas Giants ----------------------------------------------------------------- Count ---------------------------------------- Gas 
+     - '0 : 0.75,   1 : 0.2,  2 : 0.05,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  2 - Gas Cold/Freeze
+
+# ------------------------------- Planet Playfields ---------------------------------------------------------- Count ---------------------------------------- Planet
+
+ ## Too dark for scorched, hothouses might be rare, temperates rare...
+                                                                                                             # -- Inner --------------------------------------
+     - '0 : 0.95,  1 : 0.05,  2 : 0.00, 3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                #  2 - Hothouses / Barren
+                                                                                                             # -- Habitable ----------------------------------
+     - '0 : 0.9,   1 : 0.1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  4 - Water
+     - '0 : 0.85,  1 : 0.1,  2 : 0.05, 3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  6 - Snow
+                                                                                                             # -- Outer --------------------------------------
+     - '0 : 0.75,  1 : 0.2,  2 : 0.05, 3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  7 - Ice
+     - '0 : 0.70,  1 : 0.25, 2 : 0.05, 3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  8 - DeepFreeze
+
+                                                                                                             # # -- Cataclysmic --------------------------------
+     - '0 : 0.99,  1 : 0.01, 2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  9 - LavaCollided1
+     - '0 : 0.99,  1 : 0.01, 2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 # 10 - LavaCollided2 (Has different orbit & moon)
+
+
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------
+# ------------------------------- Sector POIs ----------------------------------------------------------------- Count --------------------------------------  POI
+
+
+# -------------------------------- Asteroids ------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Main
+     - '0 : 0.3,  1 : 0.2,  2 : 0.2,  3 : 0.1,  4 : 0.0,  5 : 0.0,  6 : 0.00,  7 : 0.00,  8 : 0.0'                             # 1 - Asteroid Fields - Spawn everywhere except Silent Quarter
+
+# ------------------------------------------------------------------------------------------------- LGC
+     - '0 : 0.6,    1 : 0.2,  2 : 0.1,  3 : 0.1,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.00,  8 : 0.0'                            # 1 - Asteroid Fields - Uninfected (Silent Quarter).
+     - '0 : 0.35,   1 : 0.2,  2 : 0.3,  3 : 0.1,  4 : 0.05, 5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                             # 2 - Asteroid Fields - Legacy infected (Silent Quarter)
+
+
+
+# (Amount of trading stations is much lower here)
+# -------------------------------- Stations -------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Unaffiliated               
+     - '0 : 0.9,   1 : 0.1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 1 - Trading Stations (rare)
+# ------------------------------------------------------------------------------------------------- Prenn
+     - '0 : 0.8,   1 : 0.2,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 2 - Trading Stations (few)
+# ------------------------------------------------------------------------------------------------- Polaris / Arkenian
+     - '0 : 0.75,  1 : 0.15, 2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 3 - Trading Stations (very few) - Also in smaller factions
+# ------------------------------------------------------------------------------------------------- Zirax
+     - '0 : 0.9,   1 : 0.1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 4 - Trading Stations (rare)
+
+
+# ------------------------------------------------------------------------------------------------- Pirate outpost
+     - '0 : 0.4,   1 : 0.6,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 6 - Trading Stations (Lots) - Unclaimed space & Zrx-Krl battlefield.
+# ------------------------------------------------------------------------------------------------- Pirate exploration
+     - '0 : 0.9,   1 : 0.1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 7 - Trading Stations (minimal) - Silent Quarter
+
+
+
+  PlanetLists:           # Each name entry here represents a group of playfields and their group spawn chances. 
+                         # (For the definitions of individual playfields and their spawn chancee: See below, or in SolarSystemConfig_Defines)
+# ======================================================================================================================================================== PlanetLists
+
+
+
+### (( ADD HERE variant playfield with different star colours? ))
+
+# ------------------------------- Gas Giants ----------------------------------------------------------------- List ----------------------------------------
+    - 'JupiterFreeze:0.45, SaturnFreeze:0.35, NeptuneFreeze:0.2'                                               #  2 - Gas Cold/Freeze
+
+
+# ------------------------------- Planet Playfields ---------------------------------------------------------- List ----------------------------------------
+
+                                                                                                             # -- Inner --------------------------------------
+    - 'Hothouse:1.0'                                                                                                          #  2 - Hothouses
+                                                                                                             # -- Habitable ----------------------------------
+    - 'BarrenTemperate:0.8, TemperateSwamp:0.2'                                                                               #  4 - Water
+    - 'Snow:1'                                                                                                                #  6 - Snow
+                                                                                                             # -- Outer --------------------------------------
+    - 'Ice:0.6, Methane:0.4'                                                                                                  #  7 - Ice
+    - 'NitrogenIce:1.0'                                                                                                       #  8 - DeepFreeze
+
+                                                                                                             # # -- Cataclysmic --------------------------------
+    - 'LavaCollided1:1.0'                                                                                                     #  9 - LavaCollided1
+    - 'LavaCollided2:1.0'                                                                                                     # 10 - LavaCollided2 (Has different orbit & moon)
+
+
+
+
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------
+# ------------------------------- Sector POIs ----------------------------------------------------------------------- List ---------------------------------
+
+
+
+# -------------------------------- Asteroids ------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- 1 General Asteroids
+# 
+    - 'SpaceEmptyField:0.45, AsteroidFieldFew:0.3, AsteroidField:0.1, AsteroidFieldRich:0.05, AsteroidFieldJunkyard:0.05, AsteroidFieldPirates:0.05'
+
+# Legacy space is richer
+# ------------------------------------------------------------------------------------------------- 2 Legacy Special
+    - 'SpaceEmptyField:0.5, AsteroidFieldFew:0.15, AsteroidField:0.1, AsteroidFieldRich:0.10, AsteroidFieldPirates:0.15'
+    - 'AsteroidFieldLGCFaction: 1:0'
+
+
+# -------------------------------- Stations -------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Trading (Farr, None )
+    - 'SpaceTradingStationGeneral:1.0'                                       # 1 Unaffiliated 
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationPrenn:1.0'                                          # 2 Prenn Trading
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationArkenian:1.0'                                      # 3 Polaris / Arkenian
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationZirax:1.0'                                         # 4 Zirax
+
+
+# ------------------------------------------------------------------------------------------------- Trading (None, Zrx-Krl battlefield)
+    - 'SpaceTradingStationPirates:1.0'                                       # 6 Pirate 'Trading' 
+# ------------------------------------------------------------------------------------------------- Trading (Silent Quarter)
+    - 'SpaceTradingStationPiratesExplore:1.0'                                # 7 Pirate Exploration 
+
+
+
+# ======================================================================================================================================================== "Space POIs" (playfields)
+
+  # (POICountProbs are less flexible, but handle in some cases better than 'PlanetCountProb placed' playfields)
+  POICountProbs: '0 : 0.00,  1 : 0.10,  2 : 0.30,  3 : 0.50,  4 : 0.00,  5 : 0.00,  6 : 0.00,  7 : 0.00,  8: 0.00'
+  POIs: 'SpaceEmpty_V2: 0.5, AsteroidFieldFew_V2: 0.3, AsteroidField_V2: 0.1, AsteroidFieldRich_V2:0.15, AsteroidFieldJunkyard_V2: 0.05'
+
+
+# ======================================================================================================================================================== Star arrival playfield
+
+  WarpTargetOrbitTypes:
+
+      - Name: WarpTargetP
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceWarpTarget_P
+
+
+
+
+
+

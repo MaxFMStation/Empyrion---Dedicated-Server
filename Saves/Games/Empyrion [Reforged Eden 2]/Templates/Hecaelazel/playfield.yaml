@@ -1,0 +1,446 @@
+PlayfieldType: Space
+TemperatureDay: -239
+Radiation: 7.41997528
+PlanetType: Large Dense Ice Field
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  Difficulty: [c][ffff00]Medium[-][/c]
+
+
+  An unclaimed ice field. Pirates often lay traps in places such as this for the unwary. Specialized mining equipment is required.
+
+  [c][00ff00]Turrets set to target NPC factions + bases + warp drives will fire on these asteroids. Adjust your turret targeting options accordingly.[-][/c]
+
+
+  [c][ffffff][i]Mining asteroids claimed by a faction is considered an act of war. Presence of POIs affected by galaxy faction territory.[/i][-][/c]
+PlayfieldLevel: 1
+BaseAttackCount: 0
+PlanetClass: Large Dense Ice Field
+UseFixed: true
+Build: 5003
+Music: Anomalous
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: Eden_AsteroidFieldIceXL_Blue
+    Name: Asteroid Field
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI
+    Mode: Survival
+    Name: Ice Field
+    InitPower: true
+    Faction: None
+    Properties:
+    - Key: MapMarker
+      Value: Neutral
+    - Key: Discovery
+      Value: False
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_PirateDefT1_2
+    Mode: Survival
+    Name: Defense Platform
+    InitPower: true
+    Faction: Pirates
+    Properties: &o0
+    - Key: MapDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -79.5525894
+    - 783.586243
+    - 300.521149
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_PirateDefT1_2
+    Mode: Survival
+    Name: Defense Platform
+    InitPower: true
+    Faction: Pirates
+    Properties: *o0
+    Pos:
+    - -947.615906
+    - -895.019775
+    - -214.487122
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: AsteroidVoxel01Ice
+    Prefab: AsteroidVoxel03Ice
+    Mode: Survival
+    Name: Ice Asteroid
+    Faction: None
+    Properties: &o1
+    - Key: RegenAfter
+      Value: 180
+    Pos:
+    - 477.664063
+    - 228.210098
+    - -611.750122
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Ice
+    Prefab: AsteroidVoxel02Ice
+    Mode: Survival
+    Name: Ice Asteroid
+    Faction: None
+    Properties: *o1
+    Pos:
+    - 926.369812
+    - -285.185669
+    - 1123.72778
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Ice
+    Prefab: AsteroidVoxel02Ice
+    Mode: Survival
+    Name: Ice Asteroid
+    Faction: None
+    Properties: *o1
+    Pos:
+    - 296.860168
+    - 190.269379
+    - 525.700134
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Ice
+    Prefab: AsteroidVoxel01Ice
+    Mode: Survival
+    Name: Ice Asteroid
+    Faction: None
+    Properties: *o1
+    Pos:
+    - -443.877136
+    - -168.963562
+    - 344.954163
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_SectorNebulaIceField
+    Prefab: Eden_SectorNebulaIceField
+    Mode: Survival
+    Name: Ice Field
+    InitPower: true
+    Faction: None
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_5
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: &o2
+    - All
+    Properties: &o3
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 4320
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -63.8164482
+    - 75.9316711
+    - 230.570694
+    Rot:
+    - 285
+    - 142
+    - 191
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_2
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 144.599945
+    - -78.3781281
+    - 75.5560913
+    Rot:
+    - 114
+    - 313
+    - 87
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_4
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 105.04525
+    - -257.561432
+    - -460.512329
+    Rot:
+    - 246
+    - 224
+    - 166
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_6
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - -270.272949
+    - -81.573204
+    - 297.318573
+    Rot:
+    - 108
+    - 130
+    - 91
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_PolWater
+    Mode: Survival
+    Name: Orbital Water Harvester
+    InitPower: true
+    Faction: Polaris
+    FactionTerritory: &o4
+    - Eden_PolarisTerritory
+    Properties: &o5
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 7177
+    - -1258
+    - 8592
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_BAO_PolWater
+    Mode: Survival
+    Name: Orbital Water Harvester
+    InitPower: true
+    Faction: Polaris
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -6885
+    - -666
+    - 5551
+    Rot:
+    - 0
+    - 0
+    - 0
+DroneBaseSetup:
+  Fixed:
+  - Pos:
+    - -1017.38232
+    - 1564
+    - 3956.28101
+    DroneOnDuty:
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      POINameAsPositionRef: &o6
+      - Eden_BA_DummyPOI
+      Pos:
+      - -1413.16248
+      - 807
+      - -735.269348
+      Radius: 2618
+      Properties: &o7
+      - Key: AIManPatrolFactions
+        Value: Warlord, Eden_Resource
+      - Key: AIManMaxPursuitRange
+        Value: 5000
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      POINameAsPositionRef: *o6
+      Pos:
+      - -2728.32495
+      - -963
+      - 1758.62427
+      Radius: 923
+      Properties: *o7
+    SpaceVessel:
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 6
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -2081.63599
+        - 1185.29614
+        - 2209.66553
+        POINameAsPositionRef: &o8
+        - Eden_BA_DummyPOI
+        Radius: 1433
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: &o9
+      - Key: AIManPatrolFactions
+        Value: Eden_Resource
+      - Key: AIManMaxPursuitRange
+        Value: 0
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 7
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 5118.64502
+        - 722.723877
+        - -1364.87671
+        POINameAsPositionRef: *o8
+        Radius: 1161
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o9
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 8
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -518.631042
+        - -579.428589
+        - -2933.21533
+        POINameAsPositionRef: *o8
+        Radius: 1476
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o9
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 9
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 3483.91187
+        - -1410.83606
+        - -3929.38159
+        POINameAsPositionRef: *o8
+        Radius: 1118
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o9
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 4
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -3495.50122
+        - 754.995972
+        - 3761.31396
+        POINameAsPositionRef: *o8
+        Radius: 1483
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o9
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 7
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 478.372711
+        - -1379.23352
+        - 4965.99023
+        POINameAsPositionRef: *o8
+        Radius: 1124
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o9
+    - Name: Eden_OPVPolarisMinerIce
+      Faction: Polaris
+      FixedMaxSpeed: 5
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 4599.93262
+        - 2468.35156
+        - 7493.39551
+        POINameAsPositionRef: *o8
+        Radius: 1400
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o9

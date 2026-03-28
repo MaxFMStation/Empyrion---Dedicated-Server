@@ -1,0 +1,2737 @@
+---
+Seed: 5
+PlanetSize: 2
+PlanetAxis: 5
+TemperatureMinMax: [-50, -50]
+TemperatureNight: 8
+HumidityMinMax: [0.1, 0.9]
+SeaLevel: 20
+TerrainLevel: 4
+BaseLevel: 80
+LandWaterRatio: 0
+TemperatureHeightRange: [30, 200]
+TemperatureGradientRange: [0.75, 0.1]
+TemperatureNoiseFac: 0.5
+HumidityHeightFac: [0, 420]
+HumidityNoiseFac: 0.1
+
+Gravity: -5.32326
+Radiation: 0.5688369
+AtmosphereDensity: 0
+AtmosphereO2: 0
+AtmosphereBreathable: False
+GroundFogIntensity: 0
+GroundFogHeight: 0
+AtmosphereFog: 0
+PvP: True
+PlayfieldLevel: 0
+
+Water: WaterBrown
+Music: Anomalous
+
+TerrainHeightMapMax: 490
+
+HumidityMasks:
+   - Global_1a, 1
+   - Global_2, 1
+   - Global_3a, 1
+   - Global_4a, 1
+
+BiomeStampTries: 2000
+
+
+
+
+Presets:
+
+## (Preset base: BarrenTemperate)
+
+   ## Presets control the distribution patterns of decoration on the playfield. 
+   ## (Please see each decoration definition)
+
+
+   # =====
+   # 12 symbols max for preset names
+   # 7 entries per line
+
+
+  # ================== Next line
+
+   - Name: Empty    # To 'turn off' decoration. Will not get placed.
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0
+       BushPower: 1
+       Noise: 1,0.1,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+
+
+   - Name: GrsDnse_04
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0
+       Noise: 0,0.4,1,0.5
+     scale:
+       Power: 5
+       Noise: 2,0.35,4,0.5
+     Hue: -9,9,0.015
+     BendPower: 0.5
+     GrassPower: 0.4
+     Contrast: 1
+     Saturation: 1
+
+
+
+   - Name: GrsDnse_08
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0
+       Noise: 0,0.4,1,0.5
+     scale:
+       Power: 5
+       Noise: 2,0.35,4,0.5
+     Hue: -9,9,0.015
+     BendPower: 0.5
+     GrassPower: 0.8
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: GrsDnse_15
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0
+       Noise: 0,0.4,1,0.5
+     scale:
+       Power: 5
+       Noise: 2,0.35,4,0.5
+     Hue: -9,9,0.015
+     BendPower: 0.5
+     GrassPower: 1.5
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: GrsDnse_20
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0
+       Noise: 0,0.4,1,0.5
+     scale:
+       Power: 5
+       Noise: 2,0.35,4,0.5
+     Hue: -9,9,0.015
+     BendPower: 0.5
+     GrassPower: 2
+     Contrast: 1
+     Saturation: 1
+
+
+
+   - Name: GrassDense
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0
+       Noise: 0,0.4,1,0.5
+     scale:
+       Power: 5
+       Noise: 2,0.35,4,0.5
+     Hue: -9,9,0.015
+     BendPower: 0.5
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: GrsDnse_60
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0
+       Noise: 0,0.4,1,0.5
+     scale:
+       Power: 5
+       Noise: 2,0.4,2,0.3
+     Hue: -9,9,0.015
+     BendPower: 0.5
+     GrassPower: 6
+     Contrast: 1
+     Saturation: 1
+
+
+
+
+  # ================== Next line
+
+    ## (No height variance)
+
+   - Name: Tree   
+     Density: 0.01 
+     Snow: 0
+     spawn:
+       Min: 0.45
+       Max: 0.90
+       BushPower: 0
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 0
+       Noise: 1,0,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+   - Name: BigPlant
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.45
+       Max: 0.90
+       BushPower: 0
+       Noise: 3,0.015,3,0.5
+     scale:
+       Power: 0
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+
+   - Name: Plant
+     Density: 0.01
+     Snow: 0
+     spawn:
+       Min: 0.4
+       Max: 0.90
+       BushPower: 0
+       Noise: 3,0.015,3,0.5
+     scale:
+       Power: 0
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+
+   - Name: Free
+     Density: 0.01
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0
+       Noise: 0,0.4,1,0.5
+     scale:
+       Power: 0
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+
+
+   - Name: Sunny_Edge  # E.g. for bushes at the edge of a forest. 
+                       # Overlaps both 'Plant' and 'Sunny' a bit, but keeps away from 'BigPlant'
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.40
+       Max: 0.50
+       BushPower: 0.0
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 0
+       Noise: 1,0.3,2,0.5
+     Hue: 1,10,0.015
+
+
+   - Name: Sunny     # Areas not covered by trees. E.g. a meadow.
+                     # Overlaps 'SunnyEdge' fully, and a bit of 'Plant'.
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.0
+       Max: 0.45
+       BushPower: 0
+       Noise: 3,0.015,3,0.5
+     scale:
+       Power: 0
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+
+
+   - Name: SunnyCore     # Scattered on the center of the meadow
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.0
+       Max: 0.3
+       BushPower: 0
+       Noise: 3,0.015,3,0.5
+     scale:
+       Power: 0
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+
+
+
+
+  # ================== Next line
+
+    ## ('Name_V' presets have an inbuilt height variance)
+
+   - Name: Tree_V
+     Density: 0.01 
+     Snow: 0
+     spawn:
+       Min: 0.45
+       Max: 0.9
+       BushPower: 0.3
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: -10,10,0.015
+     BendPower: 0.7
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+# 
+   - Name: BigPlant_V
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.39
+       Max: 0.90
+       BushPower: 0.3
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 1
+       Noise: 1,0.3,2,0.5
+     Hue: -10,10,0.015
+
+
+# 
+   - Name: Plant_V 
+     Density: 0.01
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.594
+       BushPower: 0.3
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 1
+       Noise: 2,0.02,2,0.5
+     Hue: -10,10,0.015
+
+
+
+   - Name: Free_V
+     Density: 0.01
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0.0
+       Noise: 1,0.4,2,0.5
+     scale:
+       Power: 1
+       Noise: 0,0.1,2,0.5
+     Hue: 0,0,0.001
+
+
+   - Name: Sunny_V_Edge
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.40
+       Max: 0.50
+       BushPower: 0.3
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 1
+       Noise: 1,0.3,2,0.5
+     Hue: 1,10,0.015
+     # BendPower: 1
+     # GrassPower: 1
+     # Contrast: 1
+     # Saturation: 1
+
+
+
+   - Name: Sunny_V
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.0
+       Max: 0.39
+       BushPower: 0.3
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 1
+       Noise: 1,0.3,2,0.5
+     Hue: -10,10,0.015
+
+
+   - Name: SunnyCore_V     # Scattered on the center of e.g. a meadow. Has an inbult slight height variance for convenience.
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.0
+       Max: 0.3
+       BushPower: 0.3
+       Noise: 3,0.015,3,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+
+
+
+
+
+
+  # ================== Next line
+
+
+
+
+
+   - Name: GrsMatInTuft    # More coverage than 'GrsMatIn2', but also more torn at the edges. Still follows mostly the 'tree' pattern
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.6
+       Max: 1
+       BushPower: 2
+       Noise: 9,0.015,3,0.8
+     scale:
+       Power: 0.1
+       Noise: 1,0.01,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: . # == (Empty list slot) === 
+
+   - Name: . # == (Empty list slot) === 
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: SunEdgRing # Thin ring at the edge of 'Sunny'. E.g. for bushes at the edge of a forest.
+                       #  - Overlaps both 'Plant' and 'Sunny' a bit, but keeps away from 'BigPlant'
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.39
+       Max: 0.435
+       BushPower: 0.0
+       Noise: 3,0.015,2,0.45
+     scale:
+       Power: 0
+       Noise: 1,0.3,2,0.5
+     Hue: 1,10,0.015
+
+
+   - Name: SunEdgRngCor # The center of the ring at the edge of 'Sunny'
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.41
+       Max: 0.42
+       BushPower: 0.0
+       Noise: 2,0.015,2,0.45
+     scale:
+       Power: 0
+       Noise: 1,0.3,2,0.5
+     Hue: 1,10,0.015
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+
+
+
+
+  # ================== Next line
+
+
+
+
+
+     # ======= GRASS MATS ========  # Low frequency regions of different grasses. Each region will leave the others mostly free.
+                                    # GrassMats still follow the 'Tree' pattern, allowing it to use different grasses e.g. in forests.
+
+
+   - Name: GrsMatInCore   # Innermost of 'GrsMatIn'
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.65
+       Max: 1
+       BushPower: 2
+       Noise: 3,0.015,2,0.5
+     scale:
+       Power: 0.1
+       Noise: 1,0.01,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: GrsMatIn2     # May touch the inner edges of 'Tree'. (Yet, this is no 'TreeCore')
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.69
+       Max: 1
+       BushPower: 2
+       Noise: 3,0.015,2,0.9
+     scale:
+       Power: 0.1
+       Noise: 1,0.01,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: GrsMatIn      # Very close to 'Tree' coverage, but smaller in spread
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.45
+       Max: 0.9
+       BushPower: 2
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 0.1
+       Noise: 1,0.01,2,0.5
+     Hue: 0,0,0.001
+
+     # 
+   - Name: GrsMatMid
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.2
+       Max: 0.55
+       BushPower: 1.5
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 0.1
+       Noise: 1,0.01,2,0.5
+     Hue: 0,0,0.001
+
+     # 
+   - Name: GrsMatOut   # Sparse grass, inverse to GrassMatIn - Very close to 'SunnyCore'
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.3
+       BushPower: 2
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 0.1
+       Noise: 1,0.01,2,0.5
+     Hue: 0,0,0.001
+
+
+
+
+   - Name: GrsMatOutIn # Inmidst of 'GrsMatOut'. ((GrsMatOutA was original name))
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.23
+       BushPower: 2
+       Noise: 3,0.015,3,0.45
+     scale:
+       Power: 0.1
+       Noise: 1,0.01,2,0.5
+     Hue: -5,-5,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: GrsMatOutCor  # At the core of 'GrsMatOut'
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.2
+       BushPower: 2
+       Noise: 3,0.015,3,0.49
+     scale:
+       Power: 0.1
+       Noise: 1,0.01,2,0.5
+     Hue: -5,5,0.001
+     BendPower: 0.5
+     GrassPower: 1
+     Contrast: 0.95
+     Saturation: 1
+
+
+
+
+
+
+  # ================== Next line
+
+
+
+   - Name: GrsOutback   # Large clusters of grass.
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.66
+       Max: 0.99
+       BushPower: 5
+       Noise: 2,0.09,2,0.1
+     scale:
+       Power: 15
+       Noise: 2,0.99,4,0.5
+     Hue: 0,15,0.0051
+     BendPower: 0.2
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+
+
+
+   - Name: GrsSand   #  Clusters more sparsely than Outback, but bigger
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.70
+       Max: 0.99
+       BushPower: 5
+       Noise: 2,0.047,3,0.4
+     scale:
+       Power: 2
+       Noise: 2,0.05,3,0.4
+     Hue: 0,15,0.0051
+
+
+
+
+   - Name: GrsArid
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.756
+       Max: 1
+       BushPower: 5
+       Noise: 2,0.4,1,0.7
+     scale:
+       Power: 8
+       Noise: 2,0.99,4,0.5
+     Hue: 0,15,0.0051
+     BendPower: -1.3
+     GrassPower: 2
+     Contrast: 1
+     Saturation: 1
+
+   - Name: GrsArid_In
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.756
+       Max: 1
+       BushPower: 2
+       Noise: 2,0.4,1,0.7
+     scale:
+       Power: 7
+       Noise: 2,0.99,4,0.5
+     Hue: 0,15,0.0051
+     BendPower: -0.5
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+    # 
+   - Name: GrsDunes # Mid frequency strips of grass. Less than 50% coverage at max density.
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.4
+       BushPower: 2
+       Noise: 2,0.1,1.5,10
+     scale:
+       Power: 1
+       Noise: 2,0.35,4,0.5
+     Hue: -9,9,0.015
+     BendPower: -1.2
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   # 
+   - Name: GrsSteppe # High frequency grass tufts with large inner. Less than 50% coverage at max density.
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.45
+       BushPower: 4
+       Noise: 2,0.4,2,0.3
+     scale:
+       Power: 1
+       Noise: 2,0.35,4,0.5
+     Hue: -9,9,0.015
+     BendPower: 0.5
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: GrsGrndCov1
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0
+       Noise: 2,0.4,1,0.7
+     scale:
+       Power: 0
+       Noise: 2,0.99,4,0.5
+     Hue: 0,15,0.0051
+     BendPower: -5
+     GrassPower: 0.1
+     Contrast: 0.9
+     Saturation: 0.5
+
+
+
+
+
+
+  # ================== Next line
+
+
+
+   - Name: GrsDns1In         # A very low-frequency grass coverage (less than GrsMat and Grs_1_) - Covering large areas with one setting
+     Density: 0.05
+     Snow: 0
+     spawn:
+       Min: 0.5
+       Max: 1
+       BushPower: 1
+       Noise: 3,0.1,5,0.5
+     scale:
+       Power: 2
+       Noise: 2,0.01,3,0.3
+     Hue: 0,0,0.001
+
+
+   - Name: GrsDns1Out
+     Density: 0.05
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.479999989
+       BushPower: 3
+       Noise: 3,0.1,5,0.5
+     scale:
+       Power: 5
+       Noise: 2,0.1,3,0.3
+     Hue: 0,0,0.001
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+
+   - Name: Grs_1_In   # A higher frequency grass in comparison to 'GrasMat'.
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.6
+       BushPower: 3
+       Noise: 2,0.1,2,1
+     scale:
+       Power: -1
+       Noise: 1,0.05,2,0.5   # (Scale power is less important)
+     Hue: -360,-360,0.5686136
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 0.7
+
+
+   - Name: Grs_1_Mid   # Covering a larger part of 'Grs_1_In' than 'Grs_1_Out'
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0.3
+       Max: 0.7
+       BushPower: 1
+       Noise: 2,0.1,2,1
+     scale:
+       Power: -1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 0.699999988
+
+
+   - Name: Grs_1_Mid_Dns   # More restricted than 'Grs_1_Mid' (less coverage on _Out) ; better used for isolated tufts of grass.
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0.3
+       Max: 0.6
+       BushPower: 1
+       Noise: 2,0.1,2,1
+     scale:
+       Power: -1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 10
+     Contrast: 1
+     Saturation: 0.7
+
+
+   - Name: Grs_1_Out
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0.5
+       Max: 1
+       BushPower: 3
+       Noise: 2,0.1,2,1
+     scale:
+       Power: -1
+       Noise: 1,0.05,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 0.7
+
+
+
+  # ================== Next line
+
+
+   - Name: . # == (Empty list slot) === 
+
+   - Name: . # == (Empty list slot) === 
+
+   - Name: . # == (Empty list slot) === 
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: HighGrass
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.3
+       Max: 0.8
+       BushPower: 2
+       Noise: 2,0.5,2,0.5
+     scale:
+       Power: 5
+       Noise: 2,0.15,4,0.5
+     Hue: 0,15,0.0051
+
+
+
+
+   - Name: HighGrass2
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.3
+       Max: 0.8
+       BushPower: 2
+       Noise: 2,0.5,2,0.5
+     scale:
+       Power: 7
+       Noise: 2,0.15,4,0.5
+     Hue: 0,15,0.0051
+
+
+
+
+
+  # ================== Next line
+
+     # ==== Sand bush clusters =====  (Does not follow 'Tree' distribution.)
+
+
+   - Name: SandBu_Tree            # Uncommon bushes & stones in the deserts.  Centermost.
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.8
+       Max: 1
+       BushPower: 1
+       Noise: 2,0.02,1,0.7
+     scale:
+       Power: 3
+       Noise: 2,0.15,4,0.5
+     Hue: 0,15,0.0051
+
+
+   - Name: SandBushIn            # Uncommon bushes & stones in the deserts. Close to the center.
+     Density: 0.05
+     Snow: 0
+     spawn:
+       Min: 0.72
+       Max: 1
+       BushPower: 2
+       Noise: 3,0.02,3,0.45
+     scale:
+       Power: 1.8
+       Noise: 3,0.02,2,0.45
+     Hue: 0,0,0.001
+
+   - Name: SandBush             # Uncommon bushes in the deserts. Main area. Only minimal size differences.
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.68
+       Max: 1
+       BushPower: 0.3
+       Noise: 3,0.02,3,0.45
+     scale:
+       Power: 1
+       Noise: 3,0.02,2,0.45
+     Hue: 0,0,0.001
+
+
+
+
+   - Name: SandBushOut          # Uncommon bushes in the deserts. Outmost ring.
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.64
+       Max: 0.77
+       BushPower: 2
+       Noise: 3,0.02,3,0.45
+     scale:
+       Power: 3
+       Noise: 3,0.02,2,0.45
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+
+   - Name: SandBu_Mat    # Outer of sandbush, wide area
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.3
+       Max: 0.6
+       BushPower: 1
+       Noise: 2,0.02,1,0.7
+     scale:
+       Power: 3
+       Noise: 2,0.15,4,0.5
+     Hue: -15.5,-0.5,0.0051
+     BendPower: 0.5
+     GrassPower: 1
+     Contrast: 0.99
+     Saturation: 0.7
+
+
+   - Name: SandBu_Sunny    # Inverse area of the 'SandBush' preset. - For those 'empty' desert regions.
+     Density: 0.05
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.3
+       BushPower: 2
+       Noise: 3,0.02,3,0.45
+     scale:
+       Power: 1.8
+       Noise: 3,0.02,2,0.45
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+
+
+
+
+  # ================== Next line
+
+    ## (For very isolated forests)
+
+   - Name: PolarTreeOut    # Much more sparse than 'Tree', but still follows a similar pattern (closer to 'GrasMatIn'))
+     Density: 0.01
+     Snow: 0
+     spawn:
+       Min: 0.60
+       Max: 0.75
+       BushPower: 4
+       Noise: 2,0.005,3,0.4
+     scale:
+       Power: 1.8
+       Noise: 2,0.05,4,0.5
+     Hue: -15.5,-0.5,0.0051
+     BendPower: 0.5
+     GrassPower: 1
+     Contrast: 0.99
+     Saturation: 0.75
+
+
+   - Name: PolarTreeIn
+     Density: 0.01
+     Snow: 0
+     spawn:
+       Min: 0.70
+       Max: 0.85
+       BushPower: 1.5
+       Noise: 2,0.005,3,0.4
+     scale:
+       Power: 5
+       Noise: 2,0.05,4,0.5
+     Hue: -15.5,-0.5,0.0051
+     BendPower: 0.5
+     GrassPower: 1
+     Contrast: 0.99
+     Saturation: 0.9
+
+   - Name: PolarTreeCore
+     Density: 0.01
+     Snow: 0
+     spawn:
+       Min: 0.80
+       Max: 1
+       BushPower: 1
+       Noise: 2,0.005,3,0.4
+     scale:
+       Power: 5
+       Noise: 2,0.05,4,0.5
+     Hue: 0,15,0.0051
+     BendPower: 0.7
+     GrassPower: 1
+     Contrast: 0.99
+     Saturation: 0.75
+
+
+
+
+   - Name: PlrOpen_S
+     Density: 0.01
+     Snow: 1
+     spawn:
+       Min: 0
+       Max: 0.5
+       BushPower: 1
+       Noise: 2,0.4,1,0.7
+     scale:
+       Power: 1
+       Noise: 2,0.99,4,0.5
+     Hue: 0,15,0.0051
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: Bush
+     Density: 0.01
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0
+       Noise: 2,0.4,2,0.5
+     scale:
+       Power: 0
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+
+
+
+
+  # ================== Next line
+
+    ## (If needing a mostly even coverage of _large_ decoration. E.g. for a Deep Forest's canopy trees. 
+                          # (Trying to minimize decoration overlaps for performance.)
+                          # (This covers a full biome, similar to a GrassDense / GrsDns)
+
+   - Name: EqualMeasure
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.268
+       Max: 0.28
+       BushPower: 0.5
+       Noise: 2,0.1,6,30
+     scale:
+       Power: 1
+       Noise: 2,0.99,4,0.5
+     Hue: 0,15,0.0051
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+   - Name: Equal_Out     # (The mirror setting to above - E,g, to ensure that rocks don't overlap the trees.)
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.7
+       Max: 0.715
+       BushPower: 0.5
+       Noise: 2,0.1,6,30
+     scale:
+       Power: 1
+       Noise: 2,0.99,4,0.5
+     Hue: 0,15,0.0051
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+   - Name: Equal_Wide    # (As above, but all of this wider spaced apart)
+     Density: 0.5
+     Snow: 0
+     spawn:
+       Min: 0.91
+       Max: 1
+       BushPower: 0.5
+       Noise: 2,0.1,6,30
+     scale:
+       Power: 1
+       Noise: 2,0.99,4,0.5
+     Hue: 0,15,0.0051
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+   - Name: . # == (Empty list slot) === 
+
+
+
+   - Name: SavannaTree   # For large and isolated decorations, rather evenly spaced apart
+     Density: 0.01
+     Snow: 0
+     spawn:
+       Min: 0.7
+       Max: 0.8
+       BushPower: 1
+       Noise: 2,0.4,1,0.7
+     scale:
+       Power: 5
+       Noise: 2,0.99,4,0.5
+     Hue: 0.5,15,0.0051
+     # BendPower: 1
+     # GrassPower: 1
+     # Contrast: 1.01
+     # Saturation: 1
+
+   # - Name: 
+   - Name: SavannaBush  # A bunch of smaller decoration very loosely clustering around the preset above ((Original name: ShrubLand_Svn))
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.6
+       Max: 1
+       BushPower: 2
+       Noise: 2,0.02,3,2
+     scale:
+       Power: 1.8
+       Noise: 3,0.02,2,0.45
+     Hue: 0,0,0.001
+     # BendPower: 1
+     # GrassPower: 1
+     # Contrast: 1.02
+     # Saturation: 0.8
+
+
+   - Name: SavannaSunny  # In the empty aresa between the above preset
+     Density: 0.1
+     Snow: 0
+     spawn:
+       Min: 0.0
+       Max: 0.4
+       BushPower: 2
+       Noise: 2,0.02,3,2
+     scale:
+       Power: 1.8
+       Noise: 3,0.02,2,0.45
+     Hue: 0,0,0.001
+     # BendPower: 1
+     # GrassPower: 1
+     # Contrast: 1
+     # Saturation: 1
+
+
+
+  # ================== Next line
+
+
+   - Name: Trees1
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.5
+       BushPower: 1
+       Noise: 1,0.02,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: Trees1_V
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.5
+       BushPower: 3
+       Noise: 1,0.02,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: -10,20,0.01
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+
+   - Name: Trees1_In    # At the center of the 'Trees1' preset
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0.0
+       Max: 0.3
+       BushPower: 3
+       Noise: 1,0.02,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: -5,5,0.01
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+
+   - Name: Trees1_Core
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0.0
+       Max: 0.25
+       BushPower: 3
+       Noise: 1,0.02,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: -10,20,0.01
+     BendPower: 1
+     GrassPower: 1.5
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+
+
+
+
+
+  # ================== Next line
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+
+
+
+
+   - Name: Grass4
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 1
+       BushPower: 0.5
+       Noise: 2,0.1,2,0.5
+     scale:
+       Power: -1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 0.7
+
+   - Name: Grs_5_In
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.5
+       BushPower: 1
+       Noise: 1,0.1,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+  # ================== Next line
+
+
+   - Name: . # == (Empty list slot) === 
+
+   - Name: . # == (Empty list slot) === 
+
+   - Name: Bushes3  # Resembles very closely Bushes1, just the edges a little bit more disturbed
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.5
+       BushPower: 1
+       Noise: 3,0.02,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: Trees2_Out
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0.4
+       Max: 0.8
+       BushPower: 3
+       Noise: 2,0.02,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.01
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+
+   - Name: . # == (Empty list slot) === 
+
+
+   - Name: . # == (Empty list slot) ===
+
+
+
+  # ================== Next line
+
+   - Name: StonesIn  # Center of stones
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.3
+       BushPower: 10
+       Noise: 2,0.02,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 0.7
+
+
+   - Name: StonesMid  # Edge ring around StonesIn
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0.2
+       Max: 0.35
+       BushPower: 5
+       Noise: 1,0.02,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 0.7
+
+   - Name: StonesOut   # Covers all of 'stonesIn' and 'StonesMid' area, and spreads extra far
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.5
+       BushPower: 1
+       Noise: 3,0.02,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0.001
+     BendPower: 1
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 1
+
+
+
+
+   - Name: Flowers1  # Very sparse tufts of flowers.
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0
+       Max: 0.3
+       BushPower: 4
+       Noise: 2,0.051,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0
+     BendPower: 0.25
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 0.7
+
+
+   - Name: Flowers2  # As above, but not overlapping with Flowers1
+     Density: 1
+     Snow: 0
+     spawn:
+       Min: 0.7
+       Max: 1
+       BushPower: 4
+       Noise: 2,0.051,2,0.5
+     scale:
+       Power: 1
+       Noise: 1,0.1,2,0.5
+     Hue: 0,0,0
+     BendPower: 2
+     GrassPower: 1
+     Contrast: 1
+     Saturation: 0.7
+
+
+
+   - Name: . # == (Empty list slot) === 
+
+   - Name: . # == (Empty list slot) === 
+
+
+  # ================== 
+
+
+Biome:
+   - BiomeClusterData:
+         - Name: Pole
+           IgnoreForcedBiome: True
+           Texture: [0, 0, 0.9]
+           SelectionCriteria:
+               - "+Lat > 0.975"
+           Color: [0.6, 0.6, 0.6]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           Decorations:
+           Grass:
+
+         - Name: CrustedIce
+           IgnoreForcedBiome: True
+           Texture: [10, 0, -0.5]
+           UndergroundLayers:
+               - [19, -1]
+               - [14, 1]
+           SelectionCriteria:
+               - "Height < 20"
+           Color: [0.2, 0.2, 0.5]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           Decorations:
+           Grass:
+
+         - Name: LayeredIce
+           IgnoreForcedBiome: True
+           Texture: [10, 0, -0.5]
+           UndergroundLayers:
+               - [19, -1]
+               - [14, 1]
+           SelectionCriteria:
+               - "Height < 50"
+           Color: [0.3, 0.4, 0.8]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           Decorations:
+               - [Rock_12_LoDed, 0.08, GrsMatInCore|Bp=2.00|Sp=0.10|Snow=0.36|Bri=0.90|Sat=2.00|Bend=1.00|Hue=150.00, 1.00]
+               - [CrystalStraight, 0.04, GrsMatIn2|Bp=2.00|Sp=0.10|Snow=0.00|Bri=1.00|Sat=5.00|Bend=1.00|Hue=330.00, 2.00]
+               - [RockResourceIron, 0.01, GrsMatIn2|Bp=2.00|Sp=0.10|Snow=0.30|Bri=0.96|Sat=1.00|Bend=1.00|Hue=355.00, 1.00]
+               - [RockResourceMagnesium, 0.05, GrsMatOut|Bp=2.00|Sp=0.10|Snow=0.45|Bri=1.05|Sat=0.70|Bend=1.00|Hue=200.00, 1.00]
+               - [CrystalIcePlate, 0.10, GrsMatInCore|Bp=2.00|Sp=0.10|Snow=0.38|Bri=1.00|Sat=0.50|Bend=1.00|Hue=350.00, 1.00]
+               - [RockResourceCarbon, 0.007, GrsMatInCore|Bp=2.00|Sp=0.10|Snow=0.20|Bri=1.00|Sat=5.00|Bend=1.00|Hue=0.00, 1.00]
+               - [RockResourceSilicon, 0.01, GrsMatOut|Bp=2.00|Sp=0.10|Snow=0.30|Bri=1.05|Sat=1.50|Bend=1.00|Hue=350.00, 1.00]
+           Grass:
+
+         - Name: Rifts
+           IgnoreForcedBiome: True
+           Texture: [11, 0, 0]
+           UndergroundLayers:
+               - [19, -1]
+               - [14, 1]
+           SelectionCriteria:
+               - "false"
+           Color: [0, 1, 0]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapOther
+           StampTries: 20
+           Stamps:
+               - RiftIce_01, 1
+           Temperature: 0
+           Decorations:
+           Grass:
+
+         - Name: TechnicalHeight
+           IgnoreForcedBiome: True
+           Texture: [10, 0, -0.5]
+           UndergroundLayers:
+               - [19, -1]
+               - [14, 1]
+           SelectionCriteria:
+               - "false"
+           Color: [0, 1, 0]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapOther
+           StampTries: 60
+           Stamps:
+               - DunesSea_01_BM, 0.7
+           Temperature: 0
+           Decorations:
+           Grass:
+
+         - Name: CryoVolcano_1
+           IgnoreForcedBiome: True
+           Texture: [6, 6, 0.5]
+           UndergroundLayers:
+               - [1, 2]
+               - [15, 2]
+               - [10, 1]
+               - [19, -1]
+               - [10, 1]
+               - [14, 1]
+           SelectionCriteria:
+               - "Height > 140"
+           Color: [1, 0.7, 0.1]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           Decorations:
+           Grass:
+
+         - Name: CryoVolcano
+           IgnoreForcedBiome: True
+           Texture: [1, 1, 0.5]
+           UndergroundLayers:
+               - [1, 2]
+               - [15, 2]
+               - [10, 1]
+               - [19, -1]
+               - [10, 1]
+               - [14, 1]
+           SelectionCriteria:
+               - "Height > 120"
+           Color: [1, 0.6, 0]
+           StampProb: 0.005
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapOther
+           StampTries: 0
+           Stamps:
+               - Volcanic_01a, 1
+           Temperature: 0
+           Decorations:
+           Grass:
+
+         - Name: Mountains
+           IgnoreForcedBiome: True
+           Texture: [1, 4, 0.5, 2, 7, 0.5, 0]
+           UndergroundLayers:
+               - [1, 2]
+               - [15, 30]
+               - [10, 1]
+               - [19, -1]
+               - [10, 1]
+               - [14, 1]
+           SelectionCriteria:
+               - "Height > 100"
+           Color: [0.7, 0.4, 0.2]
+           StampProb: 0.025
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapOther
+           StampTries: 0
+           Stamps:
+               - MountainEroded_01_BM, 0.5
+               - CraterMoon_2, 0.15
+           Temperature: 0
+           Decorations:
+               - [Rock_02_LoDed, 0.40, SunEdgRing|Bp=2.00|Sp=1.00|Snow=0.00|Bri=1.40|Sat=1.00|Bend=1.00|Hue=20.00, 0.40]
+               - [RockResourceCarbon, 0.30, SunEdgRngCor|Bp=0.30|Sp=0.00|Snow=0.20|Bri=0.99|Sat=4.00|Bend=1.00|Hue=0.00, 1.00]
+               - [RockResourceCobalt, 0.10, SunEdgRngCor|Bp=0.50|Sp=0.00|Snow=0.25|Bri=1.40|Sat=0.50|Bend=1.00|Hue=0.00, 0.60]
+               - [RockResourceSilicon, 0.50, SunEdgRngCor|Bp=1.00|Sp=0.00|Snow=0.00|Bri=1.00|Sat=2.00|Bend=1.00|Hue=0.00, 0.50]
+           Grass:
+
+         - Name: RegolithEdge
+           IgnoreForcedBiome: True
+           Texture: [4, 0, 0.5]
+           UndergroundLayers:
+               - [7, 1]
+               - [10, 5]
+               - [19, -1]
+               - [10, 1]
+               - [15, 20]
+               - [14, 1]
+           SelectionCriteria:
+               - "Height < 71"
+               - "Humidity > 0.13"
+           Color: [0.4, 0.4, 0.7]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           Decorations:
+               - [RockGrey01Large, 0.008, Free, 1.00]
+               - [RockGrey02Large, 0.002, Free, 1.00]
+               - [RockResourceIron, 0.001, Empty, 1.00]
+               - [RockResourceMagnesium, 0.0001, Empty, 1.00]
+           Grass:
+
+         - Name: PoleEdge
+           IgnoreForcedBiome: True
+           Texture: [0, 11, 0]
+           UndergroundLayers:
+               - [15, 60]
+               - [10, 1]
+               - [19, -1]
+               - [10, 2]
+               - [14, 1]
+           SelectionCriteria:
+               - "+Lat > 0.80"
+               - "Height < 81"
+           Color: [0.55, 0.55, 1]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           Decorations:
+               - [Rock_Group_21_LoDed, 0.10, SunEdgRing|Bp=2.00|Sp=0.00|Snow=0.30|Bri=0.80|Sat=2.50|Bend=1.00|Hue=180.00, 1.00]
+               - [Rock_13_LoDed, 0.50, SunEdgRing|Bp=3.00|Sp=0.00|Snow=0.30|Bri=0.90|Sat=3.00|Bend=1.00|Hue=150.00, 3.00]
+               - [Rock_small_1_1, 0.05, SunEdgRngCor|Bp=5.00|Sp=1.00|Snow=0.30|Bri=0.95|Sat=1.90|Bend=1.00|Hue=150.00, 10.00]
+               - [CrystalStraight, 0.01, SunEdgRing|Bp=2.00|Sp=0.00|Snow=4.00|Bri=1.10|Sat=7.00|Bend=1.00|Hue=200.00, 2.00]
+               - [RockResourceMagnesium, 0.10, SunEdgRngCor|Bp=0.00|Sp=0.00|Snow=0.20|Bri=1.00|Sat=2.00|Bend=1.00|Hue=50.00, 2.00]
+               - [CrystalIcePlate, 0.10, SunEdgRing|Bp=3.00|Sp=0.00|Snow=0.40|Bri=1.10|Sat=1.00|Bend=1.00|Hue=300.00, 3.00]
+           Grass:
+
+         - Name: MethaneIce
+           IgnoreForcedBiome: True
+           Texture: [0, 11, 0]
+           UndergroundLayers:
+               - [15, 60]
+               - [10, 1]
+               - [19, -1]
+               - [10, 2]
+               - [14, 1]
+           SelectionCriteria:
+               - "Height < 81"
+           Color: [0.5, 0.5, 1]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           Decorations:
+               - [Rock_Group_21_LoDed, 0.10, SunEdgRing|Bp=2.00|Sp=0.00|Snow=0.30|Bri=0.80|Sat=2.50|Bend=1.00|Hue=180.00, 1.00]
+               - [Rock_13_LoDed, 0.50, SunEdgRing|Bp=3.00|Sp=0.00|Snow=0.30|Bri=0.90|Sat=3.00|Bend=1.00|Hue=150.00, 3.00]
+               - [Rock_small_1_1, 0.05, SunEdgRngCor|Bp=5.00|Sp=1.00|Snow=0.30|Bri=0.95|Sat=1.90|Bend=1.00|Hue=150.00, 10.00]
+               - [CrystalStraight, 0.01, SunEdgRing|Bp=2.00|Sp=0.00|Snow=4.00|Bri=1.10|Sat=7.00|Bend=1.00|Hue=200.00, 2.00]
+               - [RockResourceMagnesium, 0.10, SunEdgRngCor|Bp=0.00|Sp=0.00|Snow=0.20|Bri=1.00|Sat=2.00|Bend=1.00|Hue=50.00, 2.00]
+               - [CrystalIcePlate, 0.10, SunEdgRing|Bp=3.00|Sp=0.00|Snow=0.40|Bri=1.10|Sat=1.00|Bend=1.00|Hue=300.00, 3.00]
+           Grass:
+
+         - Name: PoleEdge_1
+           IgnoreForcedBiome: True
+           Texture: [5, 3, 0]
+           UndergroundLayers:
+               - [15, 60]
+               - [10, 1]
+               - [19, -1]
+               - [10, 2]
+               - [14, 1]
+           SelectionCriteria:
+               - "+Lat > 0.80"
+           Color: [0.75, 0.75, 1]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           Decorations:
+               - [Rock_Group_21_LoDed, 0.10, SunEdgRing|Bp=2.00|Sp=0.00|Snow=0.30|Bri=0.80|Sat=2.50|Bend=1.00|Hue=50.00, 1.00]
+               - [Rock_13_LoDed, 0.50, SunEdgRing|Bp=3.00|Sp=0.00|Snow=0.30|Bri=0.90|Sat=3.00|Bend=1.00|Hue=150.00, 3.00]
+               - [Rock_small_1_1, 0.05, SunEdgRngCor|Bp=5.00|Sp=1.00|Snow=0.30|Bri=0.95|Sat=1.90|Bend=1.00|Hue=150.00, 10.00]
+               - [CrystalStraight, 0.01, SunEdgRing|Bp=2.00|Sp=0.00|Snow=4.00|Bri=1.10|Sat=7.00|Bend=1.00|Hue=200.00, 2.00]
+               - [RockResourceMagnesium, 0.10, SunEdgRngCor|Bp=0.00|Sp=0.00|Snow=0.20|Bri=1.00|Sat=3.00|Bend=1.00|Hue=50.00, 2.00]
+               - [CrystalIcePlate, 0.10, SunEdgRing|Bp=3.00|Sp=0.00|Snow=0.40|Bri=1.10|Sat=1.00|Bend=1.00|Hue=200.00, 3.00]
+               - [RockResourceCopper, 0.07, SunEdgRing|Bp=0.00|Sp=0.00|Snow=0.35|Bri=1.00|Sat=3.00|Bend=1.00|Hue=60.00, 4.00]
+               - [RockResourceIron, 0.01, Sunny_V_Edge|Bp=0.00|Sp=0.00|Snow=0.38|Bri=0.95|Sat=2.00|Bend=1.00|Hue=330.00, 4.00]
+           Grass:
+
+         - Name: MethaneIceEdge
+           IgnoreForcedBiome: True
+           Texture: [2, 11, 0]
+           UndergroundLayers:
+               - [15, 60]
+               - [10, 1]
+               - [19, -1]
+               - [10, 2]
+               - [14, 1]
+           SelectionCriteria:
+               - "Height < 85"
+               - "+Lat < 0.80"
+           Color: [0.7, 0.7, 1]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapOther
+           StampTries: 25
+           Stamps:
+               - IceGrabenFlat_RM, 1
+           Temperature: 0
+           Decorations:
+               - [Rock_Group_21_LoDed, 0.10, SunEdgRing|Bp=2.00|Sp=0.00|Snow=0.30|Bri=0.80|Sat=2.50|Bend=1.00|Hue=50.00, 1.00]
+               - [Rock_13_LoDed, 0.50, SunEdgRing|Bp=3.00|Sp=0.00|Snow=0.30|Bri=0.90|Sat=3.00|Bend=1.00|Hue=150.00, 3.00]
+               - [Rock_small_1_1, 0.05, SunEdgRngCor|Bp=5.00|Sp=1.00|Snow=0.30|Bri=0.95|Sat=1.90|Bend=1.00|Hue=150.00, 10.00]
+               - [CrystalStraight, 0.01, SunEdgRing|Bp=2.00|Sp=0.00|Snow=4.00|Bri=1.10|Sat=7.00|Bend=1.00|Hue=200.00, 2.00]
+               - [RockResourceMagnesium, 0.10, SunEdgRngCor|Bp=0.00|Sp=0.00|Snow=0.20|Bri=1.00|Sat=3.00|Bend=1.00|Hue=50.00, 2.00]
+               - [CrystalIcePlate, 0.10, SunEdgRing|Bp=3.00|Sp=0.00|Snow=0.40|Bri=1.10|Sat=1.00|Bend=1.00|Hue=200.00, 3.00]
+               - [RockResourceCopper, 0.07, SunEdgRing|Bp=0.00|Sp=0.00|Snow=0.35|Bri=1.00|Sat=3.00|Bend=1.00|Hue=60.00, 4.00]
+               - [RockResourceIron, 0.01, Sunny_V_Edge|Bp=0.00|Sp=0.00|Snow=0.38|Bri=0.95|Sat=2.00|Bend=1.00|Hue=330.00, 4.00]
+           Grass:
+
+         - Name: LowMountains
+           IgnoreForcedBiome: True
+           Texture: [7, 7, 0]
+           UndergroundLayers:
+               - [1, 2]
+               - [10, 2]
+               - [19, 5]
+               - [10, 1]
+               - [15, -1]
+               - [14, 1]
+           SelectionCriteria:
+               - "Height > 90"
+           Color: [0.65, 0.3, 0.1]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapOther
+           StampTries: 5
+           Stamps:
+               - MountainEroded_01_BM, 0.5
+           Temperature: 0
+           Decorations:
+               - [Rock_small_1_1, 0.20, Sunny_V_Edge|Bp=3.00|Sp=1.00|Snow=0.00|Bri=1.00|Sat=5.00|Bend=1.00|Hue=100.00, 1.00]
+               - [RockResourceMagnesium, 0.02, Sunny_V_Edge|Bp=0.00|Sp=0.00|Snow=0.00|Bri=1.00|Sat=3.00|Bend=1.00|Hue=0.00, 1.00]
+               - [RockResourceCarbon, 0.01, SunEdgRing|Bp=0.50|Sp=0.50|Snow=0.33|Bri=0.91|Sat=3.00|Bend=1.00|Hue=0.00, 0.50]
+           Grass:
+
+         - Name: Regolith
+           Texture: [5, 3, 0]
+           UndergroundLayersDefault: True
+           UndergroundLayers:
+               - [6, 8]
+               - [10, 2]
+               - [19, -1]
+               - [10, 1]
+               - [15, 20]
+               - [14, 1]
+           SelectionCriteria:
+               - "true"
+           Color: [0.5, 0.5, 0.5]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           Decorations:
+               - [Rock_03_LoDed, 0.01, BigPlant|Bp=1.00|Sp=2.00|Snow=0.20|Bri=1.20|Sat=0.50|Bend=1.00|Hue=30.00, 0.50]
+               - [RockGrey01Large, 0.05, Sunny|Bp=0.00|Sp=0.00|Snow=0.00|Bri=1.10|Sat=1.00|Bend=1.00|Hue=0.00, 1.00]
+               - [Rock_01_LoDed, 0.05, Sunny|Bp=1.00|Sp=0.00|Snow=0.20|Bri=1.20|Sat=0.50|Bend=1.00|Hue=30.00, 0.70]
+               - [RockGrey02Large, 0.05, Empty|Bp=1.00|Sp=2.00|Snow=0.30|Bri=1.05|Sat=1.50|Bend=1.00|Hue=100.00, 0.50]
+               - [RockResourceCarbon, 0.008, Sunny|Bp=0.00|Sp=0.00|Snow=0.20|Bri=0.99|Sat=4.00|Bend=1.00|Hue=200.00, 1.00]
+               - [RockResourceCopper, 0.002, Sunny|Bp=0.00|Sp=2.00|Snow=0.25|Bri=1.20|Sat=0.50|Bend=1.00|Hue=340.00, 0.50]
+               - [RockResourceMagnesium, 0.001, Sunny|Bp=0.00|Sp=0.00|Snow=0.00|Bri=1.00|Sat=1.00|Bend=1.00|Hue=0.00, 1.00]
+           Grass:
+
+
+
+
+# Playfield Configuration
+# IMPORTANT: YAML files use spaces as indentation. Please don't use TABs - tab indentation is forbidden: http://yaml.org/faq.html
+
+
+
+
+## ============== T1 Hover miner world.  ================
+# (Minimal) Sathium and Carbon world - CV construction, and some upkeep materials.
+
+# Only few BA here. Eremites, Pirates, Zirax Ghyst, Zirax Epsilon, a e.g. Kriel...
+# The Ghyst may even spawn in (some) other faction's territory. These guys are snooping around EVERYWHERE =D
+
+
+
+
+
+Description: |
+  [c][808080][i]NOTE:   This playfield is a [b]WIP[/b].[-][/c][/i] 
+  
+  [c]Lonely. Dark. [i][b]Cold[/b][/i].
+  [c][808080]Meager resources - Buried deep, but very easy to mine.[-][/c]
+  
+  Far away from the star, this world is so frozen that even Nitrogen stops being a gas, and condenses on its surface.
+  
+  At such temperatures, fluid water takes the role of lava, while water ice is 'rock'.
+  
+  Once a century, the star will heat this place barely enough for the water in the inner crust to expand - It then spews out to the surface, in a kind of colorful 'ice volcano', and distributes with it other materials all around.
+  
+  This keeps the surface young; but also hides all meteorite impact craters (and their resources).
+  
+  
+  ... Only very few people choose to live at such a harsh and remote place. 
+  [i]A tiny base for them to hide, to rest, to find calm, or maybe their own self...[/i]
+  
+  Trying to ignore those military people, or those lawless ones, claiming [i]'this is the perfect spot!'[/i]
+  
+  - They will come, they will go. The ice will stay.
+
+
+
+
+OrbitUsesLightColor: True  
+LightZenithColor: "0.3, 0.3, 0.3"   # Doesn't have any effect on this playfield (since no atmo), but will make the orbit playfield as bright as the playfield dayside.
+
+
+
+PlanetType: NitrogenVolcanic
+PlayfieldType: Planet
+Difficulty: 2
+
+LandClaimZone: Device
+
+
+# Atmosphere and Sky
+AtmosphereEnabled: False
+
+# Light
+DayLightIntensity: 0.4 
+NightLightIntensity: 0.1
+
+DayShadowStrength: 0.95         # hardcoded, no effect?
+NightShadowStrength: 0.5        # hardcoded, no effect
+
+
+# Sun
+SunFlare: EnvironmentalEffects/SunFlareWhiteMoon
+
+
+
+
+SpecialEffectsLocal:
+
+  - Name: EnvironmentalEffects/Sparks
+    Biome: [ LavaFields ]
+    Time: Day
+    MaxHeight: 10
+
+SpecialEffectsGlobal:
+
+
+
+
+
+# ==============================================================
+
+### Resource Deposits
+RandomResources:
+    - Name: CarbonResource # Very poor and shallow
+      Biome: [ Rifts, MethaneIce, MethaneIceEdge, SmallCrater, SmallCrater_1 ]
+      IsScalingCount: True
+      CountMinMax: [ 3, 5 ]
+      SizeMinMax: [ 4, 5 ]
+      DepthMinMax: [ 3, 7 ]
+      DroneProb: 0.3
+      MaxDroneCount: 1
+
+
+    - Name: IronResource  #
+      Biome: [ CryoVolcano, Mountains, LowMountains ]
+      IsScalingCount: True    # Tiny; always there
+      CountMinMax: [ 1, 1 ]
+      SizeMinMax: [ 4, 5 ]
+      DepthMinMax: [ 20, 30 ]
+      DroneProb: 0.2
+      MaxDroneCount: 1 
+
+    - Name: IronResource  # Below ice; small -> May need HV excavator
+      Biome: [ CryoVolcano ]
+      IsScalingCount: True 
+      CountMinMax: [ 0, 1 ]
+      SizeMinMax: [ 5, 6 ]
+      DepthMinMax: [ 40, 50 ]
+      DroneProb: 0.2
+      MaxDroneCount: 1 
+
+
+    - Name: SiliconResource  #
+      Biome: [ CryoVolcano, Mountains, LowMountains ]
+      IsScalingCount: True    # Tiny; sometimes
+      CountMinMax: [ 0, 2 ]
+      SizeMinMax: [ 3, 4 ]
+      DepthMinMax: [ 20, 30 ]
+      DroneProb: 0.2
+      MaxDroneCount: 1 
+
+
+
+    - Name: MagnesiumResource  # Mountains, shallow, very poor
+      Biome: [ CryoVolcano, Mountains, LowMountains ]
+      IsScalingCount: True 
+      CountMinMax: [ 1, 2 ]
+      SizeMinMax: [ 2, 3 ]
+      DepthMinMax: [ 5, 10 ]
+      DroneProb: 0.7
+      MaxDroneCount: 1 
+      
+    - Name: MagnesiumResource  # Below ice; bigger -> Needs HV excavator or autominer
+      Biome: [ CryoVolcano, Mountains, LowMountains ]
+      IsScalingCount: True 
+      CountMinMax: [ 1, 2 ]
+      SizeMinMax: [ 6, 7 ]
+      DepthMinMax: [ 70, 80 ]
+      DroneProb: 0.2
+      MaxDroneCount: 1 
+
+
+    - Name: AluminiumResource
+      # IsScalingCount: True
+      CountMinMax: [ 0, 1 ]
+      SizeMinMax: [ 2, 3 ]  # Ca 20-67 units
+      DroneProb: 0.2
+      MaxDroneCount: 1
+      DepthMinMax: [ 35, 60 ] # Barely in Drone reach
+      DistTypeCylinder:
+        MaxRadius: 13
+        YVariance: 10
+
+
+
+    - Name: SathiumResource 
+      IsScalingCount: True
+      Biome: [ CrustedIce, RegolithEdge, MethaneIce, MethaneIceEdge ]
+      CountMinMax: [ 1, 1 ]
+      SizeMinMax: [ 5, 6 ]  # Minimal deposit for building up a CV / Warp
+      DroneProb: 1
+      MaxDroneCount: 2
+      DepthMinMax: [ 70, 80 ]  # Far out of drone reach, needs HV miner or Autominer
+      # DistTypeCylinder:
+        # MaxRadius: 13
+        # YVariance: 10
+
+    - Name: PentaxidResource
+      IsScalingCount: True
+      CountMinMax: [ 0, 2 ]
+      SizeMinMax: [ 4, 4 ]  # Ca 67 units each (50% penalty)
+      DroneProb: 0.2
+      MaxDroneCount: 2
+      DepthMinMax: [ 35, 60 ] # Barely in Drone reach
+      DistTypeCylinder:
+        MaxRadius: 13
+        YVariance: 10
+
+### Resource Asteroids
+AsteroidResources:
+     - Name: CarbonResource
+       Threshold: 0.1
+       Amount: 0.1
+     - Name: MagnesiumResource
+       Threshold: 0.1
+       Amount: 0.1
+
+
+### POIs
+POIs:
+    Random:
+
+
+         # =====
+         # NOTE: Ghyst POI may spawn even in other faction territory, but cannot get placed if those other factions already have POI here.
+         # =====
+
+
+
+        # ===== REGULAR FACTION SPAWNS ==========================================================
+        # =======================================================================================
+
+
+         # Zirax Epsilon ====== 
+
+        - GroupName: EpsilonDronebase          #CommandCenter
+          Faction: Epsilon  
+          Biome: [ LowMountains, Mountains, CryoVolcano ]
+          NoShieldReload: True
+          IsCommandCenter: True
+          DroneBaseSetup: DroneBaseSetupEps
+          CountMinMax: [ 0, 1 ]   # May not aways spawn
+          DroneProb: 1.0
+          DronesMinMax: [ 4, 5 ] 
+          ReserveCount: 5
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+        - GroupName: EpsilonAuxT2
+          Faction: Epsilon  
+          Biome: [ LowMountains, Mountains, CryoVolcano ]
+          NoShieldReload: True
+          CountMinMax: [ 2, 2 ]
+          IsScalingCount: True 
+          DroneProb: 0.7
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnResource: ["PentaxidResource:0-1"]
+          ResourceDistance: 100
+          SpawnPOINear: [EpsilonDronebase ]
+          SpawnPOINearRange: [100, 500]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: EpsilonAuxT1
+          Faction: Epsilon  
+          Biome: [ LowMountains, Mountains, CryoVolcano ]
+          NoShieldReload: True
+          CountMinMax: [ 2, 2 ]
+          IsScalingCount: True 
+          DroneProb: 0.7
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOINear: [EpsilonDronebase ]
+          SpawnPOINearRange: [400, 2000]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+        # ============ KRIEL ============= 
+
+        - GroupName: KrielMain   # Kriel don't like this place much
+          BiomesExcluded: [ PoleEdge, PoleEdge_1 ]
+          Faction: Kriel    
+          NoShieldReload: True
+          CountMinMax: [ 0, 1 ]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+
+        # ============ ARKENIAN ============= 
+
+        - GroupName: TS_Bog
+          Faction: ArkenianRepublic  
+          Biome: [ LowMountains, Mountains, CryoVolcano ]
+          NoShieldReload: True
+          CountMinMax: [ 0, 1 ]   # May not aways spawn
+          DroneProb: 1.0
+          DronesMinMax: [ 4, 5 ] 
+          ReserveCount: 5
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+        # ============ CIVILIANS / COLONISTS ============= 
+
+        - GroupName: CivilSettlement   # Only for very desperate colonists here... (Even less spawn chances due to galaxyconfig -> About 0.2 chance.)
+          Biome: [ LowMountains, Mountains, CryoVolcano ]
+          Faction: Colonists
+          NoShieldReload: True
+          CountMinMax: [ 0, 1 ]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+
+
+        # ============ LEGACY FACTION ============= 
+        - GroupName: LegacyFloatingT1
+          Faction: TheLegacy  
+          FactionTerritory: [PlayerAssist, TheLegacy]   # Will only spawn in silent quarter.
+          BiomesExcluded: [ PoleEdge, PoleEdge_1 ]
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 0.0
+          DronesMinMax: [ 1, 1 ]
+          SpawnPOIAvoid: [LegacyFloatingT1]  
+          SpawnPOIAvoidDistance: 2000 #
+          Properties: 
+            - Key: Music
+              Value: EvilWhispering
+            - Key: SI
+              Value: Off
+            - Key: RegenAfter
+              Value: 720
+
+
+
+        # ===== SPECIAL FACTION SPAWNS ==========================================================
+        # =======================================================================================
+
+
+
+
+         # Zirax Ghyst ======  # May spawn in a lot of faction spaces... Snooping around. -  Will not spawn when Epsilon are already there.
+
+
+        - GroupName: GhystAuxT1  # Forward base - May spawn only in None territory
+          Faction: Ghyst  
+          BiomesExcluded: [ PoleEdge, PoleEdge_1 ]
+          FactionTerritory: [All]   # Snooping on all the big factions... - will NOT be placed in SilentQuarter, Tesch...
+          NoShieldReload: True
+          CountMinMax: [ 0, 1 ]
+          DroneProb: 0.7
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOIAvoid: [DroneBaseT1, EpsilonDronebase, EpsilonAuxT2, GhystAuxT2, TS_Bog, CivilSettlement, KrielMain, LegacyFloatingT1]  
+          SpawnPOIAvoidDistance: 40000 # Bigger than the planet
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+        - GroupName: GhystAuxT1  # Forward base - May spawn much easier
+          Faction: Ghyst  
+          BiomesExcluded: [ PoleEdge, PoleEdge_1 ]
+          FactionTerritory: [Zirax, ArkenianRepublic, Kriel, PrennFederation, Farr, STRY]   # Snooping on all the big factions... - will NOT be placed in SilentQuarter, Tesch...
+          NoShieldReload: True
+          CountMinMax: [ 0, 1 ]
+          DroneProb: 0.7
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOIAvoid: [DroneBaseT1, EpsilonDronebase, EpsilonAuxT2, GhystAuxT2, TS_Bog, CivilSettlement, KrielMain, LegacyFloatingT1]  
+          SpawnPOIAvoidDistance: 40000 # Bigger than the planet
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+         # Zirax Ghyst  Extra ====== 
+        - GroupName: DroneBaseT1          #CommandCenter. Only spawns in Zirax territory, unclaimed, or a warzone.
+          Faction: Ghyst  
+          Biome: [ LowMountains, Mountains, CryoVolcano ]
+          FactionTerritory: [Zirax, STRY]
+          NoShieldReload: True
+          IsCommandCenter: True
+          DroneBaseSetup: DroneBaseSetupGhy
+          CountMinMax: [ 0, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 4, 5 ] 
+          ReserveCount: 5
+          SpawnPOIAvoid: [EpsilonDronebase]    # Will not appear if there are Epsilon
+          SpawnPOIAvoidDistance: 40000 # Bigger than the planet
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+        - GroupName: GhystAuxT1
+          Faction: Ghyst  
+          BiomesExcluded: [ LowMountains, Mountains, CryoVolcano ]
+          FactionTerritory: [Zirax, STRY]
+          NoShieldReload: True
+          CountMinMax: [ 2, 2 ]
+          IsScalingCount: True 
+          DroneProb: 0.7
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOIAvoid: [EpsilonDronebase]    # Will not appear if there are Epsilon
+          SpawnPOIAvoidDistance: 40000 # Bigger than the planet
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+        # ============ PIRATES ============= 
+
+        - GroupName: PiratesMain   # Will only spawn when there is no other large faction here.
+          Biome: [ LowMountains, Mountains, CryoVolcano ]
+          Faction: Pirates
+          FactionTerritory: [Zirax, ArkenianRepublic, Kriel, PrennFederation, Farr, STRY, Pirates]   # 
+          NoShieldReload: True
+          CountMinMax: [ 1, 1 ]
+          SpawnPOIAvoid: [DroneBaseT1, EpsilonDronebase, EpsilonAuxT2, GhystAuxT2, TS_Bog, CivilSettlement, KrielMain, LegacyFloatingT1]  
+          SpawnPOIAvoidDistance: 40000 # Bigger than the planet = Will avoid this place if somebody else is already here.
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+        - GroupName: JunkT2       # next to Pirate centers
+          Faction: None  
+          NoShieldReload: True 
+          CountMinMax: [ 2, 3 ]
+          DroneProb: 0.0
+          DronesMinMax: [ 1, 1 ]
+          ReserveCount: 0
+          SpawnPOIAvoid: [JunkT2]  
+          SpawnPOIAvoidDistance: 250
+          SpawnPOINear: [PiratesMain]
+          SpawnPOINearRange: [150, 400]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: CrashedShip       # next to Pirate centers
+          Faction: None  
+          NoShieldReload: True 
+          CountMinMax: [ 0, 1 ]
+          SpawnPOINear: [PiratesMain]
+          SpawnPOINearRange: [150, 400]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+        # ============ HERMITS ============= 
+
+
+        - GroupName: Ruins     # Hermit stand-in, WIP. 
+          # Faction: Warlord    # No faction, will default to alien, hostile.
+          BiomesExcluded: [ PoleEdge, PoleEdge_1 ]
+          NoShieldReload: True
+          CountMinMax: [ 1, 1 ]
+          SpawnPOIAvoid: [LegacyFloatingT1]  
+          SpawnPOIAvoidDistance: 40000
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: JunkT2  #
+          Faction: None
+          CountMinMax: [ 1, 2 ]
+          SpawnPOIAvoid: [JunkT2]
+          SpawnPOIAvoidDistance: 300
+          SpawnPOINear: [Ruins ]
+          SpawnPOINearRange: [0, 400]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: CrashedShip  # Rare
+          Biome: [ MethaneIce, MethaneIceEdge ]
+          Faction: None
+          CountMinMax: [ 0, 1 ]
+          SpawnPOINear: [Ruins ]
+          SpawnPOINearRange: [300, 1800]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+
+
+         # ============= FILLER CIVILISATION JUNK ============
+        - GroupName: JunkT1
+          Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, DeepDust, CrustedIce ]
+          Faction: None      
+          CountMinMax: [5, 7 ]
+          IsScalingCount: True
+          DroneProb: 0.2
+          DronesMinMax: [ 1, 1]
+          ReserveCount: 0
+          TroopTransport: False
+          # SpawnPOIAvoid: [ChainAnchor06, ChainAnchor01]
+          # SpawnPOIAvoidDistance: 1500
+          SpawnPOINear: [EpsilonDronebase, DroneBaseT1, CivilSettlement ]
+          SpawnPOINearRange: [0, 700 ]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+
+
+
+
+
+    FixedPlayerStart:
+        - Mode: Debug
+          Pos: [ 2000, 70, 0 ]
+          RotY: 125
+          Armor: ArmorMedium
+
+        - Mode: Survival
+          Pos: [ 2000, 70, 0 ]
+          RotY: 125
+          Armor: ArmorMedium
+
+
+
+
+## ========================================================================
+## ====================== DRONEBASE SETUPS ================================ (Will respawn faction drones & may start BA raids in some cases)
+## ========================================================================
+
+## This planet has no breatable atmosphere. Troopers are mostly robots (with the Zirax wearing masks)
+
+
+DroneBaseSetup:
+  Random:
+        - GroupName: DroneBaseSetupEps
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallFast01Minigun
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneSmallFast01Rocket  
+                Amount: 100
+                Extra: 0  
+
+              - Name: DroneSmallFast01Minigun    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: ZiraxMale
+                Amount: 500
+                Extra: 3
+
+              - Name: ZiraxRocket
+                Amount: 500
+                Extra: 3
+
+              - Name: RipperDog
+                Amount: 150
+                Extra: 3
+
+              - Name: Mechanoid
+                Amount: 300
+                Extra: 3
+
+
+
+        - GroupName: DroneBaseSetupGhy
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallFast01Minigun
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneSmallFast01Rocket  
+                Amount: 100
+                Extra: 0  
+
+              - Name: DroneSmallFast01Minigun    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: ZiraxMale
+                Amount: 500
+                Extra: 3
+
+              - Name: ZiraxRocket
+                Amount: 500
+                Extra: 3
+
+              # - Name: RipperDog
+                # Amount: 150
+                # Extra: 3
+
+              - Name: Mechanoid
+                Amount: 300
+                Extra: 3
+
+
+        # - GroupName: DroneBaseSetupPol
+          # DronesMinMax: [ 3, 5 ]
+          # ReserveCount: 5
+          # DroneProb: 1.0
+          # Difficulty: 5
+          # PresetStyle: 2
+
+          # Stock:
+              # - Name: DroneSmallPolarisLaser
+                # Amount: 300
+                # Extra: 0
+
+              # - Name: DroneSmallFast01Minigun
+                # Amount: 100
+                # Extra: 0  
+
+              # - Name: DroneSmallPolarisLaser    # Base attack drones  
+                # Amount: Infinite
+                # Extra: 1
+
+              # - Name: DroneSmallAttackBase
+                # Amount: Infinite
+                # Extra: 1
+
+              # - Name: DroneTroopsTransport
+                # Amount: Infinite
+                # Extra: 2
+
+              # - Name: AssaultCyborg
+                # Amount: 500
+                # Extra: 3
+
+              # - Name: AssaultCyborgCommando
+                # Amount: 100
+                # Extra: 3
+
+DroneSpawning:
+    Random:
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: -5000
+          Radius: 2000
+    
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: -2500
+          Radius: 1500
+
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: 2500
+          Radius: 1500
+          
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: 5000
+          Radius: 2000
+
+
+
+SpawnRateZones: 
+
+
+
+
+
+SpawnZones:
+
+
+     # ====================
+     # MARKER ZONES
+     # (To easily find important POI in the SSG  - - has no other function. 
+     # Please keep these active.)
+     # ====================
+
+   - SpawnAt: [START]  # Marker
+     Radius: 2500
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "0.0, 0.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+   - SpawnAt: [EpsilonDronebase]  # Marker - Dronebase Epsilon
+     Radius: 600
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+   - SpawnAt: [DroneBaseT1]   # Marker - Dronebase Ghyst
+     Radius: 600
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.5, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+   - SpawnAt: [EpsilonDronebase]  # Marker - Warlord Dronebase
+     Radius: 600
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+
+   - SpawnAt: [CrashedShip]  # Marker - Civilisation cluster
+     Radius: 120
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+
+
+   - SpawnAt: [Ruins]  # Marker (Eremite)
+     Radius: 200
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "0.0, 0.0, 1.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+
+
+     # ====================
+     # TROOP ZONES
+     # ====================
+
+
+
+
+
+   # - SpawnAt: [PiratesDroneBase, PiratesMain]    # Troops closest to base. 'Doorstoppers'
+     # # BiomesExcluded: [RadiatedFog, Hotspot]
+     # Radius: 100
+     # RadiusRandom: 0
+     # RateMultiplyerCenter: 1.0
+     # RateMultiplyerEdge: 1.0
+     # Color: "0.4, 1.0, 1.0, 1.0" 
+     # Entities:
+       # - Names: [PiratesRobotPatrolSmall]  # (x2 creatures)
+         # Biomes: [Any]
+         # Amount: 200
+         # Period: Always
+         # DelayMinMax: [-1, -1]  # troops do not respawn
+       # - Names: [PiratesMixedPatrol]      # (x2 creatures)
+         # Biomes: [Any]
+         # Amount: 200
+         # Period: Always
+         # DelayMinMax: [-1, -1]  # troops do not respawn
+
+
+
+
+
+Build: 4808

@@ -1,0 +1,26 @@
+var interface_eleon_1_1_modding_1_1_i_pda =
+[
+    [ "Activate", "interface_eleon_1_1_modding_1_1_i_pda.html#a7c739744bbb665f4e2283518cbb60e46", null ],
+    [ "CreateId", "interface_eleon_1_1_modding_1_1_i_pda.html#a1bfbc5d82d73543860ed9c5bfdae5fb1", null ],
+    [ "CreateTimer", "interface_eleon_1_1_modding_1_1_i_pda.html#a537ca2ca6cf1a9d3dd36434b78b4b91d", null ],
+    [ "CreateWaveAttack", "interface_eleon_1_1_modding_1_1_i_pda.html#a70e18d46bdea06451913f6c9a5e9c260", null ],
+    [ "GetBlockLocation", "interface_eleon_1_1_modding_1_1_i_pda.html#abf9faa995734af09bbbdfebeeae3fdfb", null ],
+    [ "GetBlockLocation", "interface_eleon_1_1_modding_1_1_i_pda.html#a6fe2fb1804b45513e0a56fd07e2b632b", null ],
+    [ "GetBlockName", "interface_eleon_1_1_modding_1_1_i_pda.html#a72444e8d9aae5615b4156b8cfd339f9b", null ],
+    [ "GetPlayfieldByPlanetType", "interface_eleon_1_1_modding_1_1_i_pda.html#a3bcaca2f1cefbe5b2778f302e49bde2c", null ],
+    [ "GetPoiEntityId", "interface_eleon_1_1_modding_1_1_i_pda.html#a52f6ef431208c78e648e46bea1335013", null ],
+    [ "GetPoiLocation", "interface_eleon_1_1_modding_1_1_i_pda.html#a56a77272c4e2ffb58041a6c1b5fcbc79", null ],
+    [ "GetVectorInt3FromGameEvent", "interface_eleon_1_1_modding_1_1_i_pda.html#a893dad993a0ed24e68f78492acaaa69d", null ],
+    [ "GiveReward", "interface_eleon_1_1_modding_1_1_i_pda.html#a9dca2e078daf83104d672f5d1cd2af05", null ],
+    [ "KillAllTimers", "interface_eleon_1_1_modding_1_1_i_pda.html#ac019b5912f66473e15c8d47023e72a00", null ],
+    [ "SetMapMarker", "interface_eleon_1_1_modding_1_1_i_pda.html#a138fc57cb88744a425dd7ba1c912733a", null ],
+    [ "ShowPdaChapterBriefing", "interface_eleon_1_1_modding_1_1_i_pda.html#a6f7834ad1fc1206265d05df1ec8d50d6", null ],
+    [ "ShowPdaDialog", "interface_eleon_1_1_modding_1_1_i_pda.html#a93cf8ed9be807292b0be5cefdfc8d5e6", null ],
+    [ "ShowPdaMessage", "interface_eleon_1_1_modding_1_1_i_pda.html#aa8006fbd81b31980c3c7a521da1341ee", null ],
+    [ "SpawnDropBox", "interface_eleon_1_1_modding_1_1_i_pda.html#a50d1700006c38b7e800e4a1fd1dc645d", null ],
+    [ "SpawnEntityAtPosition", "interface_eleon_1_1_modding_1_1_i_pda.html#a3314508cb8a43506806d903f9b0aa474", null ],
+    [ "SpawnPrefabAtBlock", "interface_eleon_1_1_modding_1_1_i_pda.html#ac607f1ba7b8bb402c194bd50573bbcf1", null ],
+    [ "SpawnPrefabAtPosition", "interface_eleon_1_1_modding_1_1_i_pda.html#ab9ccd85d39dce9c89d819b983db05e40", null ],
+    [ "StartTimer", "interface_eleon_1_1_modding_1_1_i_pda.html#aa7cf89baa5320d61804e83c778aeb489", null ],
+    [ "StopTimer", "interface_eleon_1_1_modding_1_1_i_pda.html#a6bd08bf8b24528175e5a5184d10f1dcc", null ]
+];

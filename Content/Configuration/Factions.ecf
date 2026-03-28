@@ -1,0 +1,442 @@
+# todo: add a Symbol + Description per faction
+#---------------------------------------------------------
+# == Required values ==
+# Id:                       - The id must be unique and is used in savegames so if you change it, this will break existing savegames. The id must be < 100 else a player faction will be created! You can have gaps in the id list.
+# FactionName:  			- No spaces and do not use special characters > can be used in the localization! Factio Name = used as KEY; FactionName is the reference for use with playfields, POI and such!
+# Abbrev:   				- Only 3 letters. Avoid special characters
+# Color: ",,"  				- To get the RGB color code, multiply 255 with the float. To get the float for the setting, divide the RGB by 255
+# Description:              - The description (if available) will be shown on top of all NPC factions.
+#
+# == Settings for STATIC factions ==
+# (Factions like the Legacy, Alien .. you cannot interact with or improve your standing or such)
+# Friendly: true	- Always friendly; DefReputation.ecf. is not used; Do not set 'Reputation: true' when using this; 
+# Unfriendly: true  - Alsways hostile; DefReputation.ecf. is not used; Do not set 'Reputation: true' when using this; 
+# Note: not setting either Friendly or Unfriendly defaults the faction to a NEUTRAL state
+#
+# == Settings for DYNAMIC factions ==
+# (Factions like the Zirax with Reputation, own territoryclaim on planets, improve/loose reputation etc pp)
+# Reputation: true   		- If NOT set, the reputation matrix in the DefReputation.ecf is NOT used! Faction is static-hostile if FriendlyToPlayers is not set to true then.
+# ClaimTerritory: true		- If set to true, the faction can have a visual territory on planets; If not set, no territory is created around the factions POIs. Does NOT relate to galactic territories! Thesea are set in the galaxy.ecf
+# == Other Settings ===
+# OmitMapLegend: true		- Of set the factions is HIDDEN from the faction-info list on the maps
+# HideAbbrev: true          - Will hide the Abbrev of the faction in the HUD (Faction-tag)
+# Discovery: true           - Factions can be discovered as soon as any of their POIs is discovered. To enable that a faction is 'discoverable', add 'Discovery: true' to the faction in Faction.ecf. Use console cmd 'faction discover <faction>' to debug that.
+# AttackNPC: true           - NPC factions will attack other NPC faction that have this enabled
+# ForceAttack: "Talon"      - Specify factions that this faction will attack; Can be set assymetrically; Will be overwritten in case 'AttackNPC' is set!
+# == Notes ===
+# You cannot MIX settings for STATIC and DYNAMIC factions!
+# Some factions (Zirax, Talon, Alien, Polaris,ArkenianRepublic, Prey, Predator, Admin) are not available for customization as they are handled as internal faction references or fallbacks; see comments below!
+#
+#
+#================================================================================
+#    HARDCODED FACTIONS
+# >> Do NOT change anything, except COLOR
+# >> Hard coded factions need to be defined/placed BEFORE any other faction!
+#================================================================================
+#
+{ Faction Id: 1, Name: "Public"
+  Abbrev: Pub
+  Color: "0.9, 0.9, 0.9"
+  OmitMapLegend: true
+  HideAbbrev: true
+  NPC: false
+}
+
+{ Faction Id: 2, Name: "Zirax"       #Zirax Empire head faction; split into houses: Xenu, Rados, Epsilon, Ghyst, Serdu,..
+  Abbrev: Zrx
+  Color: "0.9, 0.2, 0.2"
+  ClaimTerritory: true
+  Reputation: true            # Do not change. Hardcoded effect on Base Attacks. Change will lead to issues with related features!
+#  AttackNPC: true
+  Discovery: true
+  ForceAttack: "UCH,GLaD,TheLegacy,Kriel,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 3, Name: "Predator"
+  Abbrev: Prd
+  Color: "0.9, 0.75, 0"
+  Unfriendly: true
+  HideAbbrev: true
+  OmitMapLegend: true
+  ForceAttack: "Prey,Zirax,Xenu,Ghyst,Epsilon,Abyssal,Rados,Serdu,Talon,Polaris,ArkenianRepublic,UCH,GLaD,TheLegacy,Trader,PrennFederation,Kriel,Pirates,Colonists,Tesch,Farr,Wastelanders,ARC,Tresari,Karana,Helios,NTY,Hishkal,Warlord,Civilian,PlayerAssist,DarkFaction"
+}
+
+{ Faction Id: 4, Name: "Prey"
+  Abbrev: Pry
+  Color: "0, 0.75, 0.75"
+  HideAbbrev: true
+  OmitMapLegend: true
+}
+
+{ Faction Id: 5, Name: "Admin"
+  Abbrev: Adm
+  Color: "0, 0.9, 0.9"
+  Friendly: true
+  HideAbbrev: true
+  OmitMapLegend: true
+  NPC: false
+}
+
+{ Faction Id: 6, Name: "Talon"       #Main Story Faction
+  Abbrev: Tal
+  Color: "0.2, 0.9, 0.2"
+  ClaimTerritory: true
+  Reputation: true            # Do not change. Hardcoded effect on Base Attacks. Change will lead to issues with related features!
+  Discovery: true
+ # AttackNPC: true
+  ForceAttack: "Predator,Zirax,Xenu,Ghyst,Epsilon,TheLegacy,Warlord,DarkFaction"
+}
+
+{ Faction Id: 7, Name: "Polaris"                #Main Story Faction; Renamed to "Arkenian Republic", but "Polaris" kept as technical reference > too many breaking points.
+  Abbrev: Pol
+  Color: "0.9, 0.6, 0.2"
+  OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "TheLegacy,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 8, Name: "Alien"             #Use for Dungeons and abandoned POI; Alien POI shall not have turrets.
+  Abbrev: Aln
+  Color: "0.9, 0.9, 0.9"
+  Unfriendly: true
+  OmitMapLegend: true
+  HideAbbrev: true
+  # AttackNPC: true
+  # Discovery: true
+}
+
+#===========================
+#  CUSTOM STATIC Factions
+#===========================
+
+{ Faction Id: 9, Name: "DESC"               #Only for DESC Modules/Stations with GIN
+  Abbrev: DSC
+  Color: "0.9, 0.9, 0.9"
+  Friendly: true
+  OmitMapLegend: true
+  HideAbbrev: true
+}
+{ Faction Id: 10, Name: "TheLegacy"          #Main Story Faction
+  Abbrev: Lgc
+  Color: "0, 1, 0.67" 
+  Unfriendly: true
+ # AttackNPC: true
+  Discovery: true
+  ForceAttack: "Zirax,Xenu,Ghyst,Epsilon,Abyssal,Rados,Serdu,Talon,Polaris,ArkenianRepublic,UCH,GLaD,Trader,PrennFederation,Kriel,Pirates,Colonists,Tesch,Farr,Wastelanders,ARC,Tresari,Ravagers,Karana,Helios,NTY,Hishkal,Warlord,Civilian,PlayerAssist,DarkFaction"
+}
+
+
+{ Faction Id: 12, Name: "Progenitor"         #Main Story Faction
+  Abbrev: Prg
+  Color: "0.9, 0.9, 0.9"
+  Friendly: true
+  OmitMapLegend: true
+  HideAbbrev: true
+  Discovery: true
+ # ForceAttack: "TheLegacy"
+}
+
+{ Faction Id: 13, Name: "Void"               #Main Story Faction
+  Abbrev: Voi
+  Color: "0, 0, 0"
+  Unfriendly: true
+  OmitMapLegend: true
+  HideAbbrev: true
+  Discovery: true
+ # ForceAttack: "TheLegacy"
+}
+{ Faction Id: 14, Name: "GLaD"               #Main Story Faction
+  Abbrev: GLD
+  Color: "0.2, 0.2, 0.9"
+  Friendly: true
+  Discovery: true
+  ForceAttack: "Zirax,Xenu,Ghyst,Epsilon,TheLegacy,Warlord,DarkFaction"
+}
+
+{ Faction Id: 15, Name: "Civilian"      #Fallback for example for NPC spawners or sitatuions where a "story neutral" factions is required.
+  Abbrev: Civ
+  Color: "0.9, 0.9, 0.9"
+  Friendly: true
+  OmitMapLegend: true
+  HideAbbrev: true
+  Discovery: true
+}
+{ Faction Id: 27, Name: "Warlord"       #Use for hostile random POI and Encounters
+  Abbrev: War
+  Color: "0.9, 0.2, 0.2"
+  Unfriendly: true   
+  OmitMapLegend: true
+  HideAbbrev: true
+  #AttackNPC: true
+  #Discovery: true
+  ForceAttack: "Zirax,Xenu,Ghyst,Epsilon,Abyssal,Rados,Serdu,Talon,Polaris,ArkenianRepublic,UCH,GLaD,TheLegacy,Trader,PrennFederation,Kriel,Pirates,Colonists,Tesch,Farr,Wastelanders,ARC,Tresari,Ravagers,Karana,Helios,NTY,Hishkal,Civilian,PlayerAssist,DarkFaction"
+}
+
+{ Faction Id: 31, Name: "NTY"       #Use for hostile random POI and Encounters
+  Abbrev: NTY
+  Color: "0.9, 0.2, 0.2"
+  Unfriendly: true
+  OmitMapLegend: true
+  HideAbbrev: true
+  #AttackNPC: true
+  #Discovery: true
+  ForceAttack: "TheLegacy,PlayerAssist,DarkFaction"
+}
+
+{ Faction Id: 32, Name: "Hishkal"       #Use for hostile random POI and Encounters
+  Abbrev: HIS
+  Color: "0.9, 0.2, 0.2"
+  Unfriendly: true
+  OmitMapLegend: true
+  HideAbbrev: true
+  #AttackNPC: true
+  #Discovery: true
+  ForceAttack: "TheLegacy,PlayerAssist,DarkFaction"
+}
+{ Faction Id: 40, Name: "DarkFaction"       #DO NOT CHANGE FACTION NAME OR REMOVE. REFERENCED IN CODE. ID does not matter. || Must be kept in this file to enable DF-insertion in regular default-random scenario savegames!
+  Abbrev: DRK
+  Color: "0.9, 0.2, 0.2"
+  Unfriendly: true   
+  OmitMapLegend: true   #Does not have Territory anyways.
+  Discovery: true     #Set to true for savegames that do not have DF injected.
+  HideAbbrev: true
+  ForceAttack: "Zirax,Xenu,Ghyst,Epsilon,Abyssal,Rados,Serdu,Talon,Polaris,ArkenianRepublic,UCH,GLaD,TheLegacy,PrennFederation,Trader,Kriel,Tresari,Karana,Pirates,Colonists,Tesch,Farr,Wastelanders,ARC,Helios,Ravagers,NTY,Hishkal,Warlord,Civilian,PlayerAssist"
+}
+#===========================
+#  CUSTOM DYNAMIC Factions
+#===========================
+
+{ Faction Id: 11, Name: "UCH"                #Main Story Faction
+  Abbrev: UCH
+  Color: "0.2, 0.2, 0.9"
+  ClaimTerritory: true
+  Reputation: true  
+  Discovery: true
+ # AttackNPC: true
+  ForceAttack: "Zirax,Xenu,Ghyst,TheLegacy,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 16, Name: "Pirates"
+  Abbrev: Pir
+  Color: "0.8, 0.8, 0"
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+ # AttackNPC: true
+  ForceAttack: "Zirax,Xenu,Ghyst,Epsilon,Polaris,ArkenianRepublic,UCH,GLaD,TheLegacy,Trader,PrennFederation,Kriel,Colonists,Tesch,Farr,Wastelanders,ARC,Tresari,Ravagers,Karana,Helios,Warlord,DarkFaction"
+}
+
+{ Faction Id: 17, Name: "Kriel"
+  Abbrev: Kri
+  Color: "0.5, 0, 0.8"
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+ # AttackNPC: true
+  ForceAttack: "Zirax,Xenu,Ghyst,Epsilon,Abyssal,Rados,Serdu,TheLegacy,Pirates,Colonists,Farr,ARC,NTY,Hishkal,Warlord,DarkFaction"
+}
+
+{ Faction Id: 18, Name: "Trader"  #Main Story Faction; Renamed to "Prenn Trading Federation", but "Trader" kept as technical reference > too many breaking points.
+  Abbrev: Tra
+  Color: "0.6, 1, 1"
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "TheLegacy,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 19, Name: "Colonists"
+  Abbrev: Col
+  Color: "0.9, 0.9, 0.9"
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "TheLegacy,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 20, Name: "Tesch" 
+  Abbrev: Tsc
+  Color: "0.9, 0.2, 0.6"
+  ClaimTerritory: true
+  Reputation: true            
+  Discovery: true
+  ForceAttack: "TheLegacy,Pirates,ARC,Void,Warlord,DarkFaction"
+}
+{ Faction Id: 28, Name: "Farr"      #Brotherhood of Farr
+  Abbrev: BoF
+  Color: "1, 0.9, 0.7"
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "TheLegacy,Kriel,Pirates,Warlord,DarkFaction"
+  # AttackNPC: true
+}
+{ Faction Id: 29, Name: "Wastelanders"       
+  Abbrev: WST
+  Color: "0.7, 0.4, 0.3"
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "Zirax,Xenu,Ghyst,Epsilon,Abyssal,Rados,Serdu,TheLegacy,Pirates,Warlord,DarkFaction"
+  # AttackNPC: true
+}
+{ Faction Id: 30, Name: "ARC"       
+  Abbrev: ARC
+  Color: "1, 0.9, 0.7"
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "TheLegacy,Kriel,Pirates,Tesch,Warlord,DarkFaction"
+  # AttackNPC: true
+}
+
+{ Faction Id: 33, Name: "ArkenianRepublic" 
+  Abbrev: Ark
+  #OmitMapLegend: true
+  Color: "0.9, 0.6, 0.2"
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "TheLegacy,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 34, Name: "PrennFederation" 
+  Abbrev: Pre
+  Color: "0.6, 1, 1"
+  #OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "TheLegacy,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 35, Name: "Helios" 
+  Abbrev: HLS
+  Color: "0.5, 0.5, 0.5"
+  #OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "TheLegacy,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 36, Name: "Ravagers" 
+  Abbrev: RAV
+  #Color: "0.11, 0.02, 0.02"
+  Color: "0.50, 0, 0"
+  #OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "Zirax,Xenu,Ghyst,Epsilon,Abyssal,Rados,Serdu,TheLegacy,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 37, Name: "Karana" 
+  Abbrev: KRN
+  Color: "0.48, 0.51, 0.46"
+  #OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "TheLegacy,Pirates,Warlord,DarkFaction"
+}
+
+{ Faction Id: 38, Name: "Tresari" 
+  Abbrev: TRS
+  Color: "0.7, 1, 0.4"
+  #OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true
+  Discovery: true
+  ForceAttack: "Polaris,ArkenianRepublic,TheLegacy,Pirates,Wastelanders,Warlord,DarkFaction"
+}
+#==============================
+#  Custom dynamic SUB-Factions
+#==============================
+
+{ Faction Id: 21, Name: "Xenu"               # Zirax Empire - Military
+  Abbrev: Xen
+  Color: "0.9, 0.2, 0.2"
+  OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true            
+  Discovery: true  
+  ForceAttack: "Predator,Prey,Talon,UCH,GLaD,TheLegacy,Kriel,Pirates,NTY,Hishkal,Warlord,DarkFaction"
+}
+{ Faction Id: 22, Name: "Rados"               # Zirax Empire - Support
+  Abbrev: Rad
+  Color: "0.9, 0.2, 0.2"
+  ClaimTerritory: true
+  OmitMapLegend: true
+  Reputation: true            
+  Discovery: true
+  ForceAttack: "TheLegacy,Kriel,Pirates,Warlord,DarkFaction"
+}
+{ Faction Id: 23, Name: "Epsilon"             # Zirax Empire - Communication
+  Abbrev: Eps
+  Color: "0.9, 0.2, 0.2"
+  OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true            
+  Discovery: true
+  ForceAttack: "GLaD,TheLegacy,Kriel,Warlord,DarkFaction"
+}
+{ Faction Id: 24, Name: "Ghyst"               # Zirax Empire - Recon
+  Abbrev: Ghy
+  Color: "0.9, 0.2, 0.2"
+  OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true            
+  Discovery: true
+  ForceAttack: "Predator,Talon,GLaD,TheLegacy,Kriel,Pirates,NTY,Hishkal,Warlord,DarkFaction"
+}
+{ Faction Id: 25, Name: "Serdu"             # Zirax Empire - Religion
+  Abbrev: Ser
+  Color: "0.9, 0.2, 0.2"
+  OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true            
+  Discovery: true
+  ForceAttack: "TheLegacy,Kriel,Pirates,Warlord,DarkFaction"
+}
+{ Faction Id: 26, Name: "Abyssal"             # Zirax Empire - Science
+  Abbrev: Aby
+  Color: "0.9, 0.2, 0.2"
+  OmitMapLegend: true
+  ClaimTerritory: true
+  Reputation: true            
+  Discovery: true
+  ForceAttack: "TheLegacy,Kriel,Warlord,DarkFaction"
+}
+
+# =====================
+# Special use & Story Faction for contextual use and dynamic switching
+# =====================
+
+{ Faction Id: 39, Name: "PlayerAssist"       #Faction friendly to player but attacking certain default enemies; used for specific setups in missions
+  Abbrev: PDH
+  #Color: "0.9, 0.9, 0.9"
+  Color: "0.0, 0.4, 0.4" # === FACTION IS USED IN GALAXY CONFIG - As 'Silent Quarter' technical faction bubble, to control spawns with 'Other' settings. - Please keep faction & this colour
+
+  Friendly: true
+  OmitMapLegend: true
+  HideAbbrev: true
+  Discovery: false
+  Reputation: false
+  ForceAttack: "Predator,Alien,TheLegacy,Hishkal,NTY,Predator,Warlord,DarkFaction"
+}
+{ Faction Id: 41, Name: "STRY"   #DYNAMIC faction for story / mission use; Starts at neutral; Use: Set via Dialogues but reset always as soon as possible to neutral after its mission usecase is done!
+  Abbrev: STR
+  # Color: "0.9, 0.9, 0.9"
+  Color: "0.3, 0.3, 0.3"  # === FACTION IS USED IN GALAXY CONFIG - As Zirax-Kriel technical faction bubble, to control spawns with 'Other' settings. - Please keep faction & this colour
+
+
+  ClaimTerritory: true
+  OmitMapLegend: true
+  HideAbbrev: true
+  Reputation: true
+  Discovery: false
+  #ForceAttack: "TheLegacy,Pirates,Warlord"
+}

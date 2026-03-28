@@ -1,0 +1,416 @@
+PlayfieldType: Planet
+Gravity: -8.05185604
+PlanetAxis: 21.0826511
+AtmosphereDensity: 1.64981413
+AtmosphereO2: 0
+AtmosphereBreathable: true
+TemperatureNight: 75
+Radiation: 9.05450439
+TerrainLevel: 182
+BaseLevel: 24
+PlanetType: KaranaHomeworldMoon
+Water: RockLava03
+Difficulty: 10
+SunFlare: EnvironmentalEffects/SunFlareBlue
+SpecialEffectsGlobal:
+- Name: Clear
+  InitialDelay: 1
+  Delay: 2
+  Lifetime: 1200
+  Type: Weather
+AtmosphereEnabled: false
+AtmosphereColor: 0,1,1
+AtmosphereParams:
+- 1
+- 1.60000002
+SkyColor: 0.39,0.58,0.93
+SkyHorizonColor: 0.68,0.85,0.9
+LightZenithColor: 0,0,1
+LightHorizonColor: 0,0.5,0.5
+NightLightColor: 0,0,0.55
+CloudsZenithColor: 0.71,0.27,0.13
+CloudsHorizonColor: 0.45,0.26,0.2
+CloudsNightZenithColor: 0.43,0.19,0.13
+CloudsNightHorizonColor: 0.45,0.16,0.16
+CloudsOpacity: 0.699999988
+FogCloudIntensity: 1
+DayLightIntensity: 1.60000002
+NightLightIntensity: 0.550000012
+AtmosphereFog: 0.34573862
+CloudsDensity: 0.300000012
+CloudsSharpness: 0.349999994
+CloudsBrightness: 0.699999988
+FogColor: 0.8,0.36,0.36
+Description: |
+  A unique moon of unimaginable origins. Most planets have crystals of various kinds, but this is a truly unique marvel of the galaxy.
+
+  Crystal is not only the dominant feature of the moon, but its entire being. Whether the moon was terraformed is unknown, whether it's a random occurrence of astronomical odds is unknown.
+
+  What is known is the complete and utter rarity of the crystals this moon provides.
+
+Seed: 706623
+TemperatureMinMax:
+- -152
+- -48
+HumidityMinMax:
+- 0.443901896
+- 0.793662548
+TemperatureHeightRange:
+- 1
+- 240
+TemperatureGradientRange:
+- 0.449999988
+- 0
+TemperatureNoiseFac: 0.75
+HumidityHeightFac:
+- 0
+- 270
+HumidityNoiseFac: 0.899999976
+TerrainHeightMapMax: 490
+TemperatureMasks:
+- Global_2_R
+HumidityMasks:
+- Global_3
+- Global_4
+BiomeStampTries: 50
+BaseAttackCount: 0
+PlanetClass: KaranaHomeworldMoon
+UseRandom: true
+Build: 4191
+Music: moonstone
+LandClaimZone: Device
+RandomResources:
+- Name: PromethiumResource
+  IsImportant: true
+  IsScalingCount: true
+  CountMinMax:
+  - 2
+  - 4
+  SizeMinMax:
+  - 10
+  - 13
+  DepthMinMax:
+  - 0
+  - 1
+  DistTypeCylinder:
+    MaxRadius: 13
+    YVariance: 10
+  DroneProb: 0.400000006
+  Biome:
+  - Small Crystals
+- Name: PentaxidResource
+  IsImportant: true
+  IsScalingCount: true
+  CountMinMax:
+  - 2
+  - 4
+  SizeMinMax:
+  - 10
+  - 13
+  DepthMinMax:
+  - 0
+  - 1
+  DistTypeCylinder:
+    MaxRadius: 13
+    YVariance: 10
+  DroneProb: 0.400000006
+  Biome:
+  - Small Crystals
+Biome:
+- BiomeClusterData:
+  - Name: Pole
+    Temperature: -6
+    AmbientSound: ArcticLowPlains
+    Texture:
+    - 5
+    - 11
+    - 0.200000003
+    Color:
+    - 1
+    - 1
+    - 1
+    SelectionCriteria:
+    - +Lat > 0.975
+    StampProb: 1
+    IgnoreForcedBiome: true
+    Weather: PoleFog
+    UndergroundLayers:
+    - - 0
+      - 2
+    - - 10
+      - 4
+    - - 11
+      - -1
+    - - 10
+      - 1
+  - Name: Crystal Ridge
+    Texture:
+    - 10
+    - 11
+    - 0.600000024
+    - 11
+    - 5
+    - 0.699999988
+    - 0.5
+    Color:
+    - 0.5
+    - 0
+    - 0
+    StampTries: 13
+    StampProb: 1
+    StampForcesBiome: true
+    Stamps:
+    - MountainRadiated_01
+    IgnoreForcedBiome: true
+  - Name: Haranyst Seam
+    Texture:
+    - 5
+    - 5
+    - 0
+    Color:
+    - 0.980000019
+    - 0.5
+    - 0.449999988
+    StampTries: 15
+    StampProb: 1
+    StampForcesBiome: true
+    Stamps:
+    - RiftIce_01
+    IgnoreForcedBiome: true
+  - Name: Rashmond
+    Texture:
+    - 2
+    - 1
+    - 0.5
+    Color:
+    - 0.860000014
+    - 0.0799999982
+    - 0.239999995
+    SelectionCriteria:
+    - Height>70
+    - Height<110
+    StampProb: 1
+  - Name: Atenite Crystal
+    Texture:
+    - 9
+    - 10
+    - 0.5
+    - 3
+    - 11
+    - 0.5
+    - 0.5
+    Color:
+    - 0
+    - 0
+    - 1
+    StampTries: 50
+    StampProb: 1
+    StampForcesBiome: true
+    Stamps:
+    - Crystalline_Plates
+  - Name: Kalyst Crystal
+    Texture:
+    - 10
+    - 11
+    - 0
+    Color:
+    - 0.819999993
+    - 0.409999996
+    - 0.119999997
+    SelectionCriteria:
+    - Height<100
+    StampTries: 10
+    StampProb: 1
+    StampForcesBiome: true
+    Stamps:
+    - IceBergs_01_BML
+  - Name: Small Crystals
+    Decorations:
+    - - PromethiumStone
+      - 0.001
+      - 0
+    - - CrystalsPyramidOrange
+      - 0.001
+      - 0
+    - - CrystalFormation
+      - 0.001
+      - 0
+    - - CrystalStraight
+      - 0.001
+      - 0
+    - - CrystalTall
+      - 0.001
+      - 0
+    - - CrystalsPyramidBlue
+      - 0.001
+      - 0
+    Texture:
+    - 6
+    - 4
+    - 0.5
+    Color:
+    - 1
+    - 0.839999974
+    - 0
+    StampTries: 50
+    StampProb: 1
+    StampForcesBiome: true
+    Stamps:
+    - Spring_01, 0.8
+    - Pools_01, 0.7
+    - MicroHill_01, 0.5
+  - Name: Trelium Gathide Crystal
+    Texture:
+    - 0
+    - 0
+    - 0
+    Color:
+    - 0.5
+    - 1
+    - 0.829999983
+    SelectionCriteria:
+    - true
+    StampProb: 1
+    StampForcesBiomeType: OverlapOwn
+POIs:
+  Random:
+  - GroupName: KaranaDroneBase
+    DroneSetupID: DroneBaseKarana
+    Faction: Karana
+    NoShieldReload: true
+    IsImportant: true
+    Count:
+      Min: 1
+      Max: 1
+    CountMinMax:
+    - 1
+    - 1
+    DroneProb: 1
+    Drones:
+      Min: 3
+      Max: 5
+    DronesMinMax:
+    - 3
+    - 5
+    ReserveCount: 5
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+  - GroupName: KaranaOrbitalGun
+    Faction: Karana
+    NoShieldReload: true
+    IsImportant: true
+    Count:
+      Min: 1
+      Max: 4
+    CountMinMax:
+    - 1
+    - 4
+    DroneProb: 1
+    Drones:
+      Min: 3
+      Max: 5
+    DronesMinMax:
+    - 3
+    - 5
+    ReserveCount: 5
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+  - GroupName: KaranaMain
+    Faction: Karana
+    NoShieldReload: true
+    IsImportant: true
+    Count:
+      Min: 1
+      Max: 4
+    CountMinMax:
+    - 1
+    - 4
+    DroneProb: 1
+    Drones:
+      Min: 3
+      Max: 5
+    DronesMinMax:
+    - 3
+    - 5
+    ReserveCount: 5
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+  FixedPlayerStart:
+  - Mode: Debug
+    Pos:
+    - -596
+    - 104
+    - -1063
+    RotY: 125
+    Armor: ArmorLight
+DroneBaseSetup:
+  DroneBases:
+  - DroneSetupID: DroneBaseKarana
+    Stock:
+    - Name: DroneSmallFast01Minigun
+      Amount: Infinite
+      Type: FighterDrone
+    - Name: DroneSmallFast01Rocket
+      Amount: Infinite
+      Type: FighterDrone
+  PlanetVessels:
+  - Name: OPVKaranaT2
+    CountMinMax:
+    - 2
+    - 2
+    Faction: Karana
+    LevelMod: 2
+    FixedMaxSpeed: 40
+    DelayBetweenRespawn: 600
+    DelayBeforeSelfDestruction: 300
+    IsRespawnAfterDestruction: true
+    RangePatrolTask:
+      POINameAsPositionRef:
+      - KaranaDroneBase
+      DistToGround: 300
+    Stock:
+    - Name: DroneSmallFast01Minigun
+      Amount: Infinite
+      Type: FighterDrone
+  - Name: CivilianDroneCVfast
+    CountMinMax:
+    - 2
+    - 4
+    Faction: Karana
+    LevelMod: 2
+    FixedMaxSpeed: 100
+    DelayBetweenRespawn: 600
+    DelayBeforeSelfDestruction: 300
+    IsRespawnAfterDestruction: true
+    RangePatrolTask:
+      POINameAsPositionRef:
+      - KaranaPropulsionLab
+      Radius: 500
+      DistToGround: 300
+  - Name: CivilianMicroCV
+    CountMinMax:
+    - 4
+    - 7
+    Faction: Karana
+    LevelMod: 2
+    FixedMaxSpeed: 80
+    DelayBetweenRespawn: 600
+    DelayBeforeSelfDestruction: 300
+    IsRespawnAfterDestruction: true
+    RangePatrolTask:
+      POINameAsPositionRef:
+      - KaranaPortals
+      Radius: 1000
+      DistToGround: 300
+DroneSpawning:
+  Random:
+  - Name: DroneSmallFast01Rocket
+    DronesMinMax:
+    - 9
+    - 10
+    Faction: Karana
+    POINameAsPositionRef: KaranaDroneBase
+    Radius: 6000

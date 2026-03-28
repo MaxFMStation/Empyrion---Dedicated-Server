@@ -1,0 +1,514 @@
+PlayfieldType: Space
+TemperatureDay: -172
+Radiation: 7.72895002
+PlanetType: SunOrbit
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  A warp arrival point for a star.
+
+  [c][ffff00]Warp Rift:[-][/c] [c][ffffff]This sector cannot be locked or directly warped to. You can only warp to it from a different star system or via waypoint. Blueprint factory is disabled.[-][/c]
+
+  [c][ffffff][i]Don't leave anything behind.[/i][-][/c]
+PlayfieldLevel: 2
+BaseAttackCount: 0
+PlanetClass: SunOrbit
+UseFixed: true
+Build: 5003
+AllowBlueprintSV: false
+AllowBlueprintCV: false
+AllowBlueprintHV: false
+AllowBlueprintBA: false
+Music: MorningLight
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: BA_Alien
+    Prefab: RE2_BAO_JumpExit
+    Mode: Survival
+    Name: Jump Exit
+    InitPower: true
+    Faction: None
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - -7707
+    - 11
+    - -5814
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxSatellite01
+    Mode: Survival
+    Name: Communication Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: &o0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 10804
+    - -1017
+    - -8165
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxSatellite02
+    Mode: Survival
+    Name: Communication Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o0
+    Pos:
+    - 20353
+    - 987
+    - 4568
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_TraderSatellite01
+    Mode: Survival
+    Name: Communication Satellite
+    InitPower: true
+    Faction: Trader
+    FactionTerritory:
+    - Eden_TraderTerritory
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 9452
+    - 1437
+    - -6657
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_SatKriT1_04
+    Mode: Survival
+    Name: Exploration Satellite
+    InitPower: true
+    Faction: Kriel
+    Properties: &o1
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -4798
+    - 390
+    - -4679
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_SatKriT1_02
+    Mode: Survival
+    Name: Science Satellite
+    InitPower: true
+    Faction: Kriel
+    Properties: *o1
+    Pos:
+    - -7736
+    - -469
+    - 10321
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_SatPirT1_03
+    Mode: Survival
+    Name: Unregistered Satellite
+    InitPower: true
+    Faction: Pirates
+    FactionTerritory:
+    - Eden_PiratesTerritory
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -15120
+    - 1550
+    - 14371
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_SatColT1_06
+    Mode: Survival
+    Name: Science Satellite
+    InitPower: true
+    Faction: Colonists
+    Properties: &o2
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -6337
+    - 577
+    - -2237
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_SatColT1_04
+    Mode: Survival
+    Name: Orbital Comm Array
+    InitPower: true
+    Faction: Colonists
+    Properties: *o2
+    Pos:
+    - -5380
+    - 327
+    - -3345
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_SatRogueT1_01
+    Mode: Survival
+    Name: Relay
+    InitPower: true
+    Faction: Eden_DroneHome
+    Properties: &o3
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 7276
+    - 1303
+    - -10054
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_SatRogueT1_01
+    Mode: Survival
+    Name: Relay
+    InitPower: true
+    Faction: Eden_DroneHome
+    Properties: *o3
+    Pos:
+    - -10895
+    - 1305
+    - 8794
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_ARC
+    Mode: Survival
+    Name: ARC Territory
+    InitPower: true
+    Faction: ARC
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Colonists
+    Mode: Survival
+    Name: Colonists Territory
+    InitPower: true
+    Faction: Colonists
+    FactionTerritory:
+    - Eden_ColonistsTerritory
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Drone
+    Mode: Survival
+    Name: Drone Swarm Territory
+    InitPower: true
+    Faction: Eden_DroneHome
+    FactionTerritory:
+    - Eden_DroneHome
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Farr
+    Mode: Survival
+    Name: Farr Territory
+    InitPower: true
+    Faction: Farr
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Kriel
+    Mode: Survival
+    Name: Kriel Territory
+    InitPower: true
+    Faction: Kriel
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Legacy
+    Mode: Survival
+    Name: Legacy Territory
+    InitPower: true
+    Faction: TheLegacy
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Pirates
+    Mode: Survival
+    Name: Pirates Territory
+    InitPower: true
+    Faction: Pirates
+    FactionTerritory:
+    - Eden_PiratesTerritory
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Polaris
+    Mode: Survival
+    Name: Polaris Territory
+    InitPower: true
+    Faction: Polaris
+    FactionTerritory:
+    - Eden_PolarisTerritory
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Progen
+    Mode: Survival
+    Name: Progenitor Territory
+    InitPower: true
+    Faction: Eden_Progenitor
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Solitude
+    Mode: Survival
+    Name: Solitude Territory
+    InitPower: true
+    Faction: Eden_SolitudeTerritory
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Trader
+    Mode: Survival
+    Name: Trader Territory
+    InitPower: true
+    Faction: Trader
+    FactionTerritory:
+    - Eden_TraderTerritory
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Warlord
+    Mode: Survival
+    Name: Warlord Territory
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Wasteland
+    Mode: Survival
+    Name: Wastelanders Territory
+    InitPower: true
+    Faction: Wastelanders
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_Territory_Zirax
+    Mode: Survival
+    Name: Zirax Territory
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory:
+    - Rados
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true

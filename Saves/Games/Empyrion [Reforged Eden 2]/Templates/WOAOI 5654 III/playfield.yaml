@@ -1,0 +1,361 @@
+PlayfieldType: Space
+TemperatureDay: -103
+Radiation: 4.97859383
+PlanetType: EdenSpaceZirax_POI_CombatT5_1
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  Type: [c][ff0000]Combat Site[-][/c] - [c][FF0000]Class 5[-][/c]
+
+
+  Sensors pick up high levels of radio signals indicating the presence of hostile ships or stations.
+
+
+  [c][ffffff][i]Mining asteroids claimed by a faction is considered an act of war. Presence of POIs affected by galaxy faction territory.[/i][-][/c]
+PlayfieldLevel: 2
+BaseAttackCount: 0
+PlanetClass: EdenSpaceZirax_POI_CombatT5_1
+UseFixed: true
+Build: 4960
+Music: Obelisk
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: Eden_NebulaM_RandomRed
+    Name: Asteroid Field
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_AnomalyGeodeXLBrown
+    Name: Asteroid Field
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel02Iron
+    Prefab: AsteroidVoxel02Iron
+    Name: Iron Asteroid
+    Properties: &o0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 1753
+    - 20
+    - 1929
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Iron
+    Prefab: AsteroidVoxel01Iron
+    Name: Iron Asteroid
+    Properties: *o0
+    Pos:
+    - -2523
+    - -9
+    - -660
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Titan
+    Prefab: AsteroidVoxel03Titan
+    Name: Titan Asteroid
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 8946
+    - 41
+    - 5361
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI2
+    Mode: Survival
+    Name: Patrol Route
+    InitPower: true
+    Faction: Zirax
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI2
+    Mode: Survival
+    Name: Patrol Route
+    InitPower: true
+    Faction: Zirax
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 1500
+    - 100
+    - 1500
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI2
+    Mode: Survival
+    Name: Patrol Route
+    InitPower: true
+    Faction: Zirax
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - -1500
+    - -100
+    - 1500
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI2
+    Mode: Survival
+    Name: Patrol Route
+    InitPower: true
+    Faction: Zirax
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - -1500
+    - -100
+    - -1500
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI2
+    Mode: Survival
+    Name: Patrol Route
+    InitPower: true
+    Faction: Zirax
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 1500
+    - 100
+    - -1500
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI
+    Mode: Survival
+    Name: Dummy
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+DroneBaseSetup:
+  Fixed:
+  - Pos:
+    - 730.142212
+    - -1237
+    - 521.057922
+    DroneOnDuty:
+    - Name: DroneSpaceZiraxRocket
+      Faction: Zirax
+      POINameAsPositionRef: &o1
+      - Eden_DummyPOI
+      Pos:
+      - -2851.94946
+      - 1153
+      - -2660.14771
+      Radius: 953
+      Properties: &o2
+      - Key: AIManPatrolFactions
+        Value: Zirax
+      - Key: AIManMaxPursuitRange
+        Value: 5000
+    - Name: DroneSpaceZiraxLaser
+      Faction: Zirax
+      POINameAsPositionRef: *o1
+      Pos:
+      - -1845.43066
+      - 246
+      - -3428.93896
+      Radius: 2406
+      Properties: *o2
+    - Name: DroneSpaceZiraxRocket
+      Faction: Zirax
+      POINameAsPositionRef: *o1
+      Pos:
+      - -5833.25684
+      - 708
+      - -2571.71997
+      Radius: 1117
+      Properties: *o2
+    - Name: DroneSpaceZiraxLaser
+      Faction: Zirax
+      POINameAsPositionRef: *o1
+      Pos:
+      - 387.062775
+      - -1911
+      - -1212.72888
+      Radius: 2401
+      Properties: *o2
+    - Name: DroneSpaceZiraxLaser
+      Faction: Zirax
+      POINameAsPositionRef: *o1
+      Pos:
+      - -3.00916481
+      - -249
+      - 298.984863
+      Radius: 1934
+      Properties: *o2
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Zirax
+      POINameAsPositionRef: *o1
+      Pos:
+      - -666.879028
+      - 701
+      - -434.612823
+      Radius: 1772
+      Properties: *o2
+    - Name: DroneSpaceZiraxLaser
+      Faction: Zirax
+      POINameAsPositionRef: *o1
+      Pos:
+      - -2173.75537
+      - -1888
+      - 1540.02734
+      Radius: 2123
+      Properties: *o2
+    SpaceVessel:
+    - Name: R2OPVZiraxT0
+      Faction: Zirax
+      FixedMaxSpeed: 71
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 701.870483
+        - 221.785416
+        - 3881.66724
+        POINameAsPositionRef: &o3
+        - Eden_BA_DummyPOI
+        Radius: 2131
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: &o4
+      - Key: Discovery
+        Value: False
+      - Key: AIManPatrolFactions
+        Value: Zirax
+      - Key: AIManMaxPursuitRange
+        Value: 6000
+    - Name: R2OPVZiraxT0
+      Faction: Zirax
+      FixedMaxSpeed: 74
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 6248.26318
+        - 4.07257748
+        - 8274.71289
+        POINameAsPositionRef: *o3
+        Radius: 2607
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: R2OPVZiraxT4
+      Faction: Zirax
+      FixedMaxSpeed: 30
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 6103.21436
+        - 297.270111
+        - -81.7001114
+        POINameAsPositionRef:
+        - Eden_BA_DummyPOI
+        Radius: 2293
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties:
+      - Key: Discovery
+        Value: False
+      - Key: AIManPatrolFactions
+        Value: Zirax
+      - Key: AIManMaxPursuitRange
+        Value: 6000

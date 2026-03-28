@@ -1,0 +1,235 @@
+PlayfieldType: Space
+TemperatureDay: -255
+Radiation: 7.90959787
+PlanetType: Dense Ice Field
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  Difficulty: [c][00ff00]Easy[-][/c]
+
+
+  An unclaimed ice field. Specialized mining equipment is required.
+
+  [c][00ff00]Turrets set to target NPC factions + bases + warp drives will fire on these asteroids. Adjust your turret targeting options accordingly.[-][/c]
+
+
+  [c][ffffff][i]Mining asteroids claimed by a faction is considered an act of war. Presence of POIs affected by galaxy faction territory.[/i][-][/c]
+PlayfieldLevel: 1
+BaseAttackCount: 0
+PlanetClass: Dense Ice Field
+UseFixed: true
+Build: 4960
+Music: Transit
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: Eden_AsteroidFieldIceL_White
+    Name: Asteroid Field
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI
+    Mode: Survival
+    Name: Dense Ice Field
+    InitPower: true
+    Faction: None
+    Properties:
+    - Key: MapMarker
+      Value: Neutral
+    - Key: Discovery
+      Value: False
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: AsteroidVoxel01Ice
+    Prefab: AsteroidVoxel01Ice
+    Mode: Survival
+    Name: Ice Asteroid
+    Faction: None
+    Properties:
+    - Key: RegenAfter
+      Value: 180
+    Pos:
+    - -449.942108
+    - -579.052063
+    - 466.274414
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_SectorNebulaIceField
+    Prefab: Eden_SectorNebulaIceField
+    Mode: Survival
+    Name: Rich Ice Field
+    InitPower: true
+    Faction: None
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_3
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: &o0
+    - All
+    Properties: &o1
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 4320
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -362.368805
+    - 11.3581114
+    - 376.946747
+    Rot:
+    - 167
+    - 250
+    - 78
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_4
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o0
+    Properties: *o1
+    Pos:
+    - -21.6035862
+    - 97.3842468
+    - 359.414246
+    Rot:
+    - 275
+    - 119
+    - 177
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIceT3_3
+    Mode: Survival
+    Name: Dense Ice Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o0
+    Properties: *o1
+    Pos:
+    - 164.327576
+    - 185.054565
+    - 275.047729
+    Rot:
+    - 251
+    - 91
+    - 15
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: SV_FA005XHunter
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: None
+    Properties: &o2
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -2101
+    - 159
+    - 10216
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: BAO_BurntOutReconVessel
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: None
+    Properties: *o2
+    Pos:
+    - -10194
+    - 1579
+    - -2208
+    Rot:
+    - 0
+    - 0
+    - 0
+DroneBaseSetup:
+  Fixed:
+  - Pos:
+    - 1146.95581
+    - -2371
+    - 632.923584
+    DroneOnDuty:
+    - Name: SpaceDronePlasma
+      Faction: Warlord
+      POINameAsPositionRef: &o3
+      - Eden_BA_DummyPOI
+      Pos:
+      - -3565.4209
+      - -971
+      - 4047.59326
+      Radius: 2853
+      Properties: &o4
+      - Key: AIManPatrolFactions
+        Value: Warlord, Eden_Resource
+      - Key: AIManMaxPursuitRange
+        Value: 5000
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      POINameAsPositionRef: *o3
+      Pos:
+      - -2630.4209
+      - 1369
+      - 1891.6886
+      Radius: 2701
+      Properties: *o4
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      POINameAsPositionRef: *o3
+      Pos:
+      - 354.531555
+      - -1603
+      - 5778.13379
+      Radius: 939
+      Properties: *o4
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      POINameAsPositionRef: *o3
+      Pos:
+      - -4390.43359
+      - -1950
+      - -3557.7937
+      Radius: 1271
+      Properties: *o4
+    SpaceVessel: []

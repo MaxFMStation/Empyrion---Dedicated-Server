@@ -1,0 +1,193 @@
+---
+# Playfield Configuration
+# IMPORTANT: YAML files use spaces as indentation. Please don't use TABs - tab indentation is forbidden: http://yaml.org/faq.html
+
+# ==============================================================
+# Playfield Characteristics
+
+Description: "This is a temperate planet with vast oceans, volcanic islands and large continents with mountain ranges. It has a breathable atmosphere. The average temperature is 23°C and gravity amounts to 0.84g."
+
+PlanetClass: Temperate            # Choose from pre-selection: Alien, Arid, Barren, Desert, Lava, Snow, Temperate
+PlanetType: Temperate             # Choose from pre-selection: Alien, Arid, Barren, Desert, Lava, Snow, Temperate    
+PlayfieldType: Planet             # Ignore (do not change for planet playfield). Planet, Moon, Space, Sun      
+Difficulty: 2                     # Integer [1, 5] Determines the ordering of planets in the New Game menu. Planets with low difficulty come first
+
+BaseAttackCount: 0                # Integer [0, 1] Determines whether there are base attacks on this playfield. 0 =  no base attacks, 1 = base attacks enabled (later the INT will determine the number of simultaneous base attacks on a playfield). Default is BaseAttackCount: 1 
+
+TraderZone: ExampleZone          # The TraderZone sets all traders that have #ZONE# selected from their TYPE dropdown setting to use the 'ExampleZone' Trading table set up under /Content/Configuration/TraderNPCConfig.ecf! Any entry from this file can be used as Traderzone!  Note: If you set a TraderZone to a POI via 'Properties' the Playfield-Trader Zone is not used for those POI. Furthermore if you set a specifc Trading Table to any Trader and do NOT use the #ZONE# setting from its dropdown, neither the Traderzone for a playfield, nor the traderzone for a POI group will be used for THAT particular trader (only!).
+
+# ==============================================================
+# Special parameters:
+# ==============================================================
+
+AllowHV: False                  # Dis-allow HVs to enter/spawn (BP or Starterblock!) in this playfield, default is True
+AllowSV: False                  # Dis-allow SVs to enter/spawn (BP or Starterblock!) in this playfield, default is True
+AllowCV: False                  # Dis-allow CVs to enter/spawn (BP or Starterblock!) in this playfield, default is True
+AllowBA: False                  # Dis-allow BAs to enter/spawn (BP or Starterblock!) in this playfield, default is True
+
+DenyLeaveSV: True               #Denies player to leave the planet in an SV
+DenyLeaveCV: True               #Denies player to leave the planet in an CV
+DenyLeaveHV: True               #Denies player to leave the planet in an HV
+
+AllowMaxCPUTierBA: 2            # Set the max CPU Tier allowed; Only applies to spawning blueprints
+AllowMaxCPUTierSV: 1            # Set the max CPU Tier allowed; Only applies to spawning blueprints
+AllowMaxCPUTierHV: 3            # Set the max CPU Tier allowed; Only applies to spawning blueprints
+AllowMaxCPUTierCV: 3            # Set the max CPU Tier allowed; Only applies to spawning blueprints
+
+RestrictToOrigin: Human         # Only players of the defined origin are allowed to enter the playfield
+
+AllowBPFactory: False           # Deactivate BP FACTORY access = not possible to add a BP to the factory
+
+AllowBlueprintSV: False         # Dis-allow to spawn SV Blueprint in this playfield, default is True
+AllowBlueprintCV: False         # Dis-allow to spawn CV Blueprint in this playfield, default is True
+AllowBlueprintBA: False         # Dis-allow to spawn BA Blueprint in this playfield, default is True
+AllowBlueprintHV: False         # Dis-allow to spawn HV Blueprint in this playfield, default is True
+
+# ==============================================================
+
+Seed: 123456                    # Integer [1, 999999] If set overwrites main Seed 
+UseFixed: True  			   	   # If set to True uses fixed POIs + resources in Survival mode (per default set to False). Can be used together with UseRandom
+UseRandom: True				   # If set to True uses random POIs + resources in Survival mode (per default set to True). Can be used together with UseFixed
+IndestructibleTerrain: True     # If set to True terrain on this playfield will be indestructible
+
+# ==============================================================
+
+# Removing or not using any of the following LandClaimZone settings has the same effect than using the 'LandClaimZone: Default' mode!
+# Note: The LandClaimZone settings also apply to alien POIs. If you want to protect a POI with the LandClaimZone: Device mode active, the POI needs a Landclaim Device!
+# Note: Antigrief zones set up for deposits in the gameoptions.yaml will ALWAYS exist and are NOT affected by any LandClaimZone mode. If you do (not) want deposits to be protected, please use the setup in the gameoptions.yaml
+# Note: The gameoptions.yaml can be found at the top level in the games scenario folder and will be copied  over to the savegame folder when starting a new game. In this case, changes for a savegame need to be made there, and not in the scenario folder!
+
+LandClaimZone: Default          # Use gameoptions.yaml to setup detailed values for either using AntiGriefDistancePvE and/or AntiGriefDistancePvP
+LandClaimZone: Device           # IF either one or both AntiGriefDistancePvE and AntiGriefDistancePvP are activated in gameoptions.yaml, Antigrief zones will only exist for structures that have a Landclaim Device
+LandClaimZone: Off              # This negates the settings made for both AntiGriefDistancePvE and AntiGriefDistancePvP in the gameoptions.yaml by setting all AntiGriefZones to OFF for this playfield only. 
+
+# ==============================================================
+
+Instance:
+  Time: 120                        # Minutes until this instance has to be completed and players are kicked
+  MaxPlayers: 4                    # Portal closes after this amount of players entered
+  PortalOpen: 60                   # Seconds the portal is open
+  Cooldown: 7200                   # Seconds the portal is closed after it was open (cooldown time)
+  DropInventory: True              # When you do not solve the instance within the given "Time", you will be kicked and your inventory stays behind
+  AllowBlueprints: True            # Allow to spawn blueprints in an instance
+  RestrictToOrigin: 3              # Only Origin with ID <xyz> can enter portal, see sectors.yaml origin ID
+  LockOnFaction: True              # Only members of the same faction can enter portal
+
+# # ==============================================================
+
+# Special Effects               # Special Particle Effects around player
+SpecialEffectsLocal: 
+
+SpecialEffectsGlobal:
+# Weather
+
+
+# ==============================================================
+
+# Atmosphere and Sky
+AtmosphereEnabled: True              # Bool var [true, false]. Atmosphere True or False
+AtmosphereColor: "0.19, 0.26, 0.35"  # Color picker - Color of atmosphere seen in space (has not much impact) default is white "1,1,1"
+SkyColor: "1, 1, 1"                  # Color picker - Color of skybox if sun is in zenith, default is white "1,1,1"
+SkyHorizonColor: "1, 0.5, 0"         # Color picker - Color of skybox if sun is on horizon, default is white "1,1,1"
+AtmosphereParams: [5, 1.2]          # [Rayleigh Multiplier, Atmosphere Contrast], default is AtmosphereParams: [1, 1.6]   
+                                     # RayleighMultiplier between 0 and 10 - higher values make SkyColor / SkyHorizonColor more pronounced
+                                     # Atmosphere Contrast between 0 and 3 - lower values wash out SkyColor / SkyHorizonColor 
+# Light
+DayLightIntensity: 1.4               # Float [0, 2] - Larger values = brighter, default is 0.6
+NightLightIntensity: 0.35            # Float [0, 2]) - Larger values = brighter, default is 0.6
+LightZenithColor: "1, 0.95, 0.92"    # Color picker - Color of light if sun is in zenith, default is almost white "1,0.95,0.92" 
+LightHorizonColor: "1, 0.6, 0"       # Color picker - Color of light if sun is on horizon, default is orange "1,0.6,0" 
+NightLightColor: "0.7, 0.2, 0.2"     # Color picker - Color of moon light, default is blueish "0.67,0.65,0.99"
+DayShadowStrength: 1                 # Ignore (do not change) - Hardcoded to 1
+NightShadowStrength: 1               # Ignore (do not change) - Hardcoded to 1 
+
+# Sun                              
+SunFlare: EnvironmentalEffects/SunFlareBlue       # Choose from pre-selection: SunFlareBlue, SunFlarePurple, SunFlareRed, SunFlareRedSpace, SunFlareWhite, SunFlareWhite2, SunFlareWhite3, SunFlareWhite3Space, SunFlareWhite4, SunFlareWhite4Space, SunFlareWhiteMoon, SunFlareWhiteSpace, SunFlareYellow, SunFlareYellow2, SunFlareYellow3
+OrbitUsesLightColor: false                        # The LightZenithColor of a planet will now force the light color of its orbit unless the new playfield yaml parameter OrbitUsesLightColor is set to false; If the OrbitUsesLightColor parameter is NOT set, it is always "true" by default
+
+# ==============================================================
+# ==============================================================
+
+# Fog
+AtmosphereFog: 0.4                     # Float [0, 1] - Distant fog: larger values = stronger
+FogCloudIntensity: 0.8                 # Float [0, 1] - Waft of mist in air: larger values = stronger
+FogColor: "0.6, 1, 0.3"                # Color picker - Color of fog, default is white "1,1,1" 
+GroundFogIntensity: 0                  # Float [0, 1] - Ground Layer Fog: larger values = stronger
+GroundFogHeight: 0                     # Float [0, 800] - Ground Layer Fog Height
+
+# DEPENDS ON WEATHER
+# Clouds
+CloudsDensity: 0.5                     # Float [0, 1] - Larger values = more clouds (coverage)
+CloudsSharpness: 0.35                  # Float [0, 1] - Larger values = less dense clouds
+CloudsBrightness: 0.7                  # Float [0, 1] - Larger values = brighter clouds
+CloudsOpacity: 0.9                     # Float [0, 1] - Larger values = more opaque, default is 0.9
+CloudsZenithColor: "0.87, 0.92, 1"     # Color picker - Color of clouds if sun is in zenith, default is light blue "0.87,0.92,1" 
+CloudsHorizonColor: "1, 0.76, 0.56"    # Color picker - Color of clouds if sun is on horizon, default is light orange "1,0.76,0.56" 
+CloudsNightZenithColor: "0.054, 0.094, 0.152"     # Color picker - Color of clouds during max night, default is greyish "0.054, 0.094, 0.152"
+CloudsNightHorizonColor: "0.054, 0.094, 0.152"    # Color picker - Color of clouds during dusk / dawn, default is greyish "0.054, 0.094, 0.152" 
+
+# DEPENDS ON WEATHER
+# Wind Speed
+WindSpeed: 3                           # Float [0, 20] -  Larger values = faster moving clouds, grass and trees
+
+# ==============================================================
+# ==============================================================
+
+### Resource Deposits
+### Available deposit types for VOXEL (Random/fixed): IronResource,SiliconResource,CopperResource,CobaltResource,MagnesiumResource,NeodymiumResource,TitanResource,AluminiumResource,
+### Available deposit types for SSOR (Random/fixed):
+RandomResources:                        # Randomly placed on a playfield
+
+FixedResources:                 # Always placed in a fixed location (randomization parameters of RandomResources do NOT work here!)
+                       
+### Resource Asteroids = Meteorids falling from the sky!
+AsteroidResources:            
+
+
+# ==============================================================
+# ==============================================================
+### POIs
+# The POI spawning algorithm goes from top to down, so place important POIs on top to make sure they are placed. Moreover, the timing is as follows: 1. Drone base spawning, 2. POI spawning, 3. Resource deposit spawning 
+# Add large objects on top of this list to avoid "too near" problems with other POIs
+POIs:             
+    Random:
+
+    Fixed:
+
+    FixedPlayerStart:
+
+# ==============================================================
+# ==============================================================
+
+### Drones
+DroneBaseSetup:
+### Note : The faction of the drone base will be defined by the faction of the linked POI
+### Note : Several bases can be defined for various factions on a planet playfield
+### Note : Definitions (Troops, contents) given in the DroneSetupID are NOT used for BaseAttacks (see FactionWarfare.ecf) but only for drones guarding POI and troops responding to a player attacking a POI!)
+  DroneBases:                               
+
+### Note: Several AI planet vessels can be defined for various factions
+### Note: A free AI planet vessel is not linked to any POI platform base where it can be repaired
+  PlanetVessels:
+
+### Note : The faction of the planet vessel base will be defined by the faction of the linked POI
+### Note: Several AI planet vessels with an associate POI platform base and for various factions can be defined. The POI platform allow the planet vessel to land on it to be repared and is also used as respawn position        
+### Note: For the PlanetVessel the parameters Faction and Position3D is not used as those parameters are taken from the associated POI platform data.  
+  PlanetVesselBases:
+    - DroneBase:
+
+    - PlanetVessel:  
+
+### Spawn a patrolling Drones for the various factions.
+DroneSpawning:
+    Random:                                             # Note: You HAVE to set up a dronebase for these to work at the moment. You can set the Amount o 0 for the DroneBaseSetup, though.
+
+# ==============================================================
+# ==============================================================
+
+### Creatures
+SpawnRateZones:                  # used for creating "safe" zones with less creatures around certain POIs and resource deposits 
+      
+SpawnZones:                       # used for creating hotspots with more creatures around certain POIs and resource deposits; Note: CLEARLY reference faction-troops to POIs of their faction, eg. BAOZirax = only zirax troops and related, no Legacy or Arkeninan etc. Check EGroupsConfig.ecf for factioned groups! 
+
+CreatureSpawning:                              #Source :EgroupsConfig.ecf; ALLOWED groups from: Predator, Prey, Alien; Do NOT spawn NPCs from other faction (patrol) groups! They might otherwise spawn on "factioned" planets > eg. Arkenian or Legacy NPC spawn on the Zirax homeworld! Set Faction-NPC only to spawn around THEIR factions POIs! (SpawnZones:); Note: NTY and HISHKAL (Golems) are allowed on terrain. See EGroups Entries for more info!

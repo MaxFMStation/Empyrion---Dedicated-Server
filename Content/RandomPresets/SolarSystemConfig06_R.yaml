@@ -1,0 +1,125 @@
+---
+
+
+# SYSTEM SUMMARY: R "Star" system - Rogue / Wandering planet
+# Uncommon to rare
+
+# Extremely cold and dark
+# Could have collected some strange resources in the long inter-system travel
+
+# Probably one wants to live here willingly - - Even a space station would at a hostile star would be better, since it offers at least some light. 
+# Maybe Pirate hideouts? Best chance for Alien artifcacts? And Civilian research? Hidden stashes?
+
+
+
+
+
+
+
+GenerationParams:
+
+  MapScale: 1.0
+  SolarSystemSqueezeMinMax: [0.005, 0.1] 
+  OneWayWarpProb: 0
+  UniqueStarterPlanet: false
+
+
+
+  PlanetCountProbs:
+# ======================================================================================================================================================== PlanetCounts
+
+
+# Rolls to spawn only ONE planet. Be it gas giant with a moon (rare), or an isolated standard planet
+# ------------------------------- ALL planets ----------------------------------------------------------------- Count ---------------------------------------- Gas 
+     - '0 : 0.0,   1 : 1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  1 - All possible Rogue planets
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------
+# ------------------------------- Sector POIs ----------------------------------------------------------------- Count --------------------------------------  POI
+
+
+# -------------------------------- Asteroids ------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Main
+     - '0 : 0.6,  1 : 0.3,  2 : 0.1,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.00,  8 : 0.0'                             # 1 - Asteroid Fields - Spawn everywhere except Silent Quarter
+
+# ------------------------------------------------------------------------------------------------- LGC
+     - '0 : 1.0,    1 : 0.0,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                            # 1 - Asteroid Fields - Uninfected (Silent Quarter).
+     - '0 : 0.6,    1 : 0.3,  2 : 0.1,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                            # 2 - Asteroid Fields - Legacy infected (Silent Quarter)
+
+
+
+# -------------------------------- Stations -------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Unaffiliated
+     - '0 : 0.9,   1 : 0.1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                             # 1 - Trading Stations (very few)
+
+# ------------------------------------------------------------------------------------------------- Pirate outpost
+     - '0 : 0.9,   1 : 0.1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                             # 6 - Trading Stations (minimal) - Unclaimed space & Zrx-Krl battlefield.
+# ------------------------------------------------------------------------------------------------- Pirate exploration
+     - '0 : 0.9,   1 : 0.1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                             # 7 - Trading Stations (minimal) - Silent Quarter
+
+
+
+  PlanetLists:           # Each name entry here represents a group of playfields and their group spawn chances. 
+                         # (For the definitions of individual playfields and their spawn chancee: See below, or in SolarSystemConfig_Defines)
+# ======================================================================================================================================================== PlanetLists
+
+
+
+### (( ADD HERE variant playfield with different star colours? ))
+
+# ------------------------------- ALL planets ----------------------------------------------------------------- List ----------------------------------------
+    - 'RogueIce:0.5, JupiterRogue:0.3, SaturnRogue: 0.2, NeptuneRogue:0.1'                                  #  1 - All possible Rogue planets
+
+
+
+# -----------------------------------------------------------------------------------------------------------------------------------------------------------
+# ------------------------------- Sector POIs ----------------------------------------------------------------- List ----------------------------------------
+
+
+
+# -------------------------------- Asteroids ------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- 1 General Asteroids
+    - 'SpaceEmptyField:0.45, AsteroidFieldFew:0.2, AsteroidField:0.1, AsteroidFieldRich:0.075, AsteroidFieldJunkyard:0.1, AsteroidFieldPirates:0.05'
+
+
+# ------------------------------------------------------------------------------------------------- 2 Legacy Special
+    - 'SpaceEmptyField:0.45, AsteroidFieldFew:0.2, AsteroidField:0.1, AsteroidFieldRich:0.075, AsteroidFieldPirates:0.15'
+    - 'AsteroidFieldLGCFaction: 1:0'
+
+
+# -------------------------------- Stations -------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Trading (Farr, None )
+    - 'SpaceTradingStationGeneral:1.0'                                       # 1 Unaffiliated 
+
+# ------------------------------------------------------------------------------------------------- Trading (None, Zrx-Krl battlefield)
+    - 'SpaceTradingStationPirates:1.0'                                       # 6 Pirate 'Trading' 
+# ------------------------------------------------------------------------------------------------- Trading (Silent Quarter)
+    - 'SpaceTradingStationPiratesExplore:1.0'                                # 7 Pirate Exploration 
+
+
+
+# ======================================================================================================================================================== "Space POIs" (playfields)
+
+  # (POICountProbs are less flexible. Using PlanetCountProbs instead. See above.)
+  POICountProbs: '0 : 1.00,  1 : 0.00,  2 : 0.00,  3 : 0.00,  4 : 0.00,  5 : 0.00,  6 : 0.00,  7 : 0.00,  8: 0.00'
+  POIs: 'SpaceEmpty: 1'
+
+
+
+# ======================================================================================================================================================== Star arrival playfield
+
+  WarpTargetOrbitTypes:
+
+      - Name: WarpTargetR
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceWarpTarget_R
+
+
+
+
+
+

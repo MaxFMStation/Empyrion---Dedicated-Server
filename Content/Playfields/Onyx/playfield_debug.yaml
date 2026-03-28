@@ -1,0 +1,759 @@
+---
+Seed: 4
+PlanetSize: 3
+PlanetAxis: 0.01
+TemperatureMinMax: [0, 40]
+TemperatureNight: 0
+HumidityMinMax: [0.1, 0.45]
+SeaLevel: 0
+TerrainLevel: 1
+BaseLevel: 70
+LandWaterRatio: 0
+TemperatureHeightRange: [30, 150]
+TemperatureGradientRange: [0.61, 0.08]
+TemperatureNoiseFac: 0.52
+HumidityHeightFac: [0, 120]
+HumidityNoiseFac: 0.98
+
+Gravity: -9
+Radiation: 11.964
+AtmosphereDensity: 0
+AtmosphereO2: 0
+AtmosphereBreathable: False
+GroundFogIntensity: 0
+GroundFogHeight: 0
+AtmosphereFog: 0
+PvP: False
+PlayfieldLevel: 0
+
+Water: WaterGreen
+Music: DarkSoundscape3
+
+TerrainHeightMapMax: 495
+
+BiomeStampTries: 3000
+
+Biome:
+   - BiomeClusterData:
+         - Name: Pole
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.2]
+           SelectionCriteria:
+               - "+Lat > 0.975"
+           Color: [1, 1, 1]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           AmbientSound: ArcticHighPlains
+           Decorations:
+           Grass:
+
+         - Name: Tower
+           IgnoreForcedBiome: True
+           SpecialBiome:
+             IsStarterBiome: True
+             FixedPosition: [ 0, 0 ]
+           Texture: [4, 4, 0]
+           SelectionCriteria:
+               - "Height > 170"
+           Color: [1, 0.5, 0.2]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+               - TechBlockTower_2
+           Temperature: 0
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Structure_1
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.5, 6, 6, 0.5, 0.3]
+           SelectionCriteria:
+               - "Height > 70"
+               - "+Lat < 0.59"
+               - "+Lat > 0.57"
+               - "+Long > 0.12"
+               - "+Long < 0.15"
+           Color: [0, 1, 0.5]
+           StampProb: 0.12
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapOther
+           StampTries: 0
+           Stamps:
+               - TechBlockTower_1, 1
+           Temperature: -12
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Structure_2
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.5, 6, 6, 0.5, 0.3]
+           SelectionCriteria:
+               - "Height > 70"
+               - "+Lat < 0.59"
+               - "+Lat > 0.57"
+               - "+Long > 0.37"
+               - "+Long < 0.4"
+           Color: [0, 1, 0.5]
+           StampProb: 0.12
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapOther
+           StampTries: 0
+           Stamps:
+               - TechBlockTower_1, 1
+           Temperature: -12
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Structure_3
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.5, 6, 6, 0.5, 0.3]
+           SelectionCriteria:
+               - "Height > 70"
+               - "+Lat < 0.59"
+               - "+Lat > 0.57"
+               - "+Long > 0.57"
+               - "+Long < 0.60"
+           Color: [0.2, 1, 0.4]
+           StampProb: 0.12
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapOther
+           StampTries: 0
+           Stamps:
+               - TechBlockTower_1, 1
+           Temperature: -12
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Structure_4
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.5, 6, 6, 0.5, 0.3]
+           SelectionCriteria:
+               - "Height > 70"
+               - "+Lat < 0.59"
+               - "+Lat > 0.57"
+               - "+Long > 0.77"
+               - "+Long < 0.80"
+           Color: [0, 1, 0.5]
+           StampProb: 0.12
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapOther
+           StampTries: 0
+           Stamps:
+               - TechBlockTower_1, 1
+           Temperature: -12
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Structure_5
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.5, 6, 6, 0.5, 0.3]
+           SelectionCriteria:
+               - "Height > 70"
+               - "+Lat < 0.59"
+               - "+Lat > 0.57"
+               - "+Long > 0.95"
+           Color: [0, 1, 0.5]
+           StampProb: 0.12
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapOther
+           StampTries: 0
+           Stamps:
+               - TechBlockTower_1, 1
+           Temperature: -12
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Rifts
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.5, 6, 4, 0.5, 0.3]
+           SelectionCriteria:
+               - "Height > 70"
+               - "-Lat < 0.79"
+               - "-Lat > 0.77"
+           Color: [0.5, 0.5, 0.9]
+           StampProb: 0.08
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+               - TechCanyon_2, 0.9
+           Temperature: -12
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Rifts_1
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.5, 6, 4, 0.5, 0.3]
+           SelectionCriteria:
+               - "Height > 70"
+               - "-Lat > -0.77"
+               - "-Lat < -0.74"
+           Color: [0.5, 0.5, 0.9]
+           StampProb: 0.08
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+               - TechCanyon_2, 0.9
+           Temperature: -12
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Active
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 1, 6, 6, 0.5, 0.3]
+           SelectionCriteria:
+               - "false"
+           Color: [0.4, 0.6, 0.6]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapAll
+           StampTries: 150
+           Stamps:
+               - TechSurface, 0.9
+           Temperature: 0
+           AmbientSound: BarrenFog
+           Decorations:
+           Grass:
+
+         - Name: Organized
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 1, 8, 8, 0.5, 0.3]
+           SelectionCriteria:
+               - "false"
+           Color: [0.6, 0, 0.8]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapAll
+           StampTries: 50
+           Stamps:
+               - TechLines, 0.5
+           Temperature: 0
+           AmbientSound: BarrenFog
+           Decorations:
+           Grass:
+
+         - Name: Energized
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 1, 8, 8, 0.5, 0.3]
+           SelectionCriteria:
+               - "Height > 90"
+               - "Height < 95"
+               - "+Lat < 0.5"
+               - "-Long > 0.255"
+               - "-Long < 0.595"
+           Color: [0.6, 0, 0.8]
+           StampProb: 0.01
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+               - TechLines, 0.9
+           Temperature: 0
+           AmbientSound: BarrenFog
+           Decorations:
+           Grass:
+
+         - Name: Maze
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.3]
+           SelectionCriteria:
+               - "Height < 80"
+               - "Height > 70.5"
+               - "+Lat < 0.5"
+               - "-Long > 0.255"
+               - "-Long < 0.595"
+           Color: [0.4, 0.4, 0.7]
+           StampProb: 0.01
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+               - TechCanyon_1, 0.9
+               - TechCanyon_2, 0.4
+           Temperature: 0
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Plateau
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.5, 6, 6, 0.5, 0.99]
+           SelectionCriteria:
+               - "false"
+           Color: [0.3, 0.5, 0.5]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapOther
+           StampTries: 20
+           Stamps:
+               - TechSurfaceHigh, 0.5
+           Temperature: 0
+           AmbientSound: BarrenFog
+           Decorations:
+           Grass:
+
+         - Name: Fissure
+           IgnoreForcedBiome: True
+           Texture: [6, 4, 0.99]
+           SelectionCriteria:
+               - "false"
+           Color: [0.2, 0.5, 0.2]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapOther
+           StampTries: 30
+           Stamps:
+               - TechCanyon_1, 0.9
+               - TechCanyon_2, 0.4
+           Temperature: 0
+           AmbientSound: BarrenFog
+           Decorations:
+           Grass:
+
+         - Name: Crevice
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.99]
+           SelectionCriteria:
+               - "false"
+           Color: [0.2, 0.4, 0.2]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapOther
+           StampTries: 40
+           Stamps:
+               - TechCanyon_1, 0.9
+               - TechCanyon_2, 0.4
+           Temperature: 0
+           AmbientSound: BarrenFog
+           Decorations:
+           Grass:
+
+         - Name: Canyon
+           IgnoreForcedBiome: True
+           Texture: [3, 3, 0.99]
+           SelectionCriteria:
+               - "Height < 50"
+           Color: [0, 0, 0]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           AmbientSound: BarrenFog
+           Decorations:
+           Grass:
+
+         - Name: Unknown
+           IgnoreForcedBiome: True
+           Texture: [4, 4, 0.3]
+           SelectionCriteria:
+               - "Height > 70"
+               - "Height < 75"
+               - "+Lat > 0.3"
+               - "+Lat < 0.4"
+           Color: [0.1, 0.3, 0.5]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Proximity
+           Texture: [4, 4, 0.3]
+           SelectionCriteria:
+               - "Height < 72"
+               - "Height > 70"
+               - "+Lat < 0.3"
+               - "+Long < 0.2"
+           Color: [0.7, 0.35, 0.1]
+           StampProb: 0.01
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+               - TechSurface, 1
+           Temperature: 0
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Structure
+           Texture: [4, 4, 0.3]
+           UndergroundLayersDefault: True
+           UndergroundLayers:
+               - [12, -1]
+               - [15, 1]
+           SelectionCriteria:
+               - "true"
+           Color: [0, 0.2, 0]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           Temperature: 0
+           AmbientSound: BarrenFog
+           Decorations:
+           Grass:
+
+
+
+
+# Playfield Configuration
+# IMPORTANT: YAML files use spaces as indentation. Please don't use TABs - tab indentation is forbidden: http://yaml.org/faq.html
+
+
+Description: |
+  A planet-sized structure of unknown origin.
+
+
+PlanetType: Megastructure
+
+PlayfieldType: Planet
+Difficulty: 4
+
+LandClaimZone: Device
+
+
+
+
+
+# === Atmosphere and Sky
+OrbitUsesLightColor: true       # (Will make the orbit dark)
+
+SunFlare: EnvironmentalEffects/SunFlareYellow3
+
+AtmosphereEnabled: True
+AtmosphereColor: "0, 0.85, 0.85"  # Dark green-blue
+
+
+# Basic sky colours
+AtmosphereParams: [30, 10]  # Black skies
+
+SkyColor: "0.05, 0.10, 0.00" 
+SkyHorizonColor: "0.4, 0.1, 0"
+
+
+# Light
+
+OrbitUsesLightColor: True  # Will turn the orbit dark
+
+LightZenithColor: "0.46, 0.41, 0.47"
+LightHorizonColor: "0.098, 0.168, 0.168"
+
+NightLightColor: "0.41, 0.39, 0.48"
+
+
+DayLightIntensity: 2
+NightLightIntensity: 1
+
+DayShadowStrength: 0.95
+
+
+
+# Sun
+SunFlare: EnvironmentalEffects/SunFlareWhite
+
+
+# Fog
+FogColor: 0.49, 0.81, 0.49
+
+
+FogCloudIntensity: 0.8
+# AtmosphereFog: 0.8          # See Playfield_dynamic!
+# GroundFogIntensity: 0
+# GroundFogHeight: 0
+
+
+# Clouds and Wind #(Unused in this case - Weather is Clear all the time)
+CloudsDensity: 0.0
+CloudsSharpness: 0.05
+CloudsBrightness: 0.3
+CloudsOpacity: 0.0
+CloudsZenithColor: 0.4, 0.108, 0.0
+CloudsHorizonColor: 0.4, 0.07, 0.05
+CloudsNightZenithColor: 0.03, 0.010, 0.01
+CloudsNightHorizonColor: 0.03, 0.010, 0.01
+WindSpeed: 4
+
+
+# Special Effects
+SpecialEffectsLocal:
+
+
+  - Name: FireFliesGreen
+    Biome: [ Canyon ]
+    Time: Night
+    MaxHeight: 15
+  - Name: Grime
+    Biome: [ Canyon ]
+    Time: Always
+    MaxHeight: 15
+
+    
+SpecialEffectsGlobal:
+
+# Global Effects
+  - Name: ThunderAndLightning
+    Biome: [ Any ]
+    Time: Always
+    InitialDelay: 0
+    Delay: 0
+    Lifetime: 500
+    PlyDist: 100
+    SpawnY: 500
+    Struct: Avoid
+
+  - Name: ThunderAndLightning
+    Biome: [ Any ]
+    Time: Always
+    InitialDelay: 0
+    Delay: 0
+    Lifetime: 500
+    PlyDist: 100
+    SpawnY: 500
+    Struct: Avoid
+
+  - Name: ThunderAndLightningWhite
+    Biome: [ Any ]
+    Time: Always
+    InitialDelay: 0
+    Delay: 0
+    Lifetime: 500
+    PlyDist: 100
+    SpawnY: 500
+    Struct: Avoid
+
+
+# Weather
+  - Name: Clear  # No clouds
+    Type: Weather
+    InitialDelay: 0
+    Delay: 0
+    Lifetime: 1200
+
+
+
+
+# ==============================================================
+# ==============================================================
+
+### Resource Deposits
+
+
+### POIs
+POIs:
+
+
+    Random:   
+
+
+
+
+        - GroupName: ProgenitorMain  # Placeholder (Could be a story place) - !!Keep size the same or smaller!! 
+          Faction: Progenitor  
+          IsImportant: True
+          Biome: [ Tower ]
+          NoShieldReload: True
+          # IsCommandCenter: True
+          # DroneSetupID: DroneBasePrenn
+          CountMinMax: [ 1, 1 ]
+          SpawnPOINear: [START]
+          SpawnPOINearRange: [0, 300]  # Increases spawn chances by keeping it to a smaller spawn area
+          Properties:
+            # - Key: Music
+              # Value: moonstone 
+            - Key: RegenAfter
+              Value: 720
+
+
+        - GroupName: LegacyDefenseT1  # Placeholder (Could be a story place, defenses or decoration for POI above.)
+          Faction: Progenitor
+          Biome: [ Tower ]
+          IsImportant: True
+          CountMinMax: [ 5, 5 ] # 
+          SpawnPOINear: [START]
+          SpawnPOINearRange: [0, 500]
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+
+
+
+        - GroupName: ProgenitorArtifacts  # Placeholder
+          Faction: Progenitor
+          Biome: [ Proximity, Structure, Active ]
+          IsImportant: True
+          CountMinMax: [ 4, 4 ] # 
+          SpawnPOIAvoid: [ProgenitorArtifacts] 
+          SpawnPOIAvoidDistance: 400  # Spreading them out
+          SpawnPOINear: [START]
+          SpawnPOINearRange: [500, 800]
+          Properties:  
+            - Key: RegenAfter
+              Value: 720
+
+
+
+        - GroupName: ProgenitorArtifacts  # Placeholder
+          Faction: Progenitor
+          Biome: [ Structure, Canyon ]
+          IsScalingCount: True
+          CountMinMax: [ 20, 20 ] # Lots and lots of them
+          SpawnPOIAvoid: [ProgenitorArtifacts] 
+          SpawnPOIAvoidDistance: 600  # Spreading them out
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+
+
+        - GroupName: CrashedShip  # Placeholder
+          Faction: Progenitor  
+          IsImportant: True
+          Biome: [ Plateau ]
+          CountMinMax: [ 5, 5 ]
+          SpawnPOIAvoid: [CrashedShip] 
+          SpawnPOIAvoidDistance: 600  # Spreading them out
+          Properties:
+            # - Key: Music
+              # Value: moonstone 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+    FixedPlayerStart:
+        - Mode: Debug
+          Armor: ArmorLight
+          Pos: [ -596, 104, -1063 ]
+          RotY: 125
+
+        -  Mode: Survival
+           Pos: [ 0, 300, 0 ]
+           Status: ['Food:500, Health: 500', 'Food:500, Health: 500', 'Food:500, Health: 500', '#FreshStart:Food:500, Health: 500']
+           Armor: ArmorLight
+
+        -  Mode: Creative
+           Pos: [ 0, 300, 0 ]
+           Status: ['Food:500, Health: 500', 'Food:500, Health: 500', 'Food:500, Health: 500', '#FreshStart:Food:500, Health: 500']
+           Armor: ArmorLight
+           Items: [ 
+           "TextureColorTool, MultiTool, EnergyCellLarge:500, PentaxidCrystal:500, OxygenBottleLarge: 500", 
+           "TextureColorTool, MultiTool, EnergyCellLarge:500, PentaxidCrystal:500, OxygenBottleLarge: 500", 
+           "TextureColorTool, MultiTool, EnergyCellLarge:500, PentaxidCrystal:500, OxygenBottleLarge: 500", 
+           "#FreshStart: TextureColorTool, MultiTool, EnergyCellLarge:500, PentaxidCrystal:500, OxygenBottleLarge: 500" ]
+
+
+# ==============================================================
+# ==============================================================
+### Drones
+DroneBaseSetup: 
+    Random:
+        - GroupName: DroneBaseSetup  
+          Difficulty: 7
+          PresetStyle: 3
+          Stock:
+              - Name: DroneSmallFast01Plasma
+                Amount: 200
+                Extra: 0
+
+              - Name: EnemyDroneV2Minigun
+                Amount: 400
+                Extra: 0
+
+              - Name: EnemyDroneV2Plasma
+                Amount: 400
+                Extra: 0
+
+              - Name: DroneLargeAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneBomberAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: EnemyDroneV2Plasma
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport01
+                Amount: Infinite
+                Extra: 2
+
+              - Name: ZiraxMinigun
+                Amount: 500
+                Extra: 3
+
+              - Name: RipperDog
+                Amount: 250
+                Extra: 3
+
+              - Name: Mechanoid
+                Amount: 250
+                Extra: 3
+
+          PlanetVesselBase:
+              Name: PlanetVesselBaseSetup
+              Position3D: [ 0, 102, 0]
+              BaseType: PlanetVesselBase
+              KeyId: 0
+              PlanetVessel:
+                - Name: PVZiraxT2
+                  Mission: PlanetPatrol
+                  FixedMaxSpeed: 10
+                  RespawnDelay: 12
+                  InitialDelay: 48
+
+                  RangePatrolTask:
+                    Position3D: [ -1000, 80, 0 ]
+                    Radius: 800
+                    DistToGround: 80
+
+                  AttackCVCircleAround:
+                    DistToTarget: 190
+
+DroneSpawning:
+    Random:
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: -5000
+          Radius: 3000
+
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: -5000
+          Radius: 3000
+
+# ==============================================================
+# ==============================================================
+
+      
+SpawnZones:
+
+
+### Creatures ===========================
+CreatureSpawning:
+
+
+
+Build: 4796

@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<Root>
+    <Header CurrentModuleId="11" DataMin="0" DataMax="0" DataMedian="0" />
+    <Module Name="Ridged0" TypeId="2" ModuleId="0" Frequency="0.42" Lacunarity="5" OctaveCount="5" Seed="0" WinPosX="1104" WinPosY="188" />
+    <Module Name="Ridged1" TypeId="2" ModuleId="1" Frequency="2" Lacunarity="3.25" OctaveCount="6" Seed="0" WinPosX="1310" WinPosY="188" />
+    <Module Name="Exponent2" TypeId="5" ModuleId="2" Exponent="3" InputModuleName="Ridged1" InputModuleId="1" ScaleBias0IsSet="2" Scale0="1" Bias0="0" WinPosX="1515" WinPosY="185" />
+    <Module Name="Invert3" TypeId="8" ModuleId="3" InputModuleName="Exponent2" InputModuleId="2" ScaleBias0IsSet="2" Scale0="2.29" Bias0="0" WinPosX="1516" WinPosY="444" />
+    <Module Name="Ridged4" TypeId="2" ModuleId="4" Frequency="0.1" Lacunarity="2" OctaveCount="1" Seed="0" WinPosX="1516" WinPosY="543" />
+    <Module Name="Selector5" TypeId="16" ModuleId="5" LowerBound="-0.11" UpperBound="1" EdgeFalloff="0.19" InputModuleName0="Ridged0" InputModuleId0="0" ScaleBias0IsSet="2" Scale0="13" Bias0="6.32" InputModuleName1="Invert3" InputModuleId1="3" ScaleBias1IsSet="2" Scale1="1" Bias1="-3.7" ControlModuleName="Ridged4" ControlModuleId="4" ScaleBias2IsSet="2" Scale2="1" Bias2="0" WinPosX="1468" WinPosY="512" />
+    <Module Name="Perlin6" TypeId="0" ModuleId="6" Frequency="0.44" Lacunarity="2" Persistence="0.5" OctaveCount="2" Seed="0" WinPosX="1111" WinPosY="100" />
+    <Module Name="Ridged7" TypeId="2" ModuleId="7" Frequency="0.2" Lacunarity="2" OctaveCount="1" Seed="2" WinPosX="1478" WinPosY="630" />
+    <Module Name="Selector8" TypeId="16" ModuleId="8" LowerBound="0.22" UpperBound="1" EdgeFalloff="0.3" InputModuleName0="Selector5" InputModuleId0="5" ScaleBias0IsSet="2" Scale0="1" Bias0="0" InputModuleName1="Perlin6" InputModuleId1="6" ScaleBias1IsSet="2" Scale1="0.9" Bias1="0.3" ControlModuleName="Perlin9" ControlModuleId="9" ScaleBias2IsSet="2" Scale2="1" Bias2="0" WinPosX="1104" WinPosY="512" />
+    <Module Name="Perlin9" TypeId="0" ModuleId="9" Frequency="0.23" Lacunarity="2" Persistence="0.5" OctaveCount="1" Seed="8" WinPosX="1496" WinPosY="544" />
+    <Module Name="Const10" TypeId="4" ModuleId="10" ConstValue="0" WinPosX="1715" WinPosY="85" />
+    <Module Name="Max11" TypeId="10" ModuleId="11" InputModuleName0="Selector8" InputModuleId0="8" ScaleBias0IsSet="2" Scale0="1" Bias0="0" InputModuleName1="Const10" InputModuleId1="10" ScaleBias1IsSet="2" Scale1="1" Bias1="-6.11" WinPosX="1364" WinPosY="99" />
+    <Footer Name="OutputScaleBias" TypeId="20" ModuleId="13" Bias="64" Scale="9.96094" ScalePoint="1" InputModuleName="Max11" InputModuleId="11" />
+</Root>

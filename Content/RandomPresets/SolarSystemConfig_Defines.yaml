@@ -1,0 +1,3197 @@
+---
+GenerationParams:
+
+# =========================
+
+# This file is used as a reference for the SolarSystemConfig files. 
+#    Whenever a SolarSystemConfig references a planet, moon, orbit, or POI type,and that SolarSystemConfig file does NOT already contain an entry for it 
+#    it will take it from this file instead.
+
+# Only works for Planet, Orbit, Moon, or POIs. 
+# Trading station (POI) or warp target definitions still need to be set in your solar system configs.
+
+
+# ==========================
+
+
+### Planned playfields, for now using Snow or Ocean as placeholders:
+# Ice (Snow with Atmo similar to MoonIce1, no open water)
+# Methane
+# GasGiantCore: Pentaxid rich 'Crystal planet' 
+
+
+
+
+# ==========================
+# USED COLOURS
+
+## NEW COLOURS (Sorted by temperature zone mostly) :
+   # (Radiation and Carbon-based rock do not need extra colours, since it will be obvious by the star type) 
+
+
+
+
+    # Young or cataclysmic ===
+
+        # Color: [0.8, 0.0, 0.0]    # Deep red        (LavaCollided, LavaOcean)
+
+        # Color: [0.8, 0.28, 0.28]  # Dim red         (Lava & molten PFs)
+
+        # Color: [0.8, 0.28, 0.28]  # Brown           (Nascent / (Volcanics))
+
+        # Color: [0.9, 0.6, 0.4]    # Orange         (BarrenMetal / Volcanics) >> Changed from grey
+
+
+    # Standard system === 
+
+
+        # Color: [0.5, 0.4, 0.4]    # Red-ish Grey    (Scorched) >> Changed from orange
+
+        # Color: [1.0, 0.8, 0.4]    # Orange          (Hothouse)
+
+
+        # Color: [0.50, 0.32, 0.04] # Brown           (Desert)
+
+        # Color: [0.50, 0.47, 0.04] # Olive           (Arid)
+
+        # Color: [0.04, 0.5, 0.0]   # Green           (Temperate, TemperateSwamp, (Forests))
+
+        # Color: [0.19, 0.25, 0.19] # Dark grey-green (BarrenTemperate)
+
+        # Color: [0.00, 0.46, 0.80] # Blue-Green      (Ocean)
+
+        # Color: [0.16, 0.18, 0.51] # Green-Blue      (Snow)
+
+
+        # Color: [0.87, 0.87, 0.87] # White           (Ice / Methane / RadiatedIce)
+
+        # Color: [0.5, 0.5, 0.5]    # Grey            (NitrogeneIce)
+
+    # Exotic === 
+
+        # Color: [0.63, 0.5, 1]    # Bright Lilac     (GasGiantCore)
+
+
+     # Asteroid fields ===
+
+        # Color: [0.49, 0.49, 0.49]    # Grex       (All standard asteroid fields)
+
+
+        # Color: [0.53, 0.53, 0.49]    # Grey-yellow (Pirate 'Trading station' masking as asteroid field)
+        # Color: [0.8, 0.8, 0]         # (Testing color)
+
+ 
+ 
+# ================================================================================================================================================================
+  PlanetTypes:
+# ================================================================================================================================================================
+
+# ======== TESTING SETUP / Placeholder
+
+      - Name: TestPlanet
+        Color: [0.3, 0.0, 1.0]
+        Placement:
+            # - InnerSystem
+            - OuterSystem
+        MoonProb: '1:1'
+        MoonType: [TestMoon]
+        OrbitType: [DefaultOrbit]
+        # OrbitType: [DefaultOrbit, AsteroidField2]  # Connects this planet type to an specific orbit type, listed further below. No entry means 'DefaultOrbit' will be used.
+        Climate: Desert
+        PlayfieldLevel: [4,7]
+        Playfields:
+            - BarrenTemperate, 1
+
+
+      - Name: TestJupiter
+        Color: [0.22,0.54,0.69,  0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]  # Colour of the map symbol. Multiple entries, for each gas giant model of 'ForcePlanetType' below
+        Icon: GasGiant
+        Placement:
+            - InnerSystem
+            # - OuterSystem
+        MoonProb: '1:1'
+        MoonType: [DefaultMoon, MoonForest, MoonIce, MoonDesert, MoonLava, MoonNascent]
+        ForceSizeClass: [11,11]
+        ForcePlanetType: [JupiterBlue, JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: TestJupiterLots
+        Color: [0.22,0.54,0.69,  0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]  # Colour of the map symbol. Multiple entries, for each gas giant model of 'ForcePlanetType' below
+        Icon: GasGiant
+        Placement:
+            - InnerSystem
+            # - OuterSystem
+        MoonProb: '3:0.45, 4:0.45, 5:0.1'
+        MoonType: [DefaultMoon, MoonForest, MoonIce, MoonDesert, MoonLava, MoonNascent]
+        ForceSizeClass: [11,11]
+        ForcePlanetType: [JupiterBlue, JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+
+# ======== MAIN SEQUENCE STAR - Standard worlds ============================================
+
+### Sorted by distance to the star. 
+## (To have fitting light and temperature for orbits & moons)
+
+
+
+
+        # ==== MAIN SEQ. PLANETS  ============================================================
+
+        # ------ 100 °C+ Space: 'Baked Zone' / Inner system planets  --------------------------
+
+      - Name: Scorched
+        Color: [0.5, 0.4, 0.4]    # Red-ish Grey 
+        Placement:
+            - InnerSystem 
+        OrbitType: [Scorched_Orbit]
+        MoonProb: '0:1'                   # (No moons! Would get into problems with some orbit rings & orbit heat.)
+        MoonType: [DefaultMoon]   
+        Climate: Lava
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - Scorched
+
+
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+
+
+
+        # TEST  #############################
+      - Name: Hothouse
+        Color: [1.0, 0.8, 0.4]    # Yellow-Orange
+        Placement:
+            # - InnerSystem 
+            - HabitableHot
+        OrbitType: [Scorched_Orbit]
+        MoonProb: '0:0.8, 1:0.15, 2:0.05'
+        MoonType: [DefaultMoon, MoonDesert, MoonDesertCanyon] #
+        Climate: Lava
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - Hothouse
+        ######################################
+
+      - Name: Desert 
+        Color: [0.50, 0.32, 0.04] # Brown  
+        Placement:
+            - HabitableHot
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, MoonNascent, MoonDesert ]   
+        Climate: Desert
+        PlayfieldLevel: [4,10]
+        Playfields:
+            - Desert
+
+
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+
+        # ================== Water Dry Planets  ===========
+
+
+      - Name: Arid 
+        Color: [0.50, 0.47, 0.04] # Olive 
+        Placement:
+            # - HabitableHot
+            - HabitableTemperate
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'   
+        MoonType: [DefaultMoon, MoonDesert, MoonDesert, MoonNascent ]   
+        Climate: Arid
+        PlayfieldLevel: [4,8]
+        Playfields:
+            - Arid
+
+
+        # ================== Water Temperate Planets  ===========
+
+
+        ## TEST  #############################
+      - Name: TemperatePrairie
+        Color: [0.04, 0.5, 0.1]    # (Green)
+        Placement:
+            - HabitableTemperate
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonIce, MoonDesert, MoonNascent, MoonLava]   
+        Climate: Temperate
+        PlayfieldLevel: [4,6]
+        Playfields:
+            - TemperatePrairie, 1
+        ######################################
+
+
+      - Name: Temperate
+        Color: [0.04, 0.5, 0.1]    # (Green)
+        Placement:
+            - HabitableTemperate
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonIce, MoonDesert, MoonNascent, MoonLava]   
+        Climate: Temperate
+        PlayfieldLevel: [4,6]
+        Playfields:
+            - Temperate, 0.6        # (60 % chance)
+            - TemperatePlateau, 1.0   # (40 % chance)
+
+
+      - Name: TemperateAlien
+        # Color: [0.04, 0.75, 0.74]     # GreenBlue  # ======== CHANGE COLOUR, use greenblue for methane ice worlds
+        Color: [0.04, 0.4, 0.15]  # (Green-blue)
+        Placement:
+            - HabitableTemperate
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'  
+        MoonType: [DefaultMoon, DefaultMoon, MoonIce, MoonIce, MoonDesert, MoonNascent, MoonLava ]
+        Climate: Alien
+        PlayfieldLevel: [7,10]
+        Playfields:
+            - Alien
+
+        # (Lifeless)
+      - Name: BarrenTemperate
+        # Color: [0.49, 0.49, 0.49]   # (Grey)
+        Color: [0.19, 0.25, 0.19] # Dark grey-green 
+        
+        Placement:
+            - HabitableTemperate
+            - HabitableCold 
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, DefaultMoon, MoonIce, MoonIce, MoonNascent, MoonDesertCanyon, MoonForest]
+        Climate: Temperate
+        PlayfieldLevel: [4,6]
+        Playfields:
+            - BarrenTemperate
+
+
+      - Name: TemperateSwamp
+        Color: [0.04, 0.5, 0.1]    # (Green)
+        Placement:
+            - HabitableTemperate
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, MoonIce, MoonNascent, MoonLava ]   
+        Climate: Temperate
+        PlayfieldLevel: [5,7]
+        Playfields:
+            - TemperateSwamp, 1
+
+
+      - Name: Ocean
+        # Color: [0.04, 0.5, 0.2]    # (Green-blue)
+        Color: [0.00, 0.46, 0.80] # Blue-Green  
+        Placement:
+            - HabitableTemperate
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonIce, MoonNascent, MoonDesertCanyon, MoonIce, MoonLava ]   
+        Climate: Temperate
+        PlayfieldLevel: [4,7]
+        Playfields:
+            - Ocean, 1
+
+
+
+        # ================== Water Cold Planets  ===========
+
+
+      - Name: Snow
+        Color: [0.16, 0.18, 0.51]  # (Blue-green)
+        Placement:
+            # - HabitableTemperate   # Once more Ice & Deep-freeze planets are there, set this only to HabitableTemperate
+            - HabitableCold 
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [MoonIce, DefaultMoon]       
+        Climate: Snow
+        PlayfieldLevel: [4,10]
+        Playfields:
+            - Snow, 1
+
+            # - Snow, 0.8        # 80% chance
+        # ## TEST  #############################
+            # - SnowCollided, 1  # 20% chance
+        # ######################################
+
+
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+
+      - Name: Ice
+        Color: [0.87, 0.87, 0.87] # White 
+        Placement:
+            - HabitableCold 
+        MoonProb: '0:0.85, 1:0.15'
+        MoonType: [DefaultMoon, MoonIce, MoonIce]
+        Climate: Snow
+        PlayfieldLevel: [4,6]
+        Playfields:
+        ## PLACEHOLDER  ######################
+            - Snow
+        ######################################
+
+
+      - Name: Methane
+        Color: [0.87, 0.87, 0.87] # White 
+        Placement:
+            - HabitableCold 
+        MoonProb: '0:0.8, 1:0.18, 2:0.02'
+        MoonType: [DefaultMoon, MoonIce, MoonIce]
+        Climate: Snow
+        PlayfieldLevel: [4,6]
+        Playfields:
+        ## PLACEHOLDER  ######################
+            - Snow
+        ######################################
+
+
+
+
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+              # Nitrogen worlds
+
+        # (Lifeless)
+      - Name: NitrogenIce
+        Color: [0.5, 0.5, 0.5]    # Grey   
+        Placement:
+            - OuterSystem
+        OrbitType: [NitrogenIce_Orbit]
+        MoonProb: '0:0.8, 1:0.15, 2:0.05'
+        MoonType: [MoonIce]
+        Climate: Snow
+        PlayfieldLevel: [4,6]
+        Playfields:
+        ## TEST  #############################
+            - NitrogenIce, 0.4
+            - NitrogenVolcanic, 1
+        ######################################
+
+
+
+        # ==== MAIN SEQ. GAS GIANTS  =========================================================
+
+
+        # ------ 100 °C+ Space: 'Baked Zone' / Inner system planets  --------------------------
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+
+      - Name: JupiterWater
+        Color: [0.22,0.54,0.69,  0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]  # Colour of the map symbol. Multiple entries, for each gas giant model of 'ForcePlanetType' below
+        Icon: GasGiant
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+        MoonProb: '3:0.6, 4:0.35, 5:0.05'
+        MoonType: [DefaultMoon, Moon_GG_Ice, MoonDesert, MoonDesert, MoonDesertCanyon, MoonNascent, Moon_GG_Forest]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBlue, JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+      - Name: JupiterWater_Few
+        Color: [0.22,0.54,0.69,  0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40] 
+        Icon: GasGiant
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+        MoonProb: '2:0.1, 3:0.7, 4:0.2'
+        MoonType: [DefaultMoon, Moon_GG_Ice, MoonDesert, MoonDesert, MoonDesertCanyon, MoonNascent, Moon_GG_Forest]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBlue, JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: JupiterWater_FewRad
+        Color: [0.22,0.54,0.69,  0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40] 
+        Icon: GasGiant
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+        MoonProb: '2:0.65, 3:0.3, 4:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonDesert, MoonDesert, MoonDesert, MoonDesertCanyon, Moon_GG_Ice, MoonNascent]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBlue, JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+      - Name: SaturnWater
+        Color: [0.22,0.54,0.69,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+        MoonProb: '1:0.35, 2:0.50, 3:0.15'
+        MoonType: [DefaultMoon, DefaultMoon, Moon_GGR_Ice, MoonDesert, MoonDesert, Moon_GG_Forest, MoonNascent]   
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBlue, SaturnBrown, SaturnYellow, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+      - Name: SaturnWater_FewRad
+        Color: [0.22,0.54,0.69,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+        MoonProb: '1:0.65, 2:0.3, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, Moon_GGR_Ice, MoonDesert, MoonDesert, MoonNascent]   
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBlue, SaturnBrown, SaturnYellow, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+      - Name: JupiterFreeze
+        Color: [0.22,0.54,0.69,  0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]  # Colour of the map symbol. Multiple entries, for each gas giant model of 'ForcePlanetType' below
+        Icon: GasGiant
+        Placement: 
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '3:0.55, 4:0.40, 5:0.05'
+        MoonType: [Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, DefaultMoon, MoonDesert, MoonDesert, Moon_GG_Forest]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBlue, JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: JupiterFreeze_Few
+        Color: [0.22,0.54,0.69,  0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]  # Colour of the map symbol. Multiple entries, for each gas giant model of 'ForcePlanetType' below
+        Icon: GasGiant
+        Placement: 
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '3:0.68, 4:0.30, 5:0.02'
+        MoonType: [Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, MoonIce, MoonIce, DefaultMoon, MoonDesert, MoonDesert, Moon_GG_Forest]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBlue, JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+      - Name: SaturnFreeze
+        Color: [0.22,0.54,0.69,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '1:0.55, 2:0.35, 3:0.1'
+        MoonType: [Moon_GGR_Ice, Moon_GGR_Ice, Moon_GGR_Ice, Moon_GG_Forest, MoonDesert]
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBlue, SaturnBrown, SaturnYellow, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: SaturnFreeze_Few
+        Color: [0.22,0.54,0.69,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '1:0.60, 2:0.35, 3:0.05'
+        MoonType: [Moon_GGR_Ice, Moon_GGR_Ice, Moon_GGR_Ice, Moon_GG_Forest, MoonDesert]
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBlue, SaturnBrown, SaturnYellow, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+      - Name: NeptuneFreeze
+        Color: [ 0.36,0.30,0.56]
+        Icon: GasGiant
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '1:0.5, 2:0.5'
+        MoonType: [DefaultMoon, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice]   
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [ NeptunePurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: NeptuneFreeze_Few
+        Color: [ 0.36,0.30,0.56]
+        Icon: GasGiant
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '1:0.8, 2:0.2'
+        MoonType: [DefaultMoon, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice]
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [ NeptunePurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+# ======== SUBSTELLAR - Icy cold dark worlds ======================================================
+# ( L )
+
+        # ==== SUBSTELLAR -  PLANETS  ============================================================
+
+        # ------ 100 °C+ Space: 'Baked Zone' / Inner system planets  --------------------------
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+
+        # ==== PROTO GAS GIANTS  =========================================================
+
+        # ------ 100 °C+ Space: 'Baked Zone' / Inner system planets  -------------------------
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+
+      # - Name: JupiterFreezeSub
+        # Color: [0.22,0.54,0.69,  0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]  # Colour of the map symbol. Multiple entries, for each gas giant model of 'ForcePlanetType' below
+        # Icon: GasGiant
+        # Placement: 
+            # - HabitableCold
+            # - OuterSystem
+        # MoonProb: '1:0.55, 2:0.40, 3:0.05'
+        # MoonType: [Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, MoonDesert, Moon_GG_Forest]
+        # ForceSizeClass: [9,11]
+        # ForcePlanetType: [JupiterBlue, JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        # HasOrbit: false
+        # Playfields:
+            # - GasGiant
+
+      # - Name: SaturnFreezeSub
+        # Color: [0.22,0.54,0.69,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.38,0.27,0.40]
+        # Icon: GasGiantRing
+        # Placement:
+            # - HabitableCold
+            # - OuterSystem
+        # MoonProb: '1:0.65, 2:0.35'
+        # MoonType: [DefaultMoon, Moon_GGR_Ice, Moon_GGR_Ice, Moon_GGR_Ice, MoonDesert]
+        # ForceSizeClass: [8,11]
+        # ForcePlanetType: [SaturnBlue, SaturnBrown, SaturnYellow, SaturnPurple]
+        # HasOrbit: false
+        # Playfields:
+            # - GasGiant
+
+      # - Name: NeptuneFreezeSub
+        # Color: [ 0.36,0.30,0.56]
+        # Icon: GasGiant
+        # Placement:
+            # - HabitableCold
+            # - OuterSystem
+        # MoonProb: '1:0.8, 2:0.2'
+        # MoonType: [DefaultMoon, MoonIce]   
+        # ForceSizeClass: [8,10]
+        # ForcePlanetType: [ NeptunePurple]
+        # HasOrbit: false
+        # Playfields:
+            # - GasGiant
+
+
+
+
+# ======== PROTOSTAR - Lava worlds ======================================================
+# ( P )
+
+        # ==== PROTO PLANETS  ============================================================
+
+        # ------ 100 °C+ Space: 'Baked Zone' / Inner system planets  --------------------------
+
+      - Name: LavaOcean
+        Color: [0.8, 0.0, 0.0]    # Deep red        (LavaCollided, LavaOcean)
+        Placement:
+            - InnerSystem 
+        OrbitType: [Lava_Orbit]
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [MoonLava]
+        Climate: Lava
+        PlayfieldLevel: [6,10]
+        Playfields:
+
+        ## PLACEHOLDER  ######################
+            # - Lava, 1
+        ######################################
+        
+        # TEST  #############################
+            - LavaOcean, 1
+        ######################################
+
+
+      - Name: LavaBombarded
+        # Color: [0.57, 0.09, 0.05]  # Dark red
+        Color: [0.8, 0.28, 0.28]  # Dim red  
+        Placement:
+            - HabitableTemperate  # (Technical name. - In this system this is NOT temperate at all... =D )
+        OrbitType: [Lava_Orbit]
+        MoonProb: '0:0.50, 1:0.35, 2:0.1, 3:0.05'
+        MoonType: [MoonLava, MoonLava, MoonLava, DefaultMoon]
+        Climate: Lava
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - LavaCollided, 1   #### PLACEHOLDER / REWRITE TEXT
+
+
+
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+
+      - Name: BarrenCooled
+        Color: [0.5, 0.4, 0.4]    # Red-ish Grey 
+        Placement:
+            - HabitableCold 
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonDesert]   
+        Climate: Lava
+        PlayfieldLevel: [6,10]
+        Playfields:
+        ## TEST  #############################
+            - BarrenCooled, 1
+        ######################################
+
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+
+
+        # ==== PROTO GAS GIANTS  =========================================================
+
+        # ------ 100 °C+ Space: 'Baked Zone' / Inner system planets  -------------------------
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+
+      - Name: JupiterProto
+        Color: [0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]
+        Icon: GasGiant
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '1:0.45, 2:0.45, 3:0.1'
+        MoonType: [DefaultMoon, MoonLava, MoonLava, MoonDesert, MoonDesert, MoonDesert]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: SaturnProto
+        Color: [0.33,0.20,0.14,  0.68,0.56,0.26,   0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:0.5, 1:0.3, 2:0.2'
+        MoonType: [DefaultMoon, MoonLava, MoonLava, MoonLava, MoonDesert, MoonDesert]
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBrown, SaturnYellow, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: NeptuneProto
+        Color: [0.36,0.30,0.56]
+        Icon: GasGiant
+        Placement:
+            - OuterSystem
+        MoonProb: '0:0.5, 1:0.5'
+        MoonType: [DefaultMoon, MoonLava, MoonLava, MoonLava, MoonDesert, MoonDesert]
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [NeptunePurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+# ======== YOUNG STAR - Lava worlds ======================================================
+# ( My ) ( Ky )
+
+        # ==== YOUNG PLANETS  ============================================================
+
+
+        # ------ 100 °C+ Space: 'Baked Zone' / Inner system planets  ------------------------
+
+      - Name: Lava
+        # Color: [0.57, 0.09, 0.05]  # Dark red
+        Color: [0.8, 0.28, 0.28]  # Dim red  
+        Placement:
+            - InnerSystem 
+        OrbitType: [Lava_Orbit]
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [MoonLava]
+        Climate: Lava
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - Lava, 1
+
+
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+
+      - Name: LavaNascentYoung
+        Color: [0.3, 0.06, 0.04]   # Deep brown
+        # Color: [0.9, 0.6, 0.4]    #  Orange 
+        Placement:
+            - InnerSystem
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [MoonLava, DefaultMoon, MoonNascent]   
+        Climate: Lava
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - LavaNascent, 1
+
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+
+      - Name: BarrenCooledYoung
+        Color: [0.5, 0.4, 0.4]    # Red-ish Grey 
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonDesert]
+        Climate: Lava
+        PlayfieldLevel: [6,10]
+        Playfields:
+        ## TEST  #############################
+            - BarrenCooled, 1
+        ######################################
+
+
+      - Name: BarrenTemperateYoung
+        Color: [0.19, 0.25, 0.19] # Dark grey-green 
+        Placement:
+            - HabitableTemperate
+            - HabitableCold 
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, DefaultMoon, MoonIce, MoonIce, MoonNascent]
+        Climate: Temperate
+        PlayfieldLevel: [4,6]
+        Playfields:
+            - BarrenTemperate
+
+
+
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+
+
+
+
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+        # ==== YOUNG GAS GIANTS  =========================================================
+              # A bit smaller, and with chances for different colours.
+              # Much more hot moons on them, but still likely less than e.g. on a G-type star.
+              # Hot and cold spawans overlap in the 'HabitableCold' zone: Some gas giants could be on the same orbits around the star.
+
+
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+
+      - Name: JupiterYoungHot
+        #           Brown          Brown          Purple              Purple              Yellow
+        Color: [ 0.50,0.33,0.25,  0.50,0.33,0.25,  0.38,0.27,0.40, 0.38,0.27,0.40, 0.68,0.56,0.26]
+        Icon: GasGiant
+        Placement:
+            - HabitableTemperate
+            - HabitableCold
+        MoonProb: '1:0.45, 2:0.40, 3:0.1, 4:0.05'
+        MoonType: [MoonLava, MoonLava, MoonLava, MoonLava, DefaultMoon, MoonDesert]
+        ForceSizeClass: [9,10]
+        ForcePlanetType: [JupiterBrown, JupiterBrown, JupiterPurple, JupiterPurple, JupiterYellow]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+      - Name: SaturnYoungHot
+        #        Brown             Brown               Yellow            Purple
+        Color: [0.33,0.20,0.14,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - HabitableTemperate
+            - HabitableCold
+        MoonProb: '1:0.5, 2:0.5'
+        MoonType: [MoonLava, MoonLava, MoonLava,DefaultMoon, MoonDesert]
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [SaturnBrown, SaturnBrown, SaturnYellow, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+      - Name: JupiterYoungCold
+        #           Brown          Brown          Purple              Purple              Yellow           Brown2            Blue
+        Color: [ 0.50,0.33,0.25,  0.50,0.33,0.25,  0.38,0.27,0.40, 0.38,0.27,0.40, 0.68,0.56,0.26,  0.45,0.20,0.09,  0.22,0.54,0.69]
+        Icon: GasGiant
+        Placement:
+            - OuterSystem
+        MoonProb: '1:0.4, 2:0.35, 3:0.2, 4:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonLava, MoonDesert, MoonNascent]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBrown, JupiterBrown, JupiterPurple, JupiterPurple, JupiterYellow, JupiterBrown2, JupiterBlue ]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+      - Name: SaturnYoungCold
+        #        Brown             Brown               Yellow            Purple           Blue
+        Color: [0.33,0.20,0.14,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.38,0.27,0.40, 0.22,0.54,0.69]
+        Icon: GasGiantRing
+        Placement:
+            - OuterSystem
+        MoonProb: '1:0.75, 2:0.2, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonLava, MoonLava, MoonLava, MoonDesert, MoonDesert]
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBrown, SaturnBrown, SaturnYellow, SaturnPurple, SaturnBlue ]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: NeptuneYoungCold
+        Color: [0.36,0.30,0.56]
+        Icon: GasGiant
+        Placement:
+            - OuterSystem
+        MoonProb: '1:0.9, 2:0.1'
+        MoonType: [DefaultMoon, Moon_GG_Ice, MoonDesert]
+        ForceSizeClass: [8,9]
+        ForcePlanetType: [NeptunePurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+
+
+# ======== OLD STAR - Tectonically dead worlds ==============================================
+# ( Mo ) ( Ko ) ( Go )
+
+
+        # ==== OLD PLANETS  ============================================================
+
+        # ------ 50 °C+ Space: 'Baked Zone' / Inner system planets  --------------------------
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+
+
+      - Name: DesertBurnt
+        Color: [0.50, 0.32, 0.04] # Brown (Like a desert)
+        Placement:
+            - HabitableTemperate
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonDesert, MoonDesertCanyon ]   
+        Climate: Desert
+        PlayfieldLevel: [4,10]
+        Playfields:
+            - DesertBurnt
+
+
+
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+        # ==== OLD GAS GIANTS  =========================================================
+
+
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+
+
+
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+
+
+# ======== DYING STAR - Exotic lava worlds ====================================================== 
+# ( Md ) 
+
+
+
+
+        # ==== DYING PLANETS  ================================================================
+
+        # ------ 600 °C+ Space: 'DeadMolten' / Inner system planets  --------------------------
+
+      - Name: DeadMolten
+        Color: [0.8, 0.28, 0.28]  # Dim red 
+        Placement:
+            - InnerSystem 
+        OrbitType: [Lava_Orbit]        ### PLACEHOLDER ###
+        MoonProb: '0:1'
+        MoonType: [MoonLava]    # Too close for the dying star
+        Climate: Lava               #
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - Lava, 1                  ### PLACEHOLDER ###
+
+
+        # ------ 200°C+ 'DeadScorched' / (No atmosphere or a replaced one)  -------------------------------------
+
+        # No moons here - Would have been blasted away
+
+      - Name: DeadScorched      #
+        Color: [0.5, 0.4, 0.4]    # Red-ish Grey 
+        Placement:
+            - HabitableHot
+        OrbitType: [Lava_Orbit]        ### PLACEHOLDER ###
+        MoonProb: '0:1'
+        MoonType: [MoonLava]
+        Climate: Lava  
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - BarrenMetal, 0.5        ### PLACEHOLDER ###
+            - Scorched, 1        ### PLACEHOLDER ###
+
+      - Name: GasGiantCore      #
+        Color: [0.63, 0.5, 1]   # Lilac
+        Placement:
+            - HabitableHot
+        OrbitType: [Lava_Orbit]        ### PLACEHOLDER ###
+        MoonProb: '0:1'
+        MoonType: [MoonLava]
+        Climate: Temperate
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - Ocean, 1  # Placeholder - Should be a size class 4-5 planet, possibly with oceans and lots of pentaxid / Crystal structures
+
+        # ------ 100°C+ 'DeadBaked' (Evaporated oceans)  ------------------------------------- 
+
+      - Name: DeadBaked      #
+        # Color: [0.49, 0.49, 0.49]   # Grey
+        Color: [0.50, 0.47, 0.04] # Olive  (Arid)
+        Placement:
+            - HabitableTemperate
+        MoonProb: '0:1'
+        MoonType: [MoonLava]
+        Climate: Barren  
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - DesertBurnt, 1        ### PLACEHOLDER ###
+
+
+        # ------ -0 °C+/- 'DeadDried'  ------------------------------------------------------
+
+      - Name: DeadDried      #
+        Color: [0.49, 0.49, 0.49]   # Grey
+        Placement:
+            - HabitableCold
+        MoonProb: '0:1'
+        MoonType: [MoonLava]
+        Climate: Desert  
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - DesertBurnt, 0.5        ### PLACEHOLDER ###
+            - Barren, 1            ### PLACEHOLDER ###
+
+
+        # ------ -50 °C+/- 'DeadThawed' / Habitable planets ----------------------------------
+
+      - Name: DeadThawed      #
+        Color: [0.16, 0.18, 0.51] # Green-Blue      (Snow)
+        Placement:
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [MoonLava]
+        Climate: Arid  
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - Snow, 0.5        ### PLACEHOLDER ###
+            - BarrenTemperate, 1            ### PLACEHOLDER ###
+
+
+
+
+
+        # ==== DYING GAS GIANTS  =============================================================
+
+
+        # ------ 600 °C+ Space: 'DeadMolten' / Inner system planets  -------------------------
+        # ------ 200°C+ 'DeadScorched' / (No atmosphere or a replaced one)  ------------------
+        # ------ 100°C+ 'DeadBaked' (Evaporated oceans)  -------------------------------------
+        # ------ -0 °C+/- 'DeadDried'  -------------------------------------------------------
+        # ------ -50 °C+/- 'DeadThawed' / Habitable planets ----------------------------------
+
+      - Name: JupiterBurnt
+        Color: [0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]
+        Icon: GasGiant
+        Placement:
+            - OuterSystem
+        MoonProb: '1:0.45, 2:0.45, 3:0.1'
+        MoonType: [DefaultMoon, MoonLava, MoonLava, MoonDesert, MoonDesert, MoonDesert, MoonForest]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: SaturnBurnt
+        Color: [0.33,0.20,0.14,  0.68,0.56,0.26,   0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - OuterSystem
+        MoonProb: '0:0.5, 1:0.3, 2:0.2'
+        MoonType: [DefaultMoon, MoonLava, MoonLava, MoonLava, MoonDesert, MoonDesert]
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBrown, SaturnYellow, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: NeptuneBurnt
+        Color: [0.36,0.30,0.56]
+        Icon: GasGiant
+        Placement:
+            - OuterSystem
+        MoonProb: '0:0.5, 1:0.5'
+        MoonType: [DefaultMoon, MoonLava, MoonLava, MoonLava, MoonDesert, MoonDesert]
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [NeptunePurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+# ======== DEAD STAR - Exotic  worlds ====================================================== 
+# ( N ) ( N <!> ) 
+
+
+
+      - Name: SaturnRadRich
+        Color: [0.22,0.54,0.69,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.25,0.53,0.05,  0.38,0.27,0.40]
+        Icon: GasGiantRing
+        # Distance: [100, 300]
+        Placement:
+            # - InnerSystem
+            # - HabitableHot
+            # - HabitableTemperate
+            # - HabitableCold
+            - OuterSystem
+        MoonProb: '1:0.5, 2:0.3, 3:0.2'
+        MoonType: [ MoonLava, MoonLava, MoonNascent]   
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBlue, SaturnBrown, SaturnYellow, SaturnGreen, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+
+
+# ======== RADIATED STAR - Exotic worlds  ====================================================== 
+# ( Og )
+
+
+        # ==== RADIATED PLANETS  =============================================================
+
+        # ------ 50 °C+ Space: 'Baked Zone' / Inner system planets  --------------------------
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+
+
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+
+        ## TEST  #############################
+      - Name: RadiatedIce
+        Color: [0.87, 0.87, 0.87] # White
+        Placement:
+            - HabitableCold 
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [MoonIce]
+        Climate: Snow
+        PlayfieldLevel: [4,10]
+        Playfields:
+            - RadiatedIce, 1
+        ######################################
+
+
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+        # ==== RADIATED GAS GIANTS  ==========================================================
+
+
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+        # Gas giants that got captured by the star.
+        # They have much less moons than usual, due to their violent history.
+        # Exotic 'Neon' colours due to excitation of gases by host star's radiation.
+
+
+        # Gas Radiated Cold
+      - Name: JupiterRadCold
+        Color: [0.68,0.56,0.26,  0.38,0.27,0.40]
+        Icon: GasGiant
+        Placement: 
+            - HabitableCold
+        MoonProb: '1:0.50, 2:0.40, 3:0.1'
+        MoonType: [DefaultMoon, DefaultMoon, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Forest, MoonDesert, MoonNascent]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterYellow, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: SaturnRadCold
+        Color: [0.22,0.54,0.69,  0.68,0.56,0.26,  0.25,0.53,0.05,  0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - HabitableCold
+        MoonProb: '1:0.85, 2:0.1, 3:0.05'
+        MoonType: [Moon_GGR_Ice, Moon_GGR_Ice, Moon_GGR_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Forest, MoonDesert]
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBlue, SaturnYellow, SaturnGreen, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: NeptuneRadCold
+        Color: [0.42,0.54,0.31]
+        Icon: GasGiant
+        Placement:
+            - HabitableCold
+        MoonProb: '1:0.8, 2:0.2'
+        MoonType: [DefaultMoon, DefaultMoon, DefaultMoon, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, MoonDesert, MoonNascent]   
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [NeptuneGreen]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+       # Gas Radiated Outer
+      - Name: JupiterRadOut
+        Color: [0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]
+        Icon: GasGiant
+        Placement: 
+            - OuterSystem
+        MoonProb: '1:0.50, 2:0.40, 3:0.1'
+        MoonType: [Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Forest, MoonDesert, MoonNascent]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterYellow, JupiterBrown2, JupiterPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: SaturnRadOut
+        Color: [0.22,0.54,0.69, 0.68,0.56,0.26, 0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - OuterSystem
+        MoonProb: '1:0.85, 2:0.1, 3:0.05'
+        MoonType: [Moon_GGR_Ice, Moon_GGR_Ice, Moon_GGR_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Forest, MoonDesert]
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBlue, SaturnYellow, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: NeptuneRadOut
+        Color: [0.36,0.30,0.56]
+        Icon: GasGiant
+        Placement:
+            - OuterSystem
+        MoonProb: '1:0.8, 2:0.2'
+        MoonType: [DefaultMoon, DefaultMoon, DefaultMoon, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, Moon_GG_Ice, MoonDesert]
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [NeptunePurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+
+
+# ======== ULTRA-RADIATED STAR - Exotic worlds  ====================================================== 
+#  ( WR )
+
+
+        # ==== ULTRA-RADIATED PLANETS  =============================================================
+
+        # ------ 700 °C+ Space: 'Plasma Zone' / (Inner system)  ------------------------
+        # ------ 400 °C+ 'Rock Sublimation' zone  / ('HabitableHot' setting) ------------
+
+
+        ## TEST  #############################
+      - Name: Torched   # Planet-turned-Comet ....
+        Color: [0.8, 0.0, 0.0]  # Deep red
+        Placement:
+            - InnerSystem
+        MoonProb: '0:1'
+        MoonType: [MoonIce]
+        OrbitType: [Torched_Orbit]   # Replace later with fitting 'destroyed' orbit
+        Climate: Lava
+        PlayfieldLevel: [10,10]
+        Playfields:
+            - LavaCollided, 1  # Replace later with fitting planet
+        ######################################
+
+
+        # ------ 200°C- 'Acid clouds' / ('HabitableTemperate' setting) --------------
+        # ------ 50°C- Steam zone / ('HabitableCold' setting) -----------------------
+        # ------ -50 °C+/- 'Water Zone' / Habitable planets / (OuterSystem) ---------
+
+
+        # === ( No gas giants here! ) ===
+
+
+
+
+
+# ======== CARBON STAR - Exotic worlds
+# ( C )
+
+             # Carbon Planet
+
+      - Name: CarbonPlateau   # 
+        Color: [0.8, 0.0, 0.0]  # Deep red
+        Placement:
+            - InnerSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]  # MoonCarbon
+        # OrbitType: [Torched_Orbit]   # Replace later with fitting 'destroyed' orbit
+        Climate: Arid
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - CarbonPlateau, 1  # Replace later with fitting planet
+
+
+
+
+
+
+        # ==== CARBON PLANETS  ===============================================================
+
+        # ------ 50 °C+ Space: 'Baked Zone' / Inner system planets  --------------------------
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+        # ==== CARBON GAS GIANTS  ============================================================
+
+        # ------ 50°C+ 'Boiled Zone' / Hothouse planets  -------------------------------------
+        # ------ -100 °C+/- 'Water Zone' / Habitable planets ---------------------------------
+
+      - Name: JupiterCarbon
+        #           Brown          Brown          Purple              Purple              Yellow
+        Color: [ 0.50,0.33,0.25,  0.50,0.33,0.25,  0.38,0.27,0.40, 0.38,0.27,0.40, 0.68,0.56,0.26]
+        Icon: GasGiant
+        Placement:
+            - HabitableTemperate
+            - HabitableCold
+        MoonProb: '1:0.5, 2:0.40, 3:0.1'
+        MoonType: [DefaultMoon, MoonDesert]
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBrown, JupiterBrown, JupiterPurple, JupiterPurple, JupiterYellow]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+      - Name: SaturnCarbon
+        #        Brown             Brown               Yellow            Purple
+        Color: [0.33,0.20,0.14,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - HabitableTemperate
+            - HabitableCold
+        MoonProb: '1:0.5, 2:0.5'
+        MoonType: [DefaultMoon, MoonDesert]
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [SaturnBrown, SaturnBrown, SaturnYellow, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+        # ------ -200°C- 'Ice Zone'  / Frozen water ice planets ------------------------------
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+
+# ======== ROGUE PLANET - Exotic worlds
+
+
+
+
+        # ==== ROGUE PLANETS  =================================================================
+        # ( R )
+             # No star - Ultra cold and dark
+
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+        ## TEST  #############################
+      - Name: RogueIce
+        Color: [0.5, 0.5, 0.5]    # Grey 
+        Placement:
+            - HabitableHot 
+        MoonProb: '0:1'
+        MoonType: [MoonIce]
+        Climate: Snow
+        PlayfieldLevel: [4,10]
+        Playfields:
+            - RadiatedIce, 1
+        ######################################
+
+
+
+
+        # ==== ROGUE GAS GIANTS  ============================================================
+
+        # ------ -270°C- 'Deep Freeze Zone' / Frozen nitrogen planets  -----------------------
+
+
+      - Name: JupiterRogue
+        Color: [0.22,0.54,0.69, 0.45,0.20,0.09]
+        Icon: GasGiant
+        Placement: 
+            - HabitableCold
+        MoonProb: '1:0.70, 2:0.30'
+        MoonType: [Moon_GGR_Ice] 
+        ForceSizeClass: [9,11]
+        ForcePlanetType: [JupiterBlue, JupiterBrown2]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: SaturnRogue
+        Color: [0.33,0.20,0.14, 0.38,0.27,0.40]
+        Icon: GasGiantRing
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '1:0.5, 2:0.5'
+        MoonType: [Moon_GGR_Ice]
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBrown, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+      - Name: NeptuneRogue
+        Color: [ 0.36,0.30,0.56]
+        Icon: GasGiant
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '1:1'
+        MoonType: [ MoonIce ]   
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [ NeptunePurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+
+
+
+
+
+
+# ==== EXOTICS & SPECIALS  ============================
+# Affected by cataclysmic events usually independent of their host star.
+# By that they might be fitting at much more places.
+
+
+
+        # ==== STRIPPED PLANETS  ==============================================================
+             # (Lost somehow much of their crust)
+      - Name: BarrenMetal      #
+        Color: [0.49, 0.49, 0.49]   # Grey
+        Placement:
+            - HabitableHot
+        MoonProb: '0:1'
+        MoonType: [MoonLava]
+        Climate: Lava  
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - BarrenMetal, 1
+
+
+
+        # ==== COLLIDED PLANETS  ==============================================================
+             # (Recently collided, so it matters not much how their temperature is in regard to the star system)
+
+        ## TEST  #############################
+      - Name: LavaCollided1
+        Color: [0.8, 0.0, 0.0]    # Deep red
+        Placement:
+            # - InnerSystem       # Could collide at any distance, but using a normal (not-hot) orbit
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        OrbitType: [LavaCollided_Orbit]   # Replace later with fitting 'destroyed' orbit
+        MoonProb: '0:1'            # No moon for this orbit
+        MoonType: [MoonLava]
+        Climate: Lava               # For 3D map purposes, limit climate (optional for non-terrain types) to one of Lava, Temperate, Snow, Desert, Alien, or Barren
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - LavaCollided, 1
+        #####################################
+
+        ## TEST  #############################
+      - Name: LavaCollided2
+        Color: [0.8, 0.0, 0.0]    # Deep red 
+        Placement:
+            # - InnerSystem       # Could collide at any distance, but using a normal (not-hot) orbit
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        OrbitType: [LavaCollided2_Orbit]     # Replace later with fitting 'destroyed' orbit
+        MoonProb: '0:0.0, 1:0.7, 2:0.3'
+        MoonType: [MoonLava]
+        Climate: Lava               # For 3D map purposes, limit climate (optional for non-terrain types) to one of Lava, Temperate, Snow, Desert, Alien, or Barren
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - LavaCollided2, 1
+        #####################################
+
+        ## TEST  #############################
+      - Name: LavaCollided2-Md
+        Color: [0.8, 0.0, 0.0]    # Deep red 
+        Placement:
+            # - InnerSystem       # Could collide at any distance, but using a normal (not-hot) orbit
+            # - HabitableHot # Has trouble to spawn at Md's star.
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        OrbitType: [LavaCollided2_Orbit]     # Replace later with fitting 'destroyed' orbit
+        MoonProb: '0:0.0, 1:0.95, 2:0.05'
+        MoonType: [MoonLava]
+        Climate: Lava               # For 3D map purposes, limit climate (optional for non-terrain types) to one of Lava, Temperate, Snow, Desert, Alien, or Barren
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - LavaCollided2, 1
+        #####################################
+
+
+
+
+
+        # ==== TRANSFORMED PLANETS  ===========================================================
+             # E.g. Legacy-infected
+             # E.g. Orbital bombardment
+             # E.g. Terraformed
+             # E.g. Mined out
+             # E.g. Biosphere collapse
+
+
+        # Cataclysmic radiation effects. 
+      - Name: BarrenFission
+        # Color: [0.49, 0.49, 0.49]   # Grey
+        Color: [0.88, 0.90, 0.0] # Yellow-Green
+        Placement:
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [DefaultMoon, MoonIce, MoonNascent ]   
+        Climate: Barren  
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - Barren, 1
+
+
+        # A Variant that only spawns in SilentQuarter. Carries Story-POI (VOID faction)
+      - Name: DesertBurnt_SlntQu
+        Faction: [PlayerAssist]  # 'PlayerAssist' will spawn it in Silent Quarter.
+        Color: [0.50, 0.32, 0.04] # Brown (Like a desert)
+        Placement:
+            - HabitableTemperate
+        MoonProb: '0:0.8, 1:0.15, 2:0.05'
+        MoonType: [DefaultMoon, DefaultMoon, MoonDesert, MoonDesertCanyon ]   
+        Climate: Desert
+        PlayfieldLevel: [4,10]
+        Playfields:
+            - DesertBurnt
+
+
+
+
+
+# ==================================================================================================================
+# ==== ( Classic Definitions ) =====================================================================================
+# (Keep as fallback and reference.)
+
+
+
+
+
+
+      - Name: Jupiter 
+        Color: [0.22,0.54,0.69,  0.50,0.33,0.25,  0.68,0.56,0.26,  0.45,0.20,0.09,  0.38,0.27,0.40]  # Colour of the map symbol. Multiple entries, for each gas giant model of 'ForcePlanetType' below
+        Icon: GasGiant
+        Placement:                  # Defines where the playfield appears in the Solar system, related to the Galaxy.ecf Sun parameters: HabitableTemperate, HabitableHot, HabitableCold, InnerSystem, OuterSystem
+            # - InnerSystem         # (Careful if placing gas giants in the inner system! The model might be much bigger than the sun's model! - G-Type star has SizeClass 10, Gas giant 9-11)
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '3:0.45, 4:0.35, 5:0.2'    # Definition of Moon counts and probability. - - Mandatory; for no moons use '0:1'
+        MoonType: [DefaultMoon, MoonForest, MoonIce, MoonDesert, MoonLava, MoonNascent]   
+        # PlayfieldLevel: [1,10]     # REQUIRED? > sets default value if not set
+        ForceSizeClass: [9,11]       # Important for a gasgiant! If this is specified, the moons will not be put in the same sector as the gas giant (as the gas giant fills the whole sector)
+        ForcePlanetType: [JupiterBlue, JupiterBrown, JupiterYellow, JupiterBrown2, JupiterPurple]  # (Define for each of these a map colour, above.)
+        HasOrbit: false              # (A gasgiant may never have an orbit!)
+        Playfields:
+            - GasGiant
+
+      - Name: Saturn 
+        Color: [0.22,0.54,0.69,  0.33,0.20,0.14,  0.68,0.56,0.26,  0.25,0.53,0.05,  0.38,0.27,0.40]
+        Icon: GasGiantRing
+        # Distance: [100, 300]
+        Placement:
+            # - InnerSystem       # (See above, planet might be bigger than the star!)
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '1:0.5, 2:0.3, 3:0.2'
+        MoonType: [DefaultMoon, MoonForest, MoonIce, MoonDesert, MoonLava, MoonNascent]   
+        ForceSizeClass: [8,11]
+        ForcePlanetType: [SaturnBlue, SaturnBrown, SaturnYellow, SaturnGreen, SaturnPurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+      - Name: Neptun  # (Typo / german variant)
+        Color: [0.42,0.54,0.31,  0.36,0.30,0.56]
+        Icon: GasGiant
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '1:0.5, 2'
+        MoonType: [DefaultMoon, MoonIce, MoonLava, MoonNascent]   
+        ForceSizeClass: [8,10]
+        ForcePlanetType: [NeptuneGreen, NeptunePurple]
+        HasOrbit: false
+        Playfields:
+            - GasGiant
+
+
+
+
+      - Name: LavaNascent
+        Color: [0.3, 0.06, 0.04]   # Deep brown
+        # Color: [0.9, 0.6, 0.4]    #  Orange 
+        Placement:
+            - HabitableHot
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [MoonLava, DefaultMoon, MoonNascent]   
+        Climate: Lava
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - LavaNascent, 1
+
+
+
+      - Name: Barren      # Keep as reference for now
+        Color: [0.49, 0.49, 0.49]   # Grey
+        Placement:
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'
+        MoonType: [MoonIce, DefaultMoon]   
+        Climate: Barren  
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - BarrenMetal, 0.6
+            - Barren, 0.4
+
+
+      - Name: Alien
+        Color: [0.04, 0.75, 0.74]     # GreenBlue  # ======== CHANGE COLOUR, use greenblue for methane ice worlds
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+        MoonProb: '0:0.7, 1:0.15, 2:0.1, 3:0.05'  
+        MoonType: [MoonLava, MoonIce, DefaultMoon]
+        Climate: Alien
+        PlayfieldLevel: [7,10]
+        Playfields:
+            - Alien, 1
+
+
+
+
+
+
+# ===========================================================================================================================================================
+# Asteroid fields , Stations  ============================
+
+
+# (Treating asteroid fields like planet playfields allows to place them more precise.)
+
+
+
+   # ==== ASTEROID FIELDS - At locations =============
+   # (E.g. Use these for asteriod rings in the whole system)
+
+   # ========= Inner system  =============
+
+
+
+      - Name: AsteroidFieldFew_In
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidFieldFew
+        Placement:
+            - InnerSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldFewV2
+
+      - Name: AsteroidField_In
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidField
+        Placement:
+            - InnerSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldV2
+
+      - Name: AsteroidFieldRich_In
+        Icon: AsteroidFieldRich
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldRichV2
+
+      - Name: AsteroidFieldPirates_In
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldPiratesV2
+
+      - Name: AsteroidFieldJunkyard_In
+        Icon: AsteroidFieldJunkyard
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldJunkyardV2
+
+
+
+
+
+
+   # ========= HabHot only =============
+   # (Used e.g. at P systems)
+
+      - Name: AsteroidFieldFew_Hot
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidFieldFew
+        Placement:
+            - HabitableHot
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldFewV2
+
+      - Name: AsteroidField_Hot
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidField
+        Placement:
+            - HabitableHot
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldV2
+
+      - Name: AsteroidFieldRich_Hot
+        Icon: AsteroidFieldRich
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - HabitableHot
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldRichV2
+
+      - Name: AsteroidFieldPirates_Hot
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - HabitableHot
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldPiratesV2
+
+      - Name: AsteroidFieldJunkyard_Hot
+        Icon: AsteroidFieldJunkyard
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - HabitableHot
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldJunkyardV2
+
+   # # ========= HabTemp only  =============
+
+
+   # # ========= HabCold only  =============
+
+
+   # # ========= Outer only  =============
+
+
+      - Name: AsteroidFieldFew_Out
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidFieldFew
+        Placement:
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldFewV2
+
+      - Name: AsteroidField_Out
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidField
+        Placement:
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldV2
+
+      - Name: AsteroidFieldRich_Out
+        Icon: AsteroidFieldRich
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldRichV2
+
+      - Name: AsteroidFieldPirates_Out
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldPiratesV2
+
+      - Name: AsteroidFieldJunkyard_Out
+        Icon: AsteroidFieldJunkyard
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldJunkyardV2
+
+
+
+
+
+   # ==== ASTEROID FIELDS - Clustered at distances ==================================
+   # Reaching over multiple zones.
+
+   # # ========= Temperate to HabCold  =============
+    # Used for systems that have weak radiation stars, and these non-radiated asteroids need to get further away from the star.
+    # E.g. at M <!> systems
+
+
+      - Name: SpaceEmptyField_T_C
+        Color: [0.3, 0.3, 0.3]
+        Icon: SpaceEmpty
+        Placement:
+            # - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceEmpty
+
+
+      - Name: AsteroidFieldFew_T_C
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidFieldFew
+        Placement:
+            # - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldFewV2
+
+      - Name: AsteroidField_T_C
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidField
+        Placement:
+            # - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldV2
+
+      - Name: AsteroidFieldRich_T_C
+        Icon: AsteroidFieldRich
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            # - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldRichV2
+
+      - Name: AsteroidFieldPirates_T_C
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            # - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldPiratesV2
+
+      - Name: AsteroidFieldJunkyard_T_C
+        Icon: AsteroidFieldJunkyard
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            # - InnerSystem
+            # - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldJunkyardV2
+
+
+
+
+
+   # # ========= HabHot to Outer system  =============
+    # Used for systems that have only a very narrow inner zone, close to the star, resulting in potential 'map name clashes' 
+    # E.g. for Md sytems, My
+
+
+      - Name: SpaceEmptyField_H_O
+        Color: [0.3, 0.3, 0.3]
+        Icon: SpaceEmpty
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceEmpty
+
+
+      - Name: AsteroidFieldFew_H_O
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidFieldFew
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldFewV2
+
+      - Name: AsteroidField_H-O
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidField
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldV2
+
+      - Name: AsteroidFieldRich_H_O
+        Icon: AsteroidFieldRich
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldRichV2
+
+      - Name: AsteroidFieldPirates_H_O
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldPiratesV2
+
+      - Name: AsteroidFieldJunkyard_H_O
+        Icon: AsteroidFieldJunkyard
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            # - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldJunkyardV2
+
+
+   # # ========= Everywhere (= Similar to classic definitions)  =============
+
+      - Name: SpaceEmptyField 
+        Color: [0.3, 0.3, 0.3]
+        Icon: SpaceEmpty
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceEmpty
+
+
+      - Name: AsteroidFieldFew
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidFieldFew
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldFewV2
+
+      - Name: AsteroidField
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidField
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldV2
+
+      - Name: AsteroidFieldRich
+        Icon: AsteroidFieldRich
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldRichV2
+
+      - Name: AsteroidFieldPirates
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldPiratesV2
+
+      - Name: AsteroidFieldJunkyard
+        Icon: AsteroidFieldJunkyard
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldJunkyardV2
+
+
+
+
+
+   # ==== ASTEROID FIELDS - SPECIALS ===================================================
+
+
+
+
+        ## WIP  ##############################
+      - Name: AsteroidFieldLGCFaction           # Standard playfield, will get placed in the silent quarter ot the galaxy in high frequency
+        Icon: AsteroidFieldAttention
+        Faction: [PlayerAssist]  # 'PlayerAssist' will spawn it in Silent Quarter.
+        Color: [0.22, 0.7, 0.53]   # Based on LGC faction colour
+
+
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldLegacyV2, 1.0
+
+
+        # ## WIP  ##############################     TEST-CREATE A PLAYIFELD VARIANT that ignores faction spawns in this space - To override the low GalaxyConfig spawn chances
+      # - Name: AsteroidFieldLegacy_Always            # Standard playfield for rare encounters external to Silent Quarter.
+        # Icon: AsteroidFieldAttention                # This prevents 'empty' LegacyPlayfields to spawn.
+        # Faction: [None]
+        # # Color: [0.49, 0.49, 0.49]    # CHANGE COLOUR - Use something similar to LGC, but less intense
+        # Color: [0.02, 0.38, 0.37] #                (Dimmed Legacy homeworld of sectors.yaml, old alien)
+        
+        
+        # Placement:
+            # - InnerSystem
+            # - HabitableHot
+            # - HabitableTemperate
+            # - HabitableCold
+            # - OuterSystem
+        # MoonProb: '0:1'
+        # MoonType: [DefaultMoon]
+        # HasOrbit: false
+        # HasTerrain: false
+        # PlayfieldLevel: [2,10]
+        # Playfields:
+            # - SpaceAsteroidFieldLegacyV2
+        # ######################################
+
+
+        # ## WIP  ##############################
+
+        ## ( WR )
+      - Name: AsteroidField_Inner-WR
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldMany-HValue-UHotURad
+        # ######################################
+
+
+        # ## WIP  ##############################
+      - Name: AsteroidField_Hot-WR
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - HabitableHot
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldMany-HValue-UHotURad
+        # ######################################
+
+
+
+
+        # ========= Radiated / Pentaxid
+      - Name: AsteroidFieldFewRad_In
+        Color: [0.49, 0.40, 0.49]
+        Icon: AsteroidFieldFew
+        Placement:
+            - InnerSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldFew-Px-HotRad
+
+
+
+
+
+
+   # ==== TRADING STATIONS ===================================================
+
+        # All other, Farr
+      - Name: SpaceTradingStationGeneral
+        Faction: [Farr, None]
+        Color: [0.9, 0.9, 0.9]
+        Distance: [2000, 3000]
+        Icon: Station
+        Placement:
+            # - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            # - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceTradingStation_Col, 1
+
+
+        # Prenn
+      - Name: SpaceTradingStationPrenn
+        Faction: [PrennFederation]
+        Color: [0.6, 1, 1]
+        Distance: [2000, 3000]
+        Icon: Station
+        Placement:
+            - InnerSystem
+            # - HabitableHot
+            - HabitableTemperate
+            # - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceTradingStation_Factions, 1
+
+        # Arkenian
+      - Name: SpaceTradingStationArkenian
+        Faction: [ArkenianRepublic]
+        # Color: [0.7, 0.5, 0.0]
+        Color: [0.9, 0.6, 0.2]
+        Distance: [2000, 3000]
+        Icon: Station
+        Placement:
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceTradingStation_Factions, 1
+
+        # Zirax
+      - Name: SpaceTradingStationZirax
+        Faction: [Zirax]
+        Color: [0.9, 0.05, 0.05]
+        Distance: [2000, 3000]
+        Icon: Station
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceTradingStation_Factions, 1
+
+
+        # Kriel
+      - Name: SpaceTradingStationKriel
+        Faction: [Kriel]
+        Color: [0.5, 0, 0.8]
+        Distance: [2000, 3000]
+        Icon: Station
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            # - HabitableCold
+            # - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceTradingStation_Factions, 1
+
+
+
+        # Pirates (Usual)
+      - Name: SpaceTradingStationPirates
+        Faction: [STRY, None]  # 'STRY' will spawn it in Zirax-Kriel battlefields
+        # Color: [0.80, 0.8, 0.0]  # Testing color. - These are nearly hidden, you have to check on your map at least.
+        # Color: [0.49, 0.49, 0.49] # Normal asteroid
+        Color: [0.53, 0.53, 0.49]
+        Distance: [3000, 4000]
+        Icon: AsteroidField
+        Placement:
+            - OuterSystem    # (Far away of others)
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceTradingStation_Pir, 1
+
+
+        # Pirates (Silent Quarter)
+      - Name: SpaceTradingStationPiratesExplore
+        Faction: [PlayerAssist]     # 'PlayerAssist' will spawn it in Silent Quarter.
+        Color: [0.8, 0.8, 0]
+        Distance: [2000, 3000]
+        Icon: Station               # (Only the crazies want to go to the silent quarter. ... No need to stay in hiding.)
+        Placement:
+            # - InnerSystem
+            - HabitableHot
+            - HabitableTemperate    # (Station is at a much nicer place in the system than the usual hideouts.)
+            # - HabitableCold
+            # - OuterSystem
+        MoonProb: '0:1'
+        MoonType: [DefaultMoon]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceTradingStation_Pir, 1  # Maybe use a different template here
+
+
+
+
+
+
+
+
+
+# ===========================================================================================================================================================
+# Other  ============================
+
+#== OLD STARTERS == 
+
+      - Name: TemperateStarter           #Old starting setup: Story, Tutorial
+        Color: [0.04, 0.8, 0.1]
+        Placement:
+            - InnerSystem
+        PlayerStart: true
+        # Neighbor:  # Neighbor 'Name, Probability [0..1]' 
+        #  - Snow, 1
+        #  - SpaceTradingStation, 0.3
+        OrbitType: [OrbitStarter]
+        MoonProb: '1:1'
+        MoonType: [MoonStarter]
+        Climate: Temperate
+        PlayfieldLevel: [1,1]
+        Playfields:
+            - TemperateStarter
+      - Name: AridStarter
+        Color: [0.50, 0.47, 0.04]
+        Placement:
+            - InnerSystem
+        PlayerStart: true
+        OrbitType: [OrbitStarter]
+        MoonProb: '1:1'
+        MoonType: [MoonStarter]
+        Climate: Arid
+        PlayfieldLevel: [1,1]
+        Playfields:
+            - AridStarter
+      - Name: TemperateStarter2
+        Color: [0.04, 0.8, 0.1]
+        Placement:
+            - InnerSystem
+        PlayerStart: true
+        OrbitType: [OrbitStarter]
+        MoonProb: '1:1'
+        MoonType: [MoonStarter]
+        Climate: Temperate
+        PlayfieldLevel: [1,1]
+        Playfields:
+            - TemperateSwampStarter
+      - Name: SnowStarter
+        Color: [0.16, 0.18, 0.51]
+        Placement:
+            - InnerSystem
+        PlayerStart: true
+        OrbitType: [OrbitStarter]
+        MoonProb: '1:1'
+        MoonType: [MoonStarter]
+        Climate: Snow
+        PlayfieldLevel: [2,3]
+        Playfields:
+            - SnowStarter
+
+        # == Story Relevant == (Old)
+
+      - Name: Snow                           # Old starting setup: Offworld Grave; Story
+        Color: [0.16, 0.18, 0.51]
+        Placement:                  
+            - HabitableHot 
+        MoonProb: '0:1'
+        MoonType: [MoonIce, DefaultMoon]
+        Climate: Snow
+        PlayfieldLevel: [2,3]
+        Playfields:
+            - SnowStory
+
+      - Name: Barren                         # Old starting setup: Ancient Revelations (Orbit); Story
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - OuterSystem
+        MoonProb: '1:1'
+        MoonType: [MoonIce, DefaultMoon]
+        OrbitType: [OrbitIlmarinen]
+        Climate: Barren  
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - BarrenMetal, 0.6
+            - Barren, 0.3
+            - Scorched, 0.1
+
+
+
+
+
+
+
+
+
+# ===========================================================================================================================================================
+# ===========================================================================================================================================================
+  MoonTypes: 
+
+
+   # ==== Moons: BARREN ROCKY ==================
+
+      - Name: DefaultMoon          # (Definition of a 'DefaultMoon' name is mandatory!)
+        Color: [0.5,0.5,0.5]
+        Distance: [6000, 12000]    # Distance to the planet. There seems to be a minimum distance, resulting in the moon being placed more to the 'Zenith' of the planet.
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [1,10]
+        Playfields:
+            - Moon 
+
+
+      - Name: MoonDesert
+        Color: [0.50, 0.32, 0.04]
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [4,10]
+        Playfields:
+            - MoonDesert, 1
+
+   # ==== Moons: LAVA PLANET ===============
+
+      - Name: MoonLava
+        Color: [0.57, 0.09, 0.05]  # Red. Same as Lava.
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [4,10]
+        Playfields:
+            - MoonLava, 0.5  
+            - MoonLava2, 0.5
+
+
+
+   # ==== Moons: WATER TEMPERATE =============
+
+      - Name: MoonForest
+        Color: [0.04, 0.5, 0.1]
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [1,1]
+        Playfields:
+            - MoonForest, 1
+
+      - Name: MoonDesertCanyon
+        Color: [0.50, 0.32, 0.04]
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [4,10]
+        Playfields:
+            - MoonDesertCanyon, 1
+
+
+      - Name: MoonNascent
+        Color: [0.3, 0.06, 0.04]   # Deep brown
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - MoonNascent, 1
+
+
+   # ==== Moons: ICE & METHANE ===============
+
+
+      - Name: MoonIce
+        Color: [0.16, 0.18, 0.51]
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [1,10]
+        Playfields:
+            - MoonIce, 0.9
+            - MoonIce2, 1  # 10% chance at a 'smaller' planet
+
+
+
+
+
+   # ==== Moons: GAS GIANT ============  # (Different spawn chances for individual playfields, compared to 'small planet' moons.)
+
+   # ---- (Jupiter / Neptune)----------
+
+      - Name: Moon_GG_Forest                # 
+        Color: [0.04, 0.5, 0.1]
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [1,1]
+        Playfields:
+            - MoonForest 
+
+
+      - Name: Moon_GG_Nascent
+        Color: [0.3, 0.06, 0.04]   # Deep brown
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [6,10]
+        Playfields:
+            - MoonNascent 
+
+
+      - Name: Moon_GG_Ice                # 
+        Color: [0.16, 0.18, 0.51]
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [1,10]
+        Playfields:
+            - MoonIce, 0.5
+            - MoonIce2, 1  # 50% chance at a gas giant
+
+
+   # ---- (Saturn)----------
+
+
+      - Name: Moon_GGR_Ice                # Moons for a ringend planet
+        Color: [0.16, 0.18, 0.51]
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [1,10]
+        Playfields:
+            - MoonIce, 0.3       # 30 % chance
+            - MoonIce2, 0.5      # 35% chance
+        ## WIP  ##############################
+            - MoonIceDusted, 1   # 35% chance
+        ######################################
+
+
+
+
+
+   # ==== Moons: STARTER PLANET =============
+
+      - Name: MoonStarter
+        Color: [0,0,0]
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [1,1]
+        Playfields:
+            - MoonStarter 
+
+
+   # ==== Moons: OTHER =============
+
+      - Name: TestMoon
+        Color: [0,0,0]
+        Distance: [6000, 12000]
+        HasOrbit: false
+        HasTerrain: true
+        PlayfieldLevel: [1,1]
+        Playfields:
+            - Moon 
+
+
+
+
+
+# ===========================================================================================================================================================
+# ===========================================================================================================================================================
+  POITypes:
+
+
+
+        ## Classic definitions. (Different placement controls.)
+
+      - Name: SpaceEmpty_V2
+        Color: [0.3, 0.3, 0.3]
+        Icon: SpaceEmpty
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceEmpty
+
+
+
+
+      - Name: AsteroidFieldFew_V2
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidFieldFew
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldFewV2
+
+      - Name: AsteroidField_V2
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidField
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldV2
+
+      - Name: AsteroidFieldRich_V2
+        Icon: AsteroidFieldRich
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldRichV2
+
+      - Name: AsteroidFieldPirates_V2
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldPiratesV2
+
+      - Name: AsteroidFieldJunkyard_V2
+        Icon: AsteroidFieldJunkyard
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldJunkyardV2
+
+      - Name: AsteroidFieldLegacy_V2
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldLegacyV2
+
+
+
+
+
+
+        # ============ KEEP AS REFERENCE ============== (Classic definitions & existing savegames)
+
+      - Name: SpaceEmpty        # (Always keep an 'SpaceEmpty' orbit, needed in hardcoded game files)
+        Color: [0.3, 0.3, 0.3]
+        Icon: SpaceEmpty
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceEmpty
+
+
+
+
+      - Name: AsteroidFieldFew
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidFieldFew
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldFew
+
+      - Name: AsteroidField
+        Color: [0.49, 0.49, 0.49]
+        Icon: AsteroidField
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidField
+
+      - Name: AsteroidFieldRich
+        Icon: AsteroidFieldRich
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldRich
+
+      - Name: AsteroidFieldPirates
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldPirates
+
+      - Name: AsteroidFieldJunkyard
+        Icon: AsteroidFieldJunkyard
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldJunkyard
+
+      - Name: AsteroidFieldLegacy
+        Icon: AsteroidFieldAttention
+        Color: [0.49, 0.49, 0.49]
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceAsteroidFieldLegacy
+
+
+
+
+
+
+
+
+
+
+
+
+# ===========================================================================================================================================================
+# ===========================================================================================================================================================
+  OrbitTypes:
+
+
+
+      - Name: DefaultOrbit        # ! Definition of a 'DefaultOrbit' name is mandatory !
+        Color: [0.3, 0.3, 0.3]    # (Needed, if this orbit would be used as an asteroid field)
+        Distance: [270, 870]      # (As above)
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceOrbit       # (This is a middle system orbit.)
+
+
+      - Name: SpaceEmpty        #
+        Color: [0.3, 0.3, 0.3]
+        Icon: SpaceEmpty
+        Placement:
+            - InnerSystem
+            - HabitableHot
+            - HabitableTemperate
+            - HabitableCold
+            - OuterSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceEmpty
+
+
+
+   # ==== TORCHED ORBITS =============  # Crazy heat and radiation. E.g. close to a WR star. 
+
+        ## WIP  #############################
+      - Name: Torched_Orbit
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [5,10]
+        Playfields:
+            - LavaTorched_Orbit
+        ######################################
+
+
+   # ==== SCORCHED ORBITS =============  # Hot Inner system orbits
+
+      - Name: Lava_Orbit
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - Lava_Orbit
+
+      - Name: Scorched_Orbit
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - Scorched_Orbit
+
+
+
+   # ==== TEMPERATE ORBITS ============  # Middle system orbits
+
+        # (See at default orbit)
+
+
+        ## WIP  #############################
+      - Name: LavaCollided_Orbit
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - LavaCollided_Orbit
+
+        ## WIP  #############################
+      - Name: LavaCollided2_Orbit
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - LavaCollided2_Orbit
+        ######################################
+
+
+
+   # ==== ICE ORBITS ==================  # Outer system orbits
+
+        ## WIP  #############################
+      - Name: NitrogenIce_Orbit
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - NitrogenIce_Orbit
+        ######################################
+
+
+
+
+
+   # ==== STARTER ORBITS ==============
+
+      - Name: OrbitStarter
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,1]
+        Playfields:
+            - SpaceOrbitStarter   # (This is a middle system orbit.)
+
+
+   # ==== SPECIAL ORBITS ==============  # E.g. faction orbits, homeworld orbits...
+
+      - Name: OrbitLegacy
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,1]
+        Playfields:
+            -  HomeworldLegacySpaceOrbit   # (This is a middle system orbit.)
+
+
+
+
+  # # ======== OLD, STORY ================
+
+      # - Name: OrbitStarter                     #Old starting setup: Totally Overpowered; Story #3 relevant
+        # Color: [0.3, 0.3, 0.3]
+        # Distance: [270, 870]
+        # HasOrbit: false
+        # HasTerrain: false
+        # PlayfieldLevel: [1,1]
+        # Playfields:
+            # - SpaceOrbitStarter 
+      # - Name: OrbitIlmarinen                     #Old starting setup: Ancient Revelations; Story #5
+        # Color: [0.3, 0.3, 0.3]
+        # Distance: [270, 870]
+        # HasOrbit: false
+        # HasTerrain: false
+        # PlayfieldLevel: [1,1]
+        # Playfields:
+            # - SpaceOrbitIlmarinen 
+      # - Name: OrbitSectorStarter                     #Old starting setup: Uncertain Outcome; Story; GasGiant Orbit only!
+        # Color: [0.3, 0.3, 0.3]
+        # Distance: [270, 870]
+        # HasOrbit: false
+        # HasTerrain: false
+        # PlayfieldLevel: [1,1]
+        # Playfields:
+            # - SpaceOrbitSectorStart 
+      # - Name: OrbitLava
+        # Color: [0.3, 0.3, 0.3]
+        # Distance: [270, 870]
+        # HasOrbit: false
+        # HasTerrain: false
+        # PlayfieldLevel: [1,1]
+        # Playfields:
+            # - Lava_Orbit 
+
+
+  # WarpTargetOrbitTypes:
+
+
+# # -------------------------------------------------------------------------- Sun Playfield
+      # - Name: WarpTarget
+        # Color: [0.3, 0.3, 0.3]
+        # Distance: [270, 870]
+        # HasOrbit: false
+        # HasTerrain: false
+        # PlayfieldLevel: [1,4]
+        # Playfields:
+            # - SpaceWarpTarget
+
+
+  # MoonOrbitTypes:
+# -------------------------------------------------------------------------- DefaultOrbit
+      # - Name: GasGiantMoonOrbit
+        # Color: [0.3, 0.3, 0.3]
+        # Distance: [270, 870]
+        # HasOrbit: false
+        # HasTerrain: false
+        # PlayfieldLevel: [1,4]
+        # Playfields:
+            # - SpaceOrbit
+
+
+# ===========================================================================================================================================================
+# ===========================================================================================================================================================
+  StationTypes:
+
+        # Classic definition
+      - Name: SpaceTradingStation
+        Color: [0.7, 0.5, 0.0]
+        Icon: Station
+        Distance: [200, 300]
+        Placement: 
+          - InnerSystem
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [2,10]
+        Playfields:
+            - SpaceTradingStation

@@ -1,0 +1,259 @@
+# Playfield Characteristics
+Gravity: 0                         
+AtmosphereEnabled: False          
+PvPProb: 0
+UseFixed: True                       
+Radiation: [30,60]                    
+TemperatureDay: [-50,-30]    
+Music: [DarkSoundscape3]          
+ 
+PlayfieldType: Space
+PlanetType: Orbit
+
+### Resource Asteroid
+Resources:                     
+    # - Name: [ AsteroidVoxel01Aluminium, AsteroidVoxel02Aluminium, AsteroidVoxel03Aluminium]
+      # DisplayName: Aluminium Asteroid
+      # CountMinMax: [ 1, 3 ]
+      # Probability: 0.6 
+      # Properties:     
+        # - Key: RegenAfter
+          # Value: 180         
+
+    # - Name: [ AsteroidVoxel01Platin, AsteroidVoxel02Platin, AsteroidVoxel03Platin]
+      # DisplayName: Platin Asteroid
+      # CountMinMax: [ 1, 3 ]
+      # Probability: 0.5  
+      # Properties:     
+        # - Key: RegenAfter
+          # Value: 180             
+
+    # - Name: [ AsteroidVoxel01Promethium, AsteroidVoxel02Promethium, AsteroidVoxel03Promethium]
+      # DisplayName: Promethium Asteroid
+      # CountMinMax: [ 1, 3 ]
+      # Probability: 0.4  
+      # Properties:     
+        # - Key: RegenAfter
+          # Value: 180         
+
+    # - Name: [ AsteroidVoxel01Pentaxid, AsteroidVoxel02Pentaxid, AsteroidVoxel03Pentaxid]
+      # DisplayName: Pentaxid Asteroid
+      # CountMinMax: [ 1, 3 ]
+      # Probability: 0.3     
+      # Properties:     
+        # - Key: RegenAfter
+          # Value: 180         
+
+    # - Name: [ AsteroidVoxel01Gold, AsteroidVoxel02Gold, AsteroidVoxel03Gold]
+      # DisplayName: Gold Asteroid
+      # CountMinMax: [ 1, 3 ]
+      # Probability: 0.5 
+      # Properties:     
+        # - Key: RegenAfter
+          # Value: 180          
+  
+    # - Name: [ AsteroidVoxel01Ice, AsteroidVoxel02Ice, AsteroidVoxel03Ice]
+      # DisplayName: Ice Asteroid
+      # CountMinMax: [ 1, 2 ]
+      # Probability: 0.5 
+      # Properties:     
+        # - Key: RegenAfter
+          # Value: 180               
+
+    # - Name: [ AsteroidVoxel01Titan, AsteroidVoxel02Titan, AsteroidVoxel03Titan]
+      # DisplayName: Titan Asteroid
+      # CountMinMax: [ 1, 1 ]
+      # Probability: 0.6 
+      # Properties:     
+        # - Key: RegenAfter
+          # Value: 180          
+           
+### POIs
+POIs:
+
+    - Type: BA_Alien   
+      Name: [BAO_ProgenitorSupergate]  
+      DisplayName: Supergate
+      Faction: STRY
+      Mode: Survival
+      CountMinMax: [ 1, 1 ]     
+      Probability: 1
+      InitPower: True
+      Position:
+       #  PosXZMinMax: [1000, 2500]
+       #  PosYMax: 2500 
+        RadialInfo: [0, 0, 0,   0,   1.5, 2,   -1, -1,   0, 0, 0]
+      Properties: 
+        - Key: RegenAfter
+          Value: 720  
+        - Key: Music
+          Value: Encryptor  
+     #   - Key: MapDistance
+     #     Value: 2500     
+ 
+#Randoms
+ # Perimeter Beacons (fixed position) for use with PDA missions
+
+    - Type: BA_Alien   
+      Name: [BAO_PerimenterBeacon]
+      DisplayName: Beacon MMM
+      GroupName: BAOBeaconPerimeter    
+      Faction: none
+      CountMinMax: [1, 1]
+      InitPower: True
+      Mode: Survival 
+      Probability: 1 
+      Position: 
+        RadialInfo: [-10000, -10000, -10000,   0,   0, 0,   0, 0,   0, 0, 0]
+      Properties:   
+        - Key: RegenAfter
+          Value: 180   
+        - Key: MapDistance 
+          Value: 0 
+        - Key: HudDistance 
+          Value: 0 
+        - Key: MapMarker
+          Value: Neutral
+          
+    - Type: BA_Alien         
+      Name: [BAO_PerimenterBeacon]
+      DisplayName: Beacon MMP
+      Faction: none
+      CountMinMax: [1, 1]
+      InitPower: True
+      Mode: Survival 
+      Probability: 1 
+      Position:
+        RadialInfo: [-10000, -10000, 10000,   0,   0, 0,   0, 0,   0, 0, 0]
+      Properties:  
+        - Key: RegenAfter
+          Value: 180   
+        - Key: MapDistance 
+          Value: 0 
+        - Key: HudDistance 
+          Value: 0 
+        - Key: MapMarker
+          Value: Neutral
+          
+    - Type: BA_Alien   
+      Name: [BAO_PerimenterBeacon]
+      DisplayName: Beacon MPM
+      Faction: none
+      CountMinMax: [1, 1]
+      InitPower: True
+      Mode: Survival 
+      Probability: 1 
+      Position: 
+        RadialInfo: [-10000, 10000, -10000,   0,   0, 0,   0, 0,   0, 0, 0]
+      Properties:   
+        - Key: RegenAfter
+          Value: 180   
+        - Key: MapDistance 
+          Value: 0 
+        - Key: HudDistance 
+          Value: 0 
+        - Key: MapMarker
+          Value: Neutral
+          
+    - Type: BA_Alien   
+      Name: [BAO_PerimenterBeacon]
+      DisplayName: Beacon MPP
+      Faction: none
+      CountMinMax: [1, 1]
+      InitPower: True
+      Mode: Survival 
+      Probability: 1 
+      Position: 
+        RadialInfo: [-10000, 10000, 10000,   0,   0, 0,   0, 0,   0, 0, 0]
+      Properties:   
+        - Key: RegenAfter
+          Value: 180   
+        - Key: MapDistance 
+          Value: 0 
+        - Key: HudDistance 
+          Value: 0 
+        - Key: MapMarker
+          Value: Neutral
+          
+    - Type: BA_Alien   
+      Name: [BAO_PerimenterBeacon]
+      DisplayName: Beacon PMM
+      Faction: none
+      CountMinMax: [1, 1]
+      InitPower: True
+      Mode: Survival 
+      Probability: 1 
+      Position: 
+        RadialInfo: [10000, -10000, -10000,   0,   0, 0,   0, 0,   0, 0, 0]
+      Properties:   
+        - Key: RegenAfter
+          Value: 180   
+        - Key: MapDistance 
+          Value: 0 
+        - Key: HudDistance 
+          Value: 0 
+        - Key: MapMarker
+          Value: Neutral
+          
+    - Type: BA_Alien   
+      Name: [BAO_PerimenterBeacon]
+      DisplayName: Beacon PMP
+      Faction: none
+      CountMinMax: [1, 1]
+      InitPower: True
+      Mode: Survival 
+      Probability: 1 
+      Position: 
+        RadialInfo: [10000, -10000, 10000,   0,   0, 0,   0, 0,   0, 0, 0]
+      Properties:   
+        - Key: RegenAfter
+          Value: 180   
+        - Key: MapDistance 
+          Value: 0 
+        - Key: HudDistance 
+          Value: 0 
+        - Key: MapMarker
+          Value: Neutral
+          
+    - Type: BA_Alien   
+      Name: [BAO_PerimenterBeacon]
+      DisplayName: Beacon PPM
+      Faction: none
+      CountMinMax: [1, 1]
+      InitPower: True
+      Mode: Survival 
+      Probability: 1 
+      Position: 
+        RadialInfo: [10000, 10000, -10000,   0,   0, 0,   0, 0,   0, 0, 0]
+      Properties:   
+        - Key: RegenAfter
+          Value: 180   
+        - Key: MapDistance 
+          Value: 0 
+        - Key: HudDistance 
+          Value: 0 
+        - Key: MapMarker
+          Value: Neutral
+          
+    - Type: BA_Alien   
+      Name: [BAO_PerimenterBeacon]
+      DisplayName: Beacon PPP
+      Faction: none
+      CountMinMax: [1, 1]
+      InitPower: True
+      Mode: Survival 
+      Probability: 1 
+      Position: 
+        RadialInfo: [10000, 10000, 10000,   0,   0, 0,   0, 0,   0, 0, 0]
+      Properties:   
+        - Key: RegenAfter
+          Value: 180   
+        - Key: MapDistance 
+          Value: 0 
+        - Key: HudDistance 
+          Value: 0 
+        - Key: MapMarker
+          Value: Neutral
+          
+DroneBaseSetup:                                                # Note: not ALL possible settings are used in that config. Check +ExampleSpace folder > space_dynamic.yaml
+      

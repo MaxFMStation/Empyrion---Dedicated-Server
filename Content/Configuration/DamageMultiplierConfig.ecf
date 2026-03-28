@@ -1,0 +1,42 @@
+#
+# Define damage multipliers here and reference them from ItemsConfig.ecf
+# using DamageMultiplier_Group: Pistol.
+# For now you can either use DamageMultiplier_x OR DamageMultiplier_Group in ItemsConfig.ecf
+#
+#                ALPHA FIELD
+# Alfpha Field impact on an item (mainly weapons) can be setup using
+# the element name: "DamageMultiplierGroup Name: AlphaFiedSensitivity"
+# The property inside the element is then defined by the key name "AlphaSensitivity_x" where x is in the range 1 to 100,
+# the value is a float from [0;1] and it is describing the sensitivity of the item to the Alpha Field: 0 -> no sensitivity, 1 -> full sensitivity.
+# A mandatory "param1" is required and will contain a string of item names separated by "|" that will be setup with the AF sensitivity.
+# Example:
+# { DamageMultiplierGroup Name: AlphaFiedSensitivity
+#   AlphaSensitivity_1: 0.1, param1: PulseRifle | AssaultRifle
+#   AlphaSensitivity_2: 0.2, param1: LaserPistol
+# }
+#
+
+#{ DamageMultiplierGroup Name: Pistol
+#  DamageMultiplier_1: 5, param1: head, display: DmgMultiplierHead  
+#  DamageMultiplier_2: 0, param1: dirt|stone|rock|wood|hullarmored|hullcombat
+#  DamageMultiplier_3: 0, param1: shield 
+#}
+#{ DamageMultiplierGroup Name: RocketLauncher_1
+#  DamageMultiplier_1: 0, param1: dirt|stone
+#  DamageMultiplier_2: 0.75, param1: hullarmored|hullcombat
+#  BlastDamageMultiplier_1: 0.75, param1: hullarmored|hullcombat
+#  BlastDamageMultiplier_2: 0.5, param1: dirt|stone
+#}
+#{ DamageMultiplierGroup Name: RocketLauncher_2
+#  DamageMultiplier_1: 0.75, param1: shield
+#  DamageMultiplier_2: 10,   param1: rock
+#}
+# Define a group of groups. Cannot reference another group of groups!
+#{ DamageMultiplierGroup Name: TestGroup
+#  Collection: "RocketLauncher_1, RocketLauncher_2"
+#}
+
+{ DamageMultiplierGroup Name: AlphaFiedSensitivity
+  AlphaSensitivity_1: 0.9, param1: PulseRifle | AssaultRifle
+  AlphaSensitivity_2: 0.2, param1: LaserPistol
+}

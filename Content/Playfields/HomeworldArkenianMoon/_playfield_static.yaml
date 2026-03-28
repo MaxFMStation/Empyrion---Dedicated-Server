@@ -1,0 +1,1271 @@
+---
+# Playfield Configuration
+# IMPORTANT: YAML files use spaces as indentation. Please don't use TABs - tab indentation is forbidden: http://yaml.org/faq.html
+
+
+# ARKENIAN RACING variant.
+Description: |
+  [c][e0e020]NOTE:   Multiple [b]anti-aircraft turrets[/b] detected.[-][/c] 
+  [c][808080][i]Use extreme caution.[-][/i][-][/c]
+  [c]The only [b]safe spot to land is the large crater[/b] at the equator. (Faction territory)[-][/c]
+  
+  
+  [b]Corporate bloodsports[/b]... This is what Arkenians do for leisure.
+  
+  The whole moon is covered with automatic rocket turrets, ready to shoot down any vessel that might try to break the [i]very limited[/i] rules. -
+  ...All to the cheers of the workers sitting in the safety of their housing blocks; watching the carnage.
+
+
+# # PIRATE RACING variant.
+# Description: |
+  # [c][e0e020]NOTE:   Multiple [b]anti-aircraft turrets[/b] detected.[-][/c] 
+  # [c]The only [b]safe spot to land is the large crater[/b] at the equator. (Faction territory)[-][/c]
+  # [c][808080][i]Use extreme caution.[-][/i][-][/c]
+  
+  # The whole moon seems to be covered with automatic rocket turrets, ready to shoot down any unsuspecting vessel.
+  
+  # [i]... They are sending an anonymized message.[/i]
+  # [c]''Wanna bet? Wanna race? Get down to the crater. [/i]ONLY to the crater!''
+
+
+
+
+
+# ## Instance data ================== 
+
+
+# ## Prevent spawning anything except HVs (If SV racing then allow them too)
+# # AllowBlueprintHV: False         # Dis-allow to spawn HV Blueprint in this playfield, default is True
+# AllowBlueprintSV: False         # Dis-allow to spawn SV Blueprint in this playfield, default is True
+# AllowBlueprintCV: False         # Dis-allow to spawn CV Blueprint in this playfield, default is True
+# AllowBlueprintBA: False         # Dis-allow to spawn BA Blueprint in this playfield, default is True
+
+# # AllowHV: False                  # Dis-allow HVs to enter/spawn in this playfield, default is True
+# AllowSV: False                  # Dis-allow SVs to enter/spawn in this playfield, default is True
+# AllowCV: False                  # Dis-allow CVs to enter/spawn in this playfield, default is True
+# AllowBA: False                  # Dis-allow BAs to enter/spawn in this playfield, default is True
+
+# ## Optional:
+# # AllowMaxCPUTierHV: 1            # Set the max CPU Tier allowed; Only applies to spawning blueprints
+
+# ## This here does not matter in an instance; there will be not enough time to prepare cheat shortcuts. But players could mine if they like so. (=more uses of this playfield)...
+# # IndestructibleTerrain: True     # If set to True terrain on this playfield will be indestructible
+
+# Instance:
+     # Time: 5           # minutes until this instance has to be completed and players are kicked
+     # MaxPlayers: 4      # portal closes after his amount of players entered
+     # PortalOpen: 180    # seconds the portal is open
+     # Cooldown: 1       # seconds the portal is closed after it was open (cooldown time)
+
+     # EnterWithEmptyInventory: True    # If you have items in your inventory you cannot enter
+     # AllowBlueprints: True
+
+
+
+
+
+
+PlanetType: MoonIceCanyon
+PlayfieldType: Moon
+Difficulty: 4
+
+LandClaimZone: Device
+
+
+UseFixed: true
+UseRandom: true
+
+
+
+
+# == Atmosphere and Sky
+AtmosphereEnabled: True
+AtmosphereColor: "0.58, 0.7, 0.68"  # lime green
+
+
+# LightStrength & Shadows
+DayLightIntensity: 1.4
+NightLightIntensity: 1.9
+DayShadowStrength: 0.95
+NightShadowStrength: 0.5
+
+# Fog basics
+FogCloudIntensity: 0.8
+AtmosphereFog: 0
+
+
+# Atmosphere colours; will effect even weather
+SunFlare: EnvironmentalEffects/SunFlareBlue
+
+AtmosphereParams: [0.5, 1.5]
+SkyColor: "0.9, 0.9, 0.3"
+SkyHorizonColor: "0.5, 0.1, 0.005"
+FogColor: "0.7, 0.80, 0.70"
+
+LightZenithColor: "0.95, 0.95, 0.90"
+LightHorizonColor: "0.8, 0.3, 0.1"
+NightLightColor: "0.3, 0.4, 0.45"
+
+
+GroundFogIntensity: 0.010
+GroundFogHeight: 20
+
+CloudsZenithColor: "0.40, 0.38, 0.31"
+CloudsHorizonColor: "0.4, 0.07, 0.05"
+CloudsNightZenithColor: "0.03, 0.010, 0.01"
+CloudsNightHorizonColor: "0.03, 0.010, 0.01"
+
+# Clouds. These parameters will only matter if NO weather effect is defined (='default' weather)
+CloudsDensity: 0.2
+CloudsSharpness: 1
+CloudsBrightness: 0.3
+CloudsOpacity: 0.4
+
+
+# Wind
+WindSpeed: 40
+
+
+# Special effects around the player
+SpecialEffectsLocal:
+  - Name: Grime
+    MaxHeight: 20
+
+  - Name: FireFliesGreen
+    Biome: [ Water, ShallowWater, Shore, IceShelf, ShelfEdge, OakTrees ]
+    Time: Night
+    MaxHeight: 70
+
+  - Name: EnvironmentalEffects/SnowMedium
+    Biome: [ Hollow, HollowEdge, IceShelf, ColdPlateau, CanyonEdge ]
+    Time: Always
+    MaxHeight: 70
+
+
+  - Name: Pollen
+    Biome: [ LargeCrater, Crater, OakTrees, ShallowWater, Water, Shore ]
+    MaxHeight: 30
+    Time: Night
+
+  - Name: Pollen
+    MaxHeight: 50
+    Biome: [ Sediment, Shore, ShallowWater, Water, LargeCrater, Crater, OakTrees ]
+    Time: Night
+
+  - Name: WindLines
+    Biome: [ Pole, PoleEdge, GlacierSnow, GlacierHills, Glacier, RegolithEdge, RegolithEdge_1 ]
+    Time: Night
+    MaxHeight: 100
+  - Name: WindLines
+    Biome: [ Pole, PoleEdge, GlacierSnow, GlacierHills, Glacier, RegolithEdge, RegolithEdge_1 ]
+    Time: Night
+    MaxHeight: 100
+
+
+
+
+SpecialEffectsGlobal:
+# # Weather   # No weather!
+  # - Name: Clear
+    # Type: Weather
+    # InitialDelay: 2
+    # Delay: 2  
+    # Lifetime: 600
+
+
+# Global Effect
+  - Name: MeteorShower
+    Time: Day
+    InitialDelay: 0
+    Delay: 1
+    Lifetime: 60
+    PlyDist: 200
+    SpawnY: 100
+    Struct: Avoid
+
+
+# ==============================================================
+
+### Resource Deposits
+RandomResources:
+
+
+       # ==== PLEASE KEEP THE HEIGHT DEFINITIONS! ('DepthMinMax')
+       # These resources are fitted to appear in the rocky undergroundlayers, not the ice.
+       # (Exception for craters, the resource being the impactor stuck in the ice)
+
+       # - Digging deeper through the ice will need an HV or on-foot dedication (>50m depth, out of drone & turret range)
+
+
+      # Ice moon: Magnesium, Cobalt 
+      # Rare moon: Some exotic/special resources
+
+
+
+#T0
+
+    # Ice - Half of the playfield consists out of it! (Undergroundlayer)
+
+
+#T1
+
+
+#T2
+    - Name: CobaltResource
+      Biome: [ Regolith, RegolithEdge, GlacierSnow, Glacier, LowMountains, Mountains, GlacierSnow, CanyonEdge]
+      IsScalingCount: True 
+      CountMinMax: [ 2, 3 ]
+      SizeMinMax: [ 8, 9 ]    # Rich
+      DepthMinMax: [ 65, 80 ] # Found under the ice (Please don't change depth)
+      DroneProb: 0.3
+
+
+    - Name: TitanResource
+      Biome: [ Regolith, RegolithEdge, GlacierSnow, Glacier, CrustedIce, GlacierSnow, CanyonEdge]
+      IsScalingCount: True 
+      CountMinMax: [ 4, 5 ]
+      SizeMinMax: [ 5, 8 ]
+      DepthMinMax: [ 65, 80 ] # Found under the ice (Please don't change depth)
+      MaxDroneCount: 1 
+
+#Special
+
+    - Name: MagnesiumResource   # (Residuals of evaporated water)
+      Biome: [ Rocks, Rocks_1, Flats, Hollow]    # Small target biomes, will likely much rarer
+      IsScalingCount: True
+      CountMinMax: [ 5, 5 ]
+      SizeMinMax: [ 5, 8 ]
+      DepthMinMax: [ 3, 6 ]    # (Please don't change depth)
+      DroneProb: 0.7
+      MaxDroneCount: 1 
+
+    - Name: MagnesiumResource   # (Residuals of evaporated water)
+      Biome: [ IceShelf, Flats, Hollow]    # Medium target biome
+      IsScalingCount: True
+      CountMinMax: [ 2, 2 ]
+      SizeMinMax: [ 5, 8 ]
+      DepthMinMax: [ 3, 6 ]    # (Please don't change depth)
+      DroneProb: 0.7
+      MaxDroneCount: 1 
+
+
+
+    - Name: MagnesiumResource   # (In the mountains, pushed to surface)
+      Biome: [ LowMountains, LowMountains_1, Mountains ]   # Medium to small target biomes; fallbacks
+      IsScalingCount: True
+      CountMinMax: [ 3, 3 ]
+      SizeMinMax: [ 5, 8 ]
+      DepthMinMax: [ 30, 60 ]  # (Please don't change depth)
+
+
+    - Name: PromethiumResource
+      Biome: [ LowMountains_1, LowMountains, Mountains ]
+      IsScalingCount: True 
+      CountMinMax: [ 1, 1 ]
+      SizeMinMax: [ 5, 6 ]
+      DepthMinMax: [ 20, 30 ]
+      DroneProb: 0.3
+      MaxDroneCount: 1 
+
+    - Name: PentaxidResource
+      Biome: [ LargeCrater, CraterEdge, OakTrees ]
+      # IsScalingCount: True 
+      IsImportant: True
+      CountMinMax: [ 10, 10 ]
+      SizeMinMax: [ 3, 4 ]  # 30-71 units per deposit. Low area, possibly only 5 deposits or so show up?
+      DepthMinMax: [ 5, 20 ]
+
+
+    - Name: GoldResource
+      Biome: [ LowMountains_1, Mountains, Crater ]  # Very small target biome; will likely fail to spawn
+      IsScalingCount: True 
+      CountMinMax: [ 2, 2 ]
+      SizeMinMax: [ 3, 4 ]
+      DepthMinMax: [ 40, 60 ] # Deep inside the rock; but likely in drone / turret range
+      DroneProb: 0.6
+      MaxDroneCount: 3
+
+
+
+### Resource Asteroids
+AsteroidResources:
+     - Name: TitanResource
+       Threshold: 0.2
+       Amount: 0.3
+     - Name: CobaltResource
+       Threshold: 0.2
+       Amount: 0.3
+     - Name: MagnesiumResource
+       Threshold: 0.2
+       Amount: 0.3
+     - Name: PromethiumResource
+       Threshold: 0.1
+       Amount: 0.2
+
+### POIs
+POIs:
+    Random:
+
+
+
+# =========== Placing the basic POI for the playfield to work ===========
+
+
+
+          # ==== Starting POI, no turret next to this
+        - GroupName: TS_Metal_Waypoint
+          Biome: [LargeCrater, CraterEdge, Crater, OakTrees, Shore, Water] # (These should not be the stamp-spawning biome, but those that overlap it.)
+          IsImportant: True
+
+          DroneSetupID: DroneBasePirates
+
+          PlaceAt: Terrain, OnWater
+          Faction: Pirates
+          # Faction: Polaris 
+
+
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 4, 4 ]
+          ReserveCount: 20
+          TroopTransport: True
+
+          SpawnPOINear: [START]   # (Increases spawn chances)
+          SpawnPOINearRange: [0, 100]
+
+
+          Properties: 
+            - Key: Music
+              Value: SunnySkies
+            - Key: Discovery
+              Value: False
+            - Key: RegenAfter
+              Value: 720
+            - Key: PvEArea                                      # Defines an area around a POI in an PvP playfield, where players cannot harm each other
+              Value: 500                                        # Distance from about the center of the structure
+            - Key: StationInterface                             # Pit stop?
+              Value: "Fuel:1.1,O2:1.1,Warp:1.1,Ammo:1,Repair:2,Shield:2,IfNeutral:0,IfFriendly:-0.1,IfHonored:-0.20"  
+            - Key: SI
+              Value: Off
+
+
+# Spawn locations for air traffic (to prevent clustering)
+
+
+        - GroupName: SignalMarker01  # Spread location of air traffic in the crater - Smaller vessels
+          IsImportant: True
+          Biome: [ LargeCrater, CraterEdge, Crater, OakTrees ]
+          CountMinMax: [ 1, 1]
+          PlaceAt: Terrain, OnWater
+          SpawnPOINear: [TS_Metal_Waypoint]   # (Increases spawn chances)
+          SpawnPOINearRange: [150, 200]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+            - Key: Discovery
+              Value: True
+            - Key: HudDistance  
+              Value: 0
+            - Key: MapDistance
+              Value: 0
+
+        - GroupName: SignalMarker02  # Spread location of air traffic in the crater - Smaller vessels
+          IsImportant: True
+          Biome: [ LargeCrater, CraterEdge, Crater, OakTrees ]
+          CountMinMax: [ 1, 1]
+          PlaceAt: Terrain, OnWater
+          SpawnPOIAvoid: [ TS_Metal_Waypoint, SignalMarker01]
+          SpawnPOIAvoidDistance: 200
+          SpawnPOINear: [TS_Metal_Waypoint]   # (Increases spawn chances)
+          SpawnPOINearRange: [200, 300]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+            - Key: Discovery
+              Value: True
+            - Key: HudDistance  
+              Value: 0
+            - Key: MapDistance
+              Value: 0
+
+        - GroupName: SignalMarker03  # Spread location of air traffic in the crater - Smaller vessels
+          IsImportant: True
+          Biome: [ LargeCrater, CraterEdge, Crater, OakTrees ]
+          CountMinMax: [ 1, 1]
+          PlaceAt: Terrain, OnWater
+          SpawnPOIAvoid: [ TS_Metal_Waypoint, SignalMarker01, SignalMarker02]
+          SpawnPOIAvoidDistance: 150
+          SpawnPOINear: [TS_Metal_Waypoint]   # (Increases spawn chances)
+          SpawnPOINearRange: [300, 500]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+            - Key: Discovery
+              Value: True
+            - Key: HudDistance  
+              Value: 0
+            - Key: MapDistance
+              Value: 0
+
+        - GroupName: SignalMarker04  # Spread location of air traffic in the crater - Large vessel
+          IsImportant: True
+          Biome: [ Sediment ]
+          CountMinMax: [ 1, 1]
+          PlaceAt: Terrain, OnWater
+          SpawnPOIAvoid: [ TS_Metal_Waypoint]
+          SpawnPOIAvoidDistance: 1500
+          SpawnPOINear: [TS_Metal_Waypoint]   # (Increases spawn chances)
+          SpawnPOINearRange: [1500, 2000]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+            - Key: Discovery
+              Value: True
+            - Key: HudDistance  
+              Value: 0
+            - Key: MapDistance
+              Value: 0
+
+
+
+# PIRATES setup
+
+        - GroupName: PiratesMain 
+          Faction: Pirates    
+          Biome: [Sediment, Dunes, IceShelf, ColdPlateau, CraterEdge, LargeCrater]
+          NoShieldReload: True
+          Territory: False
+          CountMinMax: [ 2, 2 ]
+          UseEachGroupPoiOnlyOnce: True
+          SpawnPOIAvoid: [ PiratesMain ]
+          SpawnPOIAvoidDistance: 1000
+     #     IsImportant: True
+          Properties:  
+            - Key: RegenAfter
+              Value: 720
+            - Key: MapDistance
+              Value: 50
+            - Key: HudDistance
+              Value: 100
+
+
+
+        - GroupName: Pirates 
+          Faction: Pirates    
+          Biome: [Sediment, Dunes, IceShelf, ColdPlateau]
+          NoShieldReload: True
+          CountMinMax: [ 6, 6 ]
+     #     IsImportant: True
+          Territory: False
+          SpawnPOIAvoid: [ Pirates, PiratesMain ]
+          SpawnPOIAvoidDistance: 800
+          Properties:  
+            - Key: RegenAfter
+              Value: 720
+            - Key: MapDistance
+              Value: 50
+            - Key: HudDistance
+              Value: 100
+
+            - Key: MapMarker                 # Sets color of HUD marker
+              Value: Neutral                 # Neutral means the HUD marker is white        
+            - Key: Discovery                                    # Overrides visibility and DETECTOR mechanics!!
+              Value: False   
+
+
+        - GroupName: PiratesDefenseDesert 
+          Faction: Pirates    
+          Biome: [Sediment, Dunes, IceShelf, ColdPlateau]
+          NoShieldReload: True 
+          Territory: False
+          CountMinMax: [ 4, 4 ]
+          Properties:  
+            - Key: RegenAfter
+              Value: 720
+            - Key: MapDistance
+              Value: 50
+            - Key: HudDistance
+              Value: 100
+
+
+
+
+
+   # == TRENCH RUN ENFORCERS  =============== Hostile to player
+
+
+
+        - GroupName: NullPOI  # Invisible helper POI to push the other turrets further away from the starting area
+          IsImportant: True
+          Biome: [ Sediment, LargeCrater, CraterEdge, Crater, CanyonEdge, Regolith, RegolithEdge ]
+          CountMinMax: [ 8, 8]
+          PlaceAt: Terrain, OnWater
+          SpawnPOIAvoid: [ NullPOI]
+          SpawnPOIAvoidDistance: 250
+          SpawnPOINear: [TS_Metal_Waypoint]   # (Increases spawn chances)
+          SpawnPOINearRange: [550, 500]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+            - Key: Discovery
+              Value: True
+            - Key: HudDistance  
+              Value: 0
+
+
+          # Dangerous turrets, 4x Rocket, 2x Laser, some sentries. Close to canyon edges.
+          # Rockets only fire in a very shallow arc. The laser cannons are there to 'warn' players of getting too close.
+        - GroupName: BA_Racing_TrackGuard
+          Biome: [ GlacierSnow, RiftFissure, Crevice, CrustedIce, Glacier ]
+          IsImportant: True
+          IsScalingCount: True 
+          FactionTerritory: [All] 
+          Faction: Alien
+          # NoShieldReload: True  # Reloads shields, as explanation for AdminCore
+          Territory: False
+          CountMinMax: [ 40, 40]
+
+          SpawnPOIAvoid: [ NullPOI, BA_Racing_TrackGuard, TS_Metal_Waypoint ]   # Using the NullPOI defined above to have better spacing to the starting area
+          SpawnPOIAvoidDistance: 500
+
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+            - Key: Discovery
+              Value: False
+            - Key: HudDistance  
+              Value: 600
+            - Key: SI  
+              Value: Off
+
+
+
+          # Circle around crater area  ============
+        - GroupName: BA_Racing_TrackGuard
+        
+          BiomesExcluded: [ Sediment, Dunes, Hollow, ShelfEdge, IceShelf, Fungus, LargeCrater, CraterEdge, Crater, CanyonEdge, Shore, Flats, OakTrees, RegolithEdge_2, Rocks, Rocks_1, Rocks_2, Rocks_3 ]
+          Biome: []
+         # IsImportant: True
+          FactionTerritory: [All] 
+          Faction: Alien
+          # NoShieldReload: True
+          Territory: False
+          CountMinMax: [ 10, 10]
+          SpawnPOIAvoid: [ TS_Metal_Waypoint, BA_Racing_TrackGuard, NullPOI ]
+          SpawnPOIAvoidDistance: 500
+
+          SpawnPOINear: [TS_Metal_Waypoint]   # (Increases spawn chances)
+          SpawnPOINearRange: [1300, 1300]
+
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+            - Key: Discovery
+              Value: False
+            - Key: HudDistance  
+              Value: 600
+            - Key: SI  
+              Value: Off
+
+
+
+    # Other POI / clutter
+
+        - GroupName: Junksite
+          Faction: None
+          CountMinMax: [ 20, 20 ]
+          Biome: [ Sediment, Dunes, IceShelf]
+          SpawnPOIAvoid: [ Junksite ]
+          SpawnPOIAvoidDistance: 300
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: HudDistance  
+              Value: 50
+            - Key: MapDistance
+              Value: 50
+
+
+
+
+
+
+    Fixed:
+
+
+        ## DEFINED FOR PLAYFIELD SEED: 2 
+
+          # ENTRY to instance - No hovers here. Comment out for the instance
+        - Type: BA_Player 
+          Faction: Pirates
+          Prefab: BA_Racing_Inst_PortEnter
+          Mode: Survival
+          SubMode: Normal
+          Name: RaceExit
+          # Pos: [  -158,11,464.0]
+          Pos: [  -158,11,464.0]
+          Rot: [ 0, 90, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+         # # EXIT of instance. Comment in for the instance.
+        # - Type: BA_Player 
+          # Faction: Pirates
+          # Prefab: BA_Racing_Inst_PortExit
+          # Mode: Survival
+          # SubMode: Normal
+          # Name: StartPad
+          # Pos: [  -158,11,464.0]
+          # Rot: [ 0, 90, 0 ]
+          # InitPower: True
+          # Properties:  
+            # - Key: HudDistance
+              # Value: 500
+            # - Key: MapDistance
+              # Value: 0
+            # - Key: MapMarker
+              # Value: Neutral
+            # - Key: Discovery
+              # Value: True
+            # - Key: SI
+              # Value: Off 
+            # - Key: RegenAfter
+              # Value: 720
+
+
+
+
+         # # Racers =====================
+         # # Comment IN for instance
+
+
+
+        # - Type: HV_Player
+          # Faction: None
+          # Prefab: HV_Racing_KVE_JaguarNXT
+          # Mode: Survival
+          # Name: "Racing"
+          # # Pos: [-158,12,464.0]
+          # Pos: [-156,15.3,462.8]
+          # Rot: [0,90,0] 
+          # InitPower: True
+          # Properties: 
+            # # - Key: MapDistance
+              # # Value: 0
+            # - Key: HudDistance
+              # Value: 500
+            # - Key: MapMarker
+              # Value: Neutral
+
+        # - Type: HV_Player
+          # Faction: None
+          # Prefab: HV_Racing_KVE_JaguarNXT
+          # Mode: Survival
+          # Name: "Racing"
+          # # Pos: [-158,12,454.0]
+          # Pos: [-156,15.3,456.8]
+          # Rot: [0,90,0] 
+          # InitPower: True
+          # Properties: 
+            # # - Key: MapDistance
+              # # Value: 0
+            # - Key: HudDistance
+              # Value: 500
+            # - Key: MapMarker
+              # Value: Neutral
+
+
+        # - Type: HV_Player
+          # Faction: None
+          # Prefab: HV_Racing_KVE_JaguarNXT
+          # Mode: Survival
+          # Name: "Racing"
+          # Pos: [-158,15.3,451.0]
+          # Rot: [0,90,0] 
+          # InitPower: True
+          # Properties: 
+            # # - Key: MapDistance
+              # # Value: 0
+            # - Key: HudDistance
+              # Value: 500
+            # - Key: MapMarker
+              # Value: Neutral
+
+
+
+
+         # Racing goal or checkpoint ============= 
+
+
+
+        - Type: BA_Player 
+          Faction: Pirates
+          Prefab: BA_Racing_Checkpoint_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Checkpoint
+          Pos: [  -51.3, 20.7, 234.8 ] #
+          
+          Rot: [ 0, -90, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+
+         # Fixed placed Path markers ============= 
+
+
+
+
+        - Type: BA_Player 
+          Faction: None
+          Prefab: BA_Racing_Marker_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Track Marker
+          Pos: [  -1760.4, 10.5, -3.5 ] # Player position minus 8m
+          Rot: [ 0, 0, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+        - Type: BA_Player 
+          Faction: None
+          Prefab: BA_Racing_Marker_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Track Marker
+          Pos: [  -2656.4, 7.8, -118.3 ] ##
+          Rot: [ 0, 0, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+
+        - Type: BA_Player 
+          Faction: None
+          Prefab: BA_Racing_Marker_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Track Marker
+          Pos: [  -2934.3, 16.7, -111.1 ] ##
+          Rot: [ 0, 0, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+
+        - Type: BA_Player 
+          Faction: None
+          Prefab: BA_Racing_Marker_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Track Marker
+          Pos: [  -3693.2, 27.4, -57.0 ]  ##
+          Rot: [ 0, 0, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+        - Type: BA_Player 
+          Faction: None
+          Prefab: BA_Racing_Marker_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Track Marker
+          Pos: [  3156.1, 28.4, 39.1 ]  ##
+          Rot: [ 0, 0, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+
+        - Type: BA_Player 
+          Faction: None
+          Prefab: BA_Racing_Marker_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Track Marker
+          Pos: [  2451.7, 26.4, 102.0 ] ##
+          Rot: [ 0, 0, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+        - Type: BA_Player 
+          Faction: None
+          Prefab: BA_Racing_Marker_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Track Marker
+          Pos: [  2313.1, 19.2, -170.7 ]  ##
+          Rot: [ 0, 0, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+
+        - Type: BA_Player 
+          Faction: None
+          Prefab: BA_Racing_Marker_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Track Marker
+          Pos: [  1790.6, 19.5, -32.0 ] ##
+          Rot: [ 0, 0, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+
+        - Type: BA_Player 
+          Faction: None
+          Prefab: BA_Racing_Marker_A
+          Mode: Survival
+          SubMode: Normal
+          Name: Track Marker
+          Pos: [  366.4, 10.2, 139.2 ]  ##
+          Rot: [ 0, 0, 0 ]
+          InitPower: True
+          Properties:  
+            - Key: HudDistance
+              Value: 500
+            - Key: MapDistance
+              Value: 0
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: SI
+              Value: Off 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+
+
+
+
+    FixedPlayerStart:
+        - Mode: Debug
+          Pos: [ 0, 100, 0 ]
+          RotY: 125
+
+        - Mode: Survival
+          Armor: ArmorLight
+          Pos: [ 0, 30, 0 ]
+          RotY: 125
+
+
+
+# ==============================================================
+# ==============================================================
+DroneSpawning:
+    Random:
+      - Name: DroneSmallFast01Rocket
+        DronesMinMax: [ 5, 5 ]
+        Faction: Pirates
+       # CenterX: 5
+        POINameAsPositionRef: TS_Metal_Waypoint
+        Radius: 2500
+        
+DroneBaseSetup:
+  DroneBases:
+    - DroneSetupID: DroneBasePirates
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+        - Name: DroneSmallFast01Rocket
+          Amount: Infinite
+          Type: FighterDrone
+
+        - Name: DroneTroopsTransport
+          Amount: Infinite
+          Type: TroopTransport
+
+        - Name: SoldierAlienAssaultRifle
+          Amount: Infinite
+          Type: 
+
+  PlanetVessels:
+    - Name: OPVPiratesT4 
+      Faction: Pirates
+      CountMinMax: [1, 1]
+      LevelMod: 2
+      FixedMaxSpeed: 2
+      DelayBetweenRespawn: 600
+      DelayBeforeSelfDestruction: 300
+      IsRespawnAfterDestruction: True
+      RangePatrolTask: 
+        POINameAsPositionRef: [TS_Metal_Waypoint] 
+        Radius: 700
+        DistToGround: 100
+
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+
+# Aerial Traffic around the Command center / HQ on the Homeworld
+
+    - Name: CivilianDroneCVfast    # Fast Air Traffic DRONES
+      Faction: Pirates                                  
+      LevelMod: 2        
+      FixedMaxSpeed: 100 
+      DelayBetweenRespawn: 600
+      DelayBeforeSelfDestruction: 300
+      IsRespawnAfterDestruction: True
+      CountMinMax: [2, 2]
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker01] 
+        Radius: 500
+        DistToGround: 250
+
+    - Name: CivilianMicroCV
+      Faction: Pirates
+      LevelMod: 2
+      FixedMaxSpeed: 80
+      DelayBetweenRespawn: 600
+      DelayBeforeSelfDestruction: 300
+      IsRespawnAfterDestruction: True
+      CountMinMax: [2, 2]
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker02]   # Spread spawn location
+        Radius: 1000
+        DistToGround: 200
+
+
+
+    - Name: CivilianMicroCV
+      Faction: Pirates
+      LevelMod: 2
+      FixedMaxSpeed: 80
+      DelayBetweenRespawn: 600
+      DelayBeforeSelfDestruction: 300
+      IsRespawnAfterDestruction: True
+      CountMinMax: [2, 2]
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker03]   # Spread spawn location
+        Radius: 1000
+        DistToGround: 200
+
+
+
+# Elsewhere
+    - Name: OPVPiratesT3   # (Duplicate entry to spread spawn location)
+      Faction: Pirates
+      CountMinMax: [1, 1]
+      LevelMod: 2
+      FixedMaxSpeed: 30
+      DelayBetweenRespawn: 600
+      DelayBeforeSelfDestruction: 300
+      IsRespawnAfterDestruction: True
+      RangePatrolTask: 
+        POINameAsPositionRef: [Pirates] 
+        Radius: 700
+        DistToGround: 100
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+
+    - Name: OPVPiratesT3   # (Duplicate entry to spread spawn location)
+      Faction: Pirates
+      CountMinMax: [1, 1]
+      LevelMod: 2
+      FixedMaxSpeed: 30
+      DelayBetweenRespawn: 600
+      DelayBeforeSelfDestruction: 300
+      IsRespawnAfterDestruction: True
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        Radius: 700
+        DistToGround: 100
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+
+# ==============================================================
+# ==============================================================
+
+SpawnZones:
+
+
+
+
+     # ====================
+     # MARKER ZONES
+     # (To easily find important POI in the SSG  - - has no other function. 
+     # Please keep these active.)
+     # ====================
+
+   - SpawnAt: [BA_Racing_TrackGuard]  # Marker - Red
+     Radius: 530   # ((Set this to the range of the rocket turrets))
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 0.0, 0.3"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+   - SpawnAt: [BA_Racing_TrackGuard]  # Marker - Red
+     Radius: 50   # (Smaller area to see POI better in SSG)
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+         
+   - SpawnAt: [BA_Racing_Marker_A]  # Marker - Yellow (small)
+     Radius: 110
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 0.0, 0.8"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+   - SpawnAt: [SignalMarker01, SignalMarker02, SignalMarker03, SignalMarker04]  # Marker - White (small)
+     Radius: 110
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 1.0, 0.8"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+
+
+   - SpawnAt: [TS_Metal_Waypoint]  # Marker
+     Radius: 900   # (Set this range to the extent of the 'safe zone')
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 0.0, 0.3"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+   - SpawnAt: [ZiraxDroneBase, TS_Metal_Waypoint]  # Marker - Yellow
+     Radius: 500
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+   - SpawnAt: [ZiraxDroneBase,TS_Metal_Waypoint]  # Marker
+     Radius: 900
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+
+
+   # ========== End of markers ==========
+
+
+
+
+
+   - SpawnAt: [TS_Metal_Waypoint]
+     Radius: 200
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.5
+     Color: "1.0, 1.0, 0.0, 1.0" 
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Sediment, LargeCrater, Crater, OakTrees, Shore]
+         Amount: 100
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+
+
+   - SpawnAt: [MagnesiumResource, GoldResource, CrashedShip, Junksite]
+     Radius: 200
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.5
+     Color: "1.0, 1.0, 1.0, 1.0" 
+     Entities:
+       - Names: [Overseers]
+         Biomes: [ Sediment, Shore, Dunes, Hollow, HollowEdge, IceShelf, ShelfEdge]
+         Amount: 400
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+
+
+### Creatures
+CreatureSpawning:  
+    - Biomes: [Plains]  # (Security entry for legacy reasons; should not spawn)
+      Entities:
+        - Name: ZiraxMechanoidPatrol
+          Period: Always
+          Amount: 0
+          DelayMinMax: [20, 24]
+
+

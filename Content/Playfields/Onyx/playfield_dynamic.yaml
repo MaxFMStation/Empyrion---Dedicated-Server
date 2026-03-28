@@ -1,0 +1,600 @@
+---
+# # ==============================================================
+
+PlanetSize: 
+  SizeRange: [3]
+  SizeProbs: [1]
+TemperatureMin: [-0, 0]
+TemperatureMax: [40, 45]
+TemperatureNight: [0, 0] # Day and night have the same temperature
+PlanetAxis: [0.01,0.01]
+HumidityMin: [0.05, 0.1]
+HumidityMax: [0.45, 0.50]
+Radiation: [8, 12]
+LandWaterRatio: [0, 0] # ! Careful, setting this higher than zero will add a ton of biome stamps
+SeaLevel: [-1, -1]
+TerrainLevel: [1, 1] # No discernable base altitude.
+BaseLevel: [70, 70]
+
+TemperatureHeightRange: [30, 150]
+TemperatureGradientRange: [0.61, 0.08]
+TemperatureNoiseFac: 0.52
+HumidityHeightFac: [0, 120]
+HumidityNoiseFac: 0.98
+
+GravityMinMax: [-9, -9]
+AtmosphereDensityMinMax: [0, 0]
+AtmosphereO2MinMax: [0, 0]
+AtmoBreathableProb: 0
+
+
+GroundFogProb: 0
+
+TerrainHeightMapMax: 495  # ! Plz keep this value. Prevents stamp edge artifacts with SUB operation type stamps.
+
+
+WaterProb: 0
+PvPProb: 0
+Water: [WaterGreen]
+Music: [DarkSoundscape3]
+# ==============================================================
+
+GroundShapes:
+HumidityMasks:
+TemperatureMasks:
+
+BiomeStampTries: 3000
+
+
+Biomes:
+
+
+# ==============================================================
+  - Name: Pole
+    IgnoreForcedBiome: true
+    # Weather: PoleFog # No weather on this construct
+    AmbientSound: ArcticHighPlains
+
+    Texture: [4, 4, 0.2]
+    SelectionCriteria:  
+    - +Lat > 0.975
+    Color: [1, 1, 1] 
+
+
+# ==============================================================
+# Fixed biomes
+# ==============================================================
+
+
+
+
+    # ============
+    # POI placer
+  - Name: Tower     # (To mark where the 'Starter Bione' (START) is in regard to POI spawning.
+                                # Allows to force a dynamically placed POI close to a map location.
+    AmbientSound: ArcticLowPlains
+    IgnoreForcedBiome: true 
+
+    SelectionCriteria:
+    - Height > 170
+       # - false 
+
+    SpecialBiome:
+        IsStarterBiome: true
+        FixedPosition: [ 0, 0 ]
+
+    Texture: [4,4, 0.0]
+    Color: [1, 0.5, 0.2]
+
+    # UndergroundLayers:    #  Uses defaults
+
+    Stamps:
+     - TechBlockTower_2  # Dark tower, POIs spawn on it
+
+
+
+
+# ==============================================================
+# Modifying the base structure - 'Crown' structures close to the poles
+# ==============================================================
+
+
+  - Name: Structure_1 # TechCrown_Sector1
+    IgnoreForcedBiome: true 
+    AmbientSound: ArcticLowPlains
+    Texture: [4,4,0.5, 6,6,0.5, 0.3]  # 
+
+    Color: [0.0, 1, 0.5]
+    SelectionCriteria:
+
+    - Height > 70
+    - +Lat < 0.59
+    - +Lat > 0.57
+    - +Long > 0.12
+    - +Long < 0.15
+
+    UndergroundLayers:
+     ## Uses default
+
+    Temperature: -12
+
+
+    StampProb: 0.12
+    StampForcesBiomeType: OverlapOther
+    Stamps:
+               - TechBlockTower_1, 1
+
+    Decorations:
+
+
+
+
+# ======================  
+  - Name: Structure_2 #  TechCrown_Sector2
+    IgnoreForcedBiome: true 
+    AmbientSound: ArcticLowPlains
+    Texture: [4,4,0.5, 6,6,0.5, 0.3]  # 
+
+    Color: [0.0, 1, 0.5]
+    SelectionCriteria:
+
+    - Height > 70
+    - +Lat < 0.59
+    - +Lat > 0.57
+    - +Long > 0.37
+    - +Long < 0.4
+
+
+    UndergroundLayers:
+     ## Uses default
+
+    Temperature: -12
+
+
+    StampProb: 0.12
+    StampForcesBiomeType: OverlapOther
+    Stamps:
+               - TechBlockTower_1, 1
+
+    Decorations:
+
+
+
+# ======================  
+  - Name: Structure_3 #  TechCrown_Sector3
+    IgnoreForcedBiome: true 
+    AmbientSound: ArcticLowPlains
+    Texture: [4,4,0.5, 6,6,0.5, 0.3]  # 
+
+    Color: [0.2, 1, 0.4]
+    SelectionCriteria:
+
+    - Height > 70
+    - +Lat < 0.59
+    - +Lat > 0.57
+    - +Long > 0.57
+    - +Long < 0.60
+
+    UndergroundLayers:
+     ## Uses default
+
+    Temperature: -12
+
+
+    StampProb: 0.12
+    StampForcesBiomeType: OverlapOther
+    Stamps:
+               - TechBlockTower_1, 1
+
+    Decorations:
+
+
+# ======================  
+  - Name: Structure_4 #  TechCrown_Sector4
+    IgnoreForcedBiome: true 
+    AmbientSound: ArcticLowPlains
+    Texture: [4,4,0.5, 6,6,0.5, 0.3]  # 
+
+    Color: [0.0, 1, 0.5]
+    SelectionCriteria:
+
+    - Height > 70
+    - +Lat < 0.59
+    - +Lat > 0.57
+    - +Long > 0.77
+    - +Long < 0.80
+
+    UndergroundLayers:
+     ## Uses default
+
+    Temperature: -12
+
+
+    StampProb: 0.12
+    StampForcesBiomeType: OverlapOther
+    Stamps:
+               - TechBlockTower_1, 1
+
+    Decorations:
+
+
+# ======================  
+  - Name: Structure_5 #  TechCrown_Sector5
+    IgnoreForcedBiome: true 
+    AmbientSound: ArcticLowPlains
+    Texture: [4,4,0.5, 6,6,0.5, 0.3]  # 
+
+    Color: [0.0, 1, 0.5]
+    SelectionCriteria:
+
+    - Height > 70
+    - +Lat < 0.59
+    - +Lat > 0.57
+    - +Long > 0.95
+
+
+    UndergroundLayers:
+     ## Uses default
+
+    Temperature: -12
+
+
+    StampProb: 0.12
+    StampForcesBiomeType: OverlapOther
+    Stamps:
+               - TechBlockTower_1, 1
+
+    Decorations:
+
+
+
+
+# ==============================================================
+# Modifying the base structure - Random rifts
+# ==============================================================
+
+
+
+  - Name: Rifts # PolarCanyonNorth
+    IgnoreForcedBiome: true 
+    AmbientSound: ArcticLowPlains
+    Texture: [4,4,0.5, 6,4,0.5, 0.3]
+
+    Color: [0.5, 0.5, 0.9]
+    SelectionCriteria:
+
+    - Height > 70
+    - -Lat < 0.79
+    - -Lat > 0.77
+
+    UndergroundLayers:
+     ## Uses default
+
+    Temperature: -12
+
+
+    StampProb: 0.08 #0.4
+    StampForcesBiomeType: OverlapAll
+    Stamps:
+               - TechCanyon_2, 0.9
+
+    Decorations:
+
+
+# ======================  
+     # (Needs two seperate biomes due to Stamps not being placed equally between north and south)
+
+
+  - Name: Rifts_1 # PolarCanyonSouth
+    IgnoreForcedBiome: true 
+    AmbientSound: ArcticLowPlains
+    Texture: [4,4,0.5, 6,4,0.5, 0.3]
+
+    Color: [0.5, 0.5, 0.9]
+    SelectionCriteria:
+
+    - Height > 70
+    - -Lat > -0.77
+    - -Lat < -0.74
+
+    UndergroundLayers:
+     ## Uses default
+
+    Temperature: -12
+
+
+    StampProb: 0.08
+    StampForcesBiomeType: OverlapAll
+    Stamps:
+               - TechCanyon_2, 0.9
+    Decorations:
+
+
+
+# ==============================================================
+# Modifying the base structure - Normal tech shapes & other canyons
+# ==============================================================
+
+
+  - Name: Active # BasePatternGlow  # Slight 'tech looking' terrain elevations with glowing edges
+    IgnoreForcedBiome: true 
+    AmbientSound: BarrenFog 
+    Texture: [4,4,1, 6,6,0.5, 0.3]
+
+    Color: [0.4, 0.6, 0.6]
+
+    SelectionCriteria:
+       - false
+
+    UndergroundLayers:
+     ## Uses default
+
+    StampForcesBiome: true
+    StampForcesBiomeType: OverlapAll
+    StampTries: 150
+    Stamps:
+               - TechSurface, 0.9
+
+
+    Decorations:
+
+
+
+
+
+# ==============================================================
+
+
+  - Name: Organized # Glowing 'power lines' reaching over the whole surface
+    IgnoreForcedBiome: true 
+    AmbientSound: BarrenFog 
+    Texture: [4,4,1, 8,8,0.5, 0.3]
+
+    Color: [0.6, 0.0, 0.8]
+
+    SelectionCriteria:
+       - false
+
+    UndergroundLayers:
+     ## Uses default
+
+    StampForcesBiome: true
+    StampForcesBiomeType: OverlapAll
+    StampTries: 50
+    Stamps:
+               - TechLines, 0.5 # 
+
+
+    Decorations:
+
+
+# ==============================================================
+
+
+  - Name: Energized # Organized_Maze # Chance for glowing maze 'city blocks'
+    IgnoreForcedBiome: true 
+    AmbientSound: BarrenFog 
+    Texture: [4,4,1, 8,8,0.5, 0.3]
+
+    Color: [0.6, 0.0, 0.8]
+
+    SelectionCriteria:
+    - Height > 90
+    - Height < 95
+    - +Lat < 0.5
+    - -Long > 0.255
+    - -Long < 0.595
+
+    UndergroundLayers:
+     ## Uses default
+
+    StampProb: 0.01 # 
+    StampForcesBiomeType: OverlapAll
+    Stamps:
+               - TechLines, 0.9 # 
+
+
+    Decorations:
+
+
+# ======================  #
+
+
+  - Name: Maze # Dark area with lots of rifts
+    IgnoreForcedBiome: true 
+    AmbientSound: ArcticLowPlains
+    Texture: [4,4, 0.3]
+
+    Color: [0.4, 0.4, 0.7]
+    SelectionCriteria:
+
+    - Height < 80
+    - Height > 70.5
+    - +Lat < 0.5
+    - -Long > 0.255
+    - -Long < 0.595
+
+
+    UndergroundLayers:
+     ## Uses default
+
+    StampProb: 0.01 # 
+    StampForcesBiomeType: OverlapAll
+    Stamps:
+               - TechCanyon_1, 0.9
+               - TechCanyon_2, 0.4
+
+    Decorations:
+
+
+
+
+# ==============================================================
+
+
+  - Name: Plateau #  BasePatternDark # High 'housing' looking terrain elevations. May turn bright at maze section.
+    IgnoreForcedBiome: true
+    AmbientSound: BarrenFog
+    Texture: [4,4,0.5, 6,6,0.5, 0.99]  #
+
+    Color: [0.3, 0.5, 0.5]
+
+    SelectionCriteria:
+       - false
+
+    UndergroundLayers:
+     ## Uses default
+
+    StampForcesBiome: true
+    StampForcesBiomeType: OverlapOther
+    StampTries: 20
+    Stamps:
+               - TechSurfaceHigh, 0.5
+
+
+    Decorations:
+
+
+# ======================  #
+
+
+  - Name: Fissure # Glowing canyons
+    IgnoreForcedBiome: true 
+    AmbientSound: BarrenFog
+    Texture: [6,4, 0.99]
+
+
+    Color: [0.2, 0.5, 0.2]
+    SelectionCriteria:
+       - false
+
+    UndergroundLayers:
+     ## Uses default
+
+
+    StampForcesBiome: true
+    StampForcesBiomeType: OverlapOther
+    StampTries: 30
+    Stamps:
+               - TechCanyon_1, 0.9
+               - TechCanyon_2, 0.4
+
+    Decorations:
+
+
+# ======================  #
+
+
+  - Name: Crevice # Dark canyons
+    IgnoreForcedBiome: true 
+    AmbientSound: BarrenFog
+    Texture: [4,4, 0.99]
+
+
+    Color: [0.2, 0.4, 0.2]
+    SelectionCriteria:
+       - false
+
+    UndergroundLayers:
+     ## Uses default
+
+
+    StampForcesBiome: true
+    StampForcesBiomeType: OverlapOther
+    StampTries: 40
+    Stamps:
+               - TechCanyon_1, 0.9
+               - TechCanyon_2, 0.4
+
+    Decorations:
+
+
+# ======================  #
+
+  - Name: Canyon # Canyon floor
+    AmbientSound: BarrenFog 
+    IgnoreForcedBiome: true 
+    Texture: [3,3, 0.99]
+    
+    Color: [0.0, 0.0, 0.0]
+
+    SelectionCriteria:
+    - Height < 50
+
+    UndergroundLayers:
+     ## Uses default
+
+    Decorations:
+
+
+
+# ======================  #
+
+
+  - Name: Unknown # CanyonDarkEquatorAreaEdge
+    IgnoreForcedBiome: true 
+    AmbientSound: ArcticLowPlains
+    Texture: [4,4, 0.3]  # No glow at all
+
+    Color: [0.1, 0.3, 0.5]
+
+    SelectionCriteria:
+    - Height > 70
+    - Height < 75
+    - +Lat > 0.3
+    - +Lat < 0.4
+
+    UndergroundLayers:
+     ## Uses default
+
+    Decorations:
+
+
+
+# ==============================================================
+    # Technical biome - stamp placer to fill in gaps close to the SpecialBiome at 0,y,0
+  - Name: Proximity
+    AmbientSound: ArcticLowPlains
+
+    SelectionCriteria:
+    - Height < 72
+    - Height > 70
+    - +Lat < 0.3
+    - +Long < 0.2
+
+    Texture: [4,4, 0.3]
+    Color: [0.7, 0.35, 0.1]
+
+    # UndergroundLayers:    #  Uses defaults
+
+    StampProb: 0.01
+    StampForcesBiomeType: OverlapAll
+    Stamps:
+               - TechSurface, 1
+
+
+
+# ==============================================================
+# CATCH ALL
+# ==============================================================
+
+
+  - Name: Structure # Standard black metal terrain.
+    AmbientSound: BarrenFog 
+    Texture: [4,4, 0.3]  # No glow at all
+    
+    Color: [0.0, 0.2, 0.0]
+
+    SelectionCriteria:
+       - true  
+
+
+    UndergroundLayersDefault: True
+    UndergroundLayers:     # (Using such undergroundlayers would potentially allow a 'dirt covered' progenitor structure?)
+               - [12, -1]  # BEDROCK -- Un-diggable tex.
+               - [15, 1]
+
+    Decorations:
+    Grass:
+
+

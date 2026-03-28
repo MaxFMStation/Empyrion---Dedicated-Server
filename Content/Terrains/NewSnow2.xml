@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<Root>
+    <Header CurrentModuleId="7" DataMin="0" DataMax="0" DataMedian="0" />
+    <Module Name="Ridged0" TypeId="2" ModuleId="0" Frequency="0.3" Lacunarity="5" OctaveCount="4" Seed="0" WinPosX="1122" WinPosY="388" />
+    <Module Name="Perlin1" TypeId="0" ModuleId="1" Frequency="1" Lacunarity="2" Persistence="0.5" OctaveCount="1" Seed="0" WinPosX="1327" WinPosY="389" />
+    <Module Name="Selector2" TypeId="16" ModuleId="2" LowerBound="-1.47" UpperBound="-0.34" EdgeFalloff="0.35" InputModuleName0="Ridged0" InputModuleId0="0" ScaleBias0IsSet="2" Scale0="10" Bias0="5" InputModuleName1="Perlin1" InputModuleId1="1" ScaleBias1IsSet="2" Scale1="1" Bias1="-2.5" ControlModuleName="Perlin3" ControlModuleId="3" ScaleBias2IsSet="2" Scale2="1" Bias2="0" WinPosX="1535" WinPosY="360" />
+    <Module Name="Perlin3" TypeId="0" ModuleId="3" Frequency="0.25" Lacunarity="2" Persistence="0.5" OctaveCount="2" Seed="0" WinPosX="1498" WinPosY="628" />
+    <Module Name="Perlin4" TypeId="0" ModuleId="4" Frequency="3.9" Lacunarity="2.36" Persistence="0.5" OctaveCount="4" Seed="0" WinPosX="1538" WinPosY="211" />
+    <Module Name="Exponent5" TypeId="5" ModuleId="5" Exponent="3.6" InputModuleName="Perlin4" InputModuleId="4" ScaleBias0IsSet="2" Scale0="1.37" Bias0="-0.64" WinPosX="1536" WinPosY="622" />
+    <Module Name="Invert6" TypeId="8" ModuleId="6" InputModuleName="Exponent5" InputModuleId="5" ScaleBias0IsSet="2" Scale0="1" Bias0="0" WinPosX="1219" WinPosY="745" />
+    <Module Name="Selector7" TypeId="16" ModuleId="7" LowerBound="0.31" UpperBound="1.02" EdgeFalloff="0.21" InputModuleName0="Selector2" InputModuleId0="2" ScaleBias0IsSet="2" Scale0="1.25" Bias0="3" InputModuleName1="Invert6" InputModuleId1="6" ScaleBias1IsSet="2" Scale1="1" Bias1="-4.47" ControlModuleName="Perlin8" ControlModuleId="8" ScaleBias2IsSet="2" Scale2="1" Bias2="0" WinPosX="1115" WinPosY="512" />
+    <Module Name="Perlin8" TypeId="0" ModuleId="8" Frequency="0.25" Lacunarity="2" Persistence="0.2" OctaveCount="3" Seed="0" WinPosX="1502" WinPosY="592" />
+    <Module Name="Ridged9" TypeId="2" ModuleId="9" Frequency="0.2" Lacunarity="1.26" OctaveCount="5" Seed="0" WinPosX="1392" WinPosY="358" />
+    <Footer Name="OutputScaleBias" TypeId="20" ModuleId="11" Bias="70.43" Scale="10" ScalePoint="1" InputModuleName="Selector7" InputModuleId="7" />
+</Root>

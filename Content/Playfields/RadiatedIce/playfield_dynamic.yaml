@@ -1,0 +1,807 @@
+---
+# # ==============================================================
+
+PlanetSize: 
+  SizeRange: [3, 4]
+  SizeProbs: [0.6, 0.4]
+TemperatureMin: [10, 15]
+TemperatureMax: [55,65]
+TemperatureNight: [70,150]
+PlanetAxis: [-5, 5]
+HumidityMin: [0.0, 0.00]
+HumidityMax: [0.9, 0.9]
+Radiation: [14, 20]             # Barren: 10,16 + 10 radiation biomes. RadBoost: -3/b, MultiB -1/b     L:2r+6max(8)  M:5r+9max(14)  H:6r+12max(18)                 
+LandWaterRatio: [0.00, 0.00]
+SeaLevel: [0, 0]
+TerrainLevel: [30, 30]
+BaseLevel: [15, 15]
+TerrainHeightMapMax: 490
+TemperatureHeightRange: [154, 113]
+TemperatureGradientRange: [0.75, 0.03]
+TemperatureNoiseFac: 0.6
+HumidityHeightFac: [10, 390]
+HumidityNoiseFac: 0.97
+
+GravityMinMax: [-7, -5]
+AtmosphereDensityMinMax: [0.0, 0.0]
+AtmosphereO2MinMax: [0.0, 0.0]
+AtmoBreathableProb: 0.0
+WaterProb: 0
+PvPProb: 0.5
+Water: [WaterGreen]
+Music: [EnergyMatrix]
+
+GroundFogIntensityRange: [0.01, 0.1]
+GroundFogHeightRange: [0, 0]
+AtmosphereFogRange: [0.99, 0.99]
+
+
+
+# ==============================================================
+  
+GroundShapes: 
+
+HumidityMasks: 
+  # - Global_1, 0.2   
+  # - Global_1a, 0.225  
+  # - Global_2, 0.4   
+  # - Global_2a, 0.2  
+  # - Global_3, 0.2   
+  # - Global_3a, 0.2  
+  # - Global_4, 0.2  
+  # - Global_4a, 0.4 
+
+TemperatureMasks:   
+   # - Global_1_R, 0.3 
+   # - Global_2a_R, 0.3 
+   # - Global_3_R, 0.3 
+   # - Global_3a_R, 0.45 
+   # - Global_4_R, 0.3 
+   # - Global_4a_R, 0.45   
+
+BiomeStampTries: 500
+
+Biomes: 
+  - Name: Pole              #
+    Weather: PoleFog
+    AmbientSound: ArcticLowPlains
+    IgnoreForcedBiome: true
+    Texture: [5, 10, 0.5] 
+    
+    SelectionCriteria:  
+    - +Lat > 0.975
+ 
+    Color: [1, 0.54, 0.18] 
+
+
+ # ============================================================== # Will grab the highest peaks of the PlateauMain biome.
+  - Name: Mountains 
+    AmbientSound: Mountains
+    IgnoreForcedBiome: true
+    Texture: [3,3,0.7, 10,10,0.5, 0.2] 
+    SelectionCriteria: 
+    - Height > 140
+    Color: [0.6, 0.6, 0.6]
+    
+      
+    UndergroundLayers:
+               - [3, 2]
+               - [10, 200]
+               - [9, -1]
+               - [10, 1]
+    
+    
+    StampProb: 0.2
+    StampForcesBiomeType: OverlapOther
+    Stamps:
+               # # - _Valley_1, 0.9
+               # # - _Valley_2, 0.9
+               # # - _Valley_3, 0.9
+               # # - CraterLava_2, 0.1
+               # # - CraterLava_3_BM, 0.8
+               # - RiftLava_1_BM, 0.8
+               # - RiftLava_1, 0.3
+               # # - _SD_IceSheet01, 0.5
+               # # - MountainEroded_01_V2, 0.5
+
+               
+               - RiftLava_1_BM, 0.7
+               - RiftLava_1, 0.4
+               # - MountainEroded_01_V2, 0.5 1,2,3,4
+               - MountainPlateau_01_sp, 0.4, 1,2,3,4
+    
+    Decorations:  
+               - [RockGrey01Large, 0.005]
+               - [RockGrey02Large, 0.005]
+               # Harvestables:
+               - [Snakeweed, 0.003]
+               # Rock Resources
+               - [CrystalStraight, 0.00002, Free]
+    Grass:
+               - Name: GrassBrown06
+                 Density: 0.5
+                 Preset: GrassDense
+               - Name: Plant01Brown
+                 Density: 0.001
+                 Preset: GrassDense
+                 
+
+
+
+# # ============================================================== # Will grab the higher terrain of the PlateauPrep Bome. Own biome stamps modify it further.
+  - Name: PlateauMain
+    IgnoreForcedBiome: true
+    # AmbientSound: DesertCricket 
+    Texture: [5, 4, 0.55, 2, 10, 0.5, -0.0]
+    Color: [0.6, 1.0, 0.6]
+    
+    SelectionCriteria: 
+    - Height > 50  #200
+    # # - Height < 220
+    # - Temperature > 15
+    # - Temperature < 40
+    
+    # - Height < SeaLevel + 2
+    
+    
+    # StampForcesBiomeType: OverlapOther
+    # StampProb: 0.3
+    # Stamps:
+    # - CraterMoon_1, 1   
+    
+    StampForcesBiomeType: OverlapAll
+    StampProb: 0.02
+    Stamps:
+    - MountainPlateau_01_sp, 0.1, 1,2,3,4
+    # - MountainRadiated_01, 0.1
+    
+# Mountain_10_sp	Mountain_10_sp	raw	300, 300	2,3,4,5	0.85, 0.85	-140	50	false	0	max
+# MountainPlateau_01_sp	MountainPlateau_01_sp	raw	240, 230	2,3,4,5	0.55, 0.55	-120	10	false	0	max
+# MountainPlateau_04_sp	MountainPlateau_04_sp	raw	203, 168	2,3,4,5	0.55, 0.55	-120	10	false	0	max
+# MountainPlateau_07_sp	MountainPlateau_07_sp	raw	138, 100	2,3,4,5	0.45, 0.45	-390	10	false	1	max
+# MountainPlateau_08_sp	MountainPlateau_08_sp	raw	250, 175	2,3,4,5	0.55, 0.55	-290	30	false	0	max
+# MountainEroded_01a_sp	MountainEroded_01a_sp	raw	63, 63	2,3,4,5	0.40, 0.40	-200	5	false	0	max
+# MountainEroded_01b_sp	MountainEroded_01b_sp	raw	125, 125	2,3,4,5	0.30, 0.40	-230	10	false	0	max
+
+
+
+    UndergroundLayers:
+               - [11, 1]
+               - [10, 200]
+               - [9, -1]
+               - [10, 1]
+    
+    Decorations:  
+
+
+    Grass:
+
+
+
+# ==============================================================  Technical biome. Will create the plateaus (by biome stamps), but biome is nearly vanished by that.
+# BASIC TERRAIN SHAPE : Dunes
+# ==============================================================
+
+  - Name: PlateauPreparer
+    IgnoreForcedBiome: true
+  
+    # AmbientSound: ArcticLowPlains
+    Texture: [6, 5, -0.49]
+    Color: [1, 0.8, 0.0] 
+    
+    SelectionCriteria: 
+    - Height < 30               # Since the plateaus are higher than that, they will lose their biome!
+    - Temperature > 15
+    - Humidity > 0.7
+    # - -Lat < 0.0
+    - -Lat > -0.5
+    
+    # - Temperature > 19
+    # - Height < 60
+    
+    # StampForcesBiomeType: OverlapOff
+    # StampForcesBiome: true
+    # StampTries: 15
+    # Stamps: 
+    # - Mountain_10_ADD, 0.5
+    # # - DunesSea_01_BM2, 0.1
+    
+    
+    StampForcesBiomeType: OverlapAll
+    StampProb: 0.03
+    Stamps:
+    - MountainPlateau_01_sp, 0.05, 1,2,3,4
+    
+    
+    # StampForcesBiomeType: OverlapOther
+    # StampProb: 0.3
+    # Stamps:
+    # - CraterMoon_1, 1   
+    
+    
+    UndergroundLayers:
+               - [6, 10]
+               - [11, 15]
+               - [10, 20]
+               - [9, -1]
+               - [10, 1]
+
+    Decorations:  
+
+
+# ==============================================================   # Low terrain, will have biome stamps for looks
+  - Name: LowFlats
+    IgnoreForcedBiome: true
+    # AmbientSound: DesertHighPlains
+    Texture: [2, 3, 0.2, 10, 9, 0.5, 0.5]
+    
+
+    
+    SelectionCriteria: 
+    - Height > 1
+    
+    # - Height < 30
+    # - Temperature > 15
+    # - Humidity < 0.4
+    
+    Color: [0.4, 0.4, 0.6]
+    
+    # StampForcesBiome: true
+    # StampForcesBiomeType: OverlapAll
+    # StampTries: 3
+    # Stamps:
+ 
+    # - RiftLava_2b_BM, 0.4
+    
+    StampForcesBiomeType: OverlapAll
+    StampProb: 0.2  #0.12
+    Stamps:
+               # - MountainPlateau_01_sp, 0.05, 1,2,3,4   
+               - Hollow_01_SUB, 0.05
+               - Flats_1a, 0.05
+               - Pools_01, 0.05
+               - Spring_01, 0.07
+               # - MountainRadiated_01, 0.002
+               - AlienSpire_01, 0.9
+               - AlienGroundSlick_01, 0.15
+    
+    UndergroundLayers:
+               - [10, 20]
+               - [9, -1]
+               - [10, 1]
+    
+    Decorations:  
+               - [DesertRock1, 0.002, Free]
+               - [DesertRock2, 0.002, Free]
+               - [Boulder1, 0.01]
+               - [Boulder2, 0.01]
+               - [Boulder3, 0.01]
+               - [Boulder4, 0.015]
+               - [Boulder5, 0.015]
+               # Rock Resources
+               - [RockResourceGold, 0.0008, Free]
+    Grass:  
+               # - Name: GrassBrown06
+                 # Density: 0.1
+                 # Preset: GrassDense
+
+
+
+
+
+
+
+
+
+
+
+                 
+# # ==============================================================
+
+  # - Name: DustBowl
+    # IgnoreForcedBiome: true
+    # AmbientSound: DesertLowPlains
+    # Texture: [1, 10, -0.1]
+    
+    # SelectionCriteria:
+    # - Height < 55
+
+    # Color: [0.2, 0.3, 0.4]  
+
+    # UndergroundLayers:
+               # - [1, 3]
+               # - [11, 3]
+               # - [10, 20]
+               # - [9, -1]
+               # - [10, 1]
+
+    # Decorations:  
+               # - [Cactus2, 0.004, Free]
+               # - [SkeletonMammothTorso, 0.00001, Free]
+               # - [ElderberryBushRed, 0.002, Free]
+               # - [DesertRock1, 0.002, Free]
+               # - [DesertRock2, 0.002, Free]
+               # - [Boulder1, 0.0005, BigPlant]
+               # - [Boulder2, 0.0005, BigPlant]
+               # - [Boulder3, 0.001, BigPlant]
+               # - [Boulder4, 0.001, BigPlant]
+               # - [Boulder5, 0.001, BigPlant]
+               # - [RealRock1, 0.005, BigPlant]
+               # - [RealRock7, 0.005, BigPlant]
+               # - [RockGrey01Large, 0.15, Free]
+               # - [RockGrey02Large, 0.01, Free]
+               # # - [Rocks02, 0.07, Free]
+               # - [AridRock03, 0.0003, Free]
+               # - [RealRock8Dark, 0.002, Free]
+               # - [BushGreen01, 0.003, Free]    
+               
+               # # Harvestables
+# #               - [DesertPlant20, 0.007, Plant] # Herbal Leaves
+               # - [Cactus1, 0.007, Plant]       # Thorns
+               # - [OpuntiaCactus, 0.003, Plant] # Thorns
+               # - [AlienPlant07, 0.01, Free]    # Buds
+               # - [Snakeweed, 0.015, Free]      # >Ammo, Bandages 
+               # - [CornDogBush, 0.003, Plant]   # PlantProtein >Food, Bandages
+
+               # # Rock Resources
+               # - [RockResourceSilicon, 0.003, Free]
+               # - [RockResourceIron, 0.0025, Free]
+               # - [RockResourceMagnesium, 0.0001, Free]
+               
+    # Grass:  
+               # - Name: GrassBrown02b
+                 # Density: 0.05
+                 # Preset: GrassDense
+               # - Name: Plant01Brown
+                 # Density: 0.005
+                 # Preset: GrassDense
+                 
+
+                 
+# # # ==============================================================
+  # - Name: SandDrift
+    # IgnoreForcedBiome: true
+    # AmbientSound: DesertCricket 
+    # Texture: [5, 4, 0.55, 2, 10, 0.5, -0.0]
+    # Color: [0.6, 1.0, 0.6]
+    
+    # SelectionCriteria: 
+    # - Height > 190  #200
+    # - Height < 220
+    # - Temperature > 15
+    # - Temperature < 40
+    
+    # UndergroundLayers:
+               # - [11, 1]
+               # - [10, 200]
+               # - [9, -1]
+               # - [10, 1]
+    
+    # Decorations:  
+               # - [RockGrey01Large, 0.005]
+               # - [RockGrey02Large, 0.005]
+               # # Harvestables:
+               # - [Snakeweed, 0.003]
+               # - [CornDogBush, 0.003]
+               # # Rock Resources
+               # - [CrystalStraight, 0.00002, Free]
+               # - [RockResourceCopper, 0.0015, Free]
+               
+    # Grass:
+
+                 
+                 
+                 
+
+
+# # ==============================================================
+               
+  # - Name: Flowers
+    # AmbientSound: DesertLowPlains
+    # Texture: [2, 5, -0.43]
+    # Color: [1, 0.2, 0.7]  
+    
+    # SelectionCriteria:
+    # - Height < 130  
+    # - Height > 62  
+    # - Humidity > 0.3  
+    # - Temperature > 32
+    
+    # UndergroundLayers:
+               # - [2, 2]
+               # - [11, 8]
+               # - [10, 10]
+               # - [9, -1]
+               # - [10, 1]
+               
+    # Temperature: -8
+    
+    # Decorations:  
+               # - [DesertRock1, 0.005, Free]
+               # - [DesertRock2, 0.005, Free]
+               # # - [Pillar1, 0.00015, Free]
+               # # - [Pillar4, 0.00015, Free]
+               # # - [DesertRockMedium1, 0.0003, Free]
+               # # - [DesertRockMedium2, 0.0003, Free]
+               # # - [DesertRockLarge, 0.0002, Free]
+               # - [AridRockBrown01, 0.0005, Free]
+               # - [AridRockBrown02, 0.0005, Free]
+               # - [AridRockBrown03, 0.0005, Free]
+               
+               # - [AlienDesertPlant, 0.019, BigPlant]
+               # - [OmicronPlant, 0.05, Bush]
+               # - [RockGrey01Large, 0.0005]
+               # - [RockGrey02Large, 0.0005]
+               # - [Cactus3, 0.008, BigPlant]
+               # - [MoundzTree, 0.001, Plant]
+               
+               # #Harvestables:
+               # - [AlienPlant05, 0.04, Plant]
+               # - [EggPlant, 0.02, Plant]         # -> TemperatureReduction, Food
+               # - [PulpitFungus, 0.003, Plant]    # -> Stimulant, sprinting
+               # - [Snakeweed, 0.04, Plant]
+               # - [OpuntiaCactus, 0.002, Plant]
+               # - [CoralBig08, 0.005, Plant]
+               # - [ClusterShroom, 0.02, Plant]
+               
+               # # Rock Resources
+               # - [RockResourceCopper, 0.001, Free]
+               # - [RockResourceSilicon, 0.001, Free]
+               # - [RockResourceCobalt, 0.0008, Free]
+
+               
+    # Grass:  
+               # - Name: GrassType03Red
+                 # Density: 0.4
+                 # Preset: GrassDense
+               # - Name: GrassBrown04
+                 # Density: 0.08
+                 # Preset: GrassDense
+               # - Name: GrassBrown02c
+                 # Density: 0.15
+                 # Preset: GrassDense
+               # - Name: Plant01Brown
+                 # Density: 0.01
+                 # Preset: GrassDense 
+                 
+# # ==============================================================
+               
+  # - Name: FlowersEdge
+    # AmbientSound: DesertLowPlains
+    # Texture: [2, 5, -0.65]
+    # Color: [0.9, 0.1, 0.6]  
+    
+    # SelectionCriteria:
+    # - Height < 130  
+    # - Height > 60  
+    # - Humidity > 0.25  
+    # - Temperature > 32
+    
+    
+    # Temperature: -4
+    
+    # UndergroundLayers:
+               # - [2, 2]
+               # - [11, 8]
+               # - [10, 10]
+               # - [9, -1]
+               # - [10, 1]
+
+    # Decorations:  
+
+               # - [RockGrey01Large, 0.001]
+               # - [RockGrey02Large, 0.001]
+               
+               # # #Harvestables:
+               # - [Snakeweed, 0.0006, Plant]
+
+               
+    # Grass:  
+               # - Name: GrassBrown04
+                 # Density: 0.025
+                 # Preset: GrassDense
+               # - Name: GrassBrown02c
+                 # Density: 0.025
+                 # Preset: GrassDense
+               # - Name: Plant01Brown
+                 # Density: 0.0005
+                 # Preset: GrassDense
+   
+
+               
+
+    
+# # ==============================================================
+  # - Name: Sand
+# #    AmbientSound: ArcticLowPlains   # (No sound, part is protected from wind, but has no wildlife)
+    # Texture: [4, 5, -0.7] 
+    # Color: [0.9, 0.5, 0.0]
+
+    # SelectionCriteria:
+    # - Height > 600    
+    
+    # StampForcesBiomeType: OverlapOther
+    # StampForcesBiome: true
+    # StampTries: 300
+    # Stamps: 
+    # - DunesDesert_01, 0.5
+
+    # UndergroundLayers:
+               # - [4, 10]
+               # - [11, 15]
+               # - [10, 20]
+               # - [9, -1]
+               # - [10, 1]
+    
+    # Decorations:  
+               # - [RockGrey01Large, 0.0001]    
+               # - [RockGrey02Large, 0.0001]
+               # - [DesertRock1, 0.00028, Free]
+               # - [DesertRock2, 0.00028, Free]
+               # - [ SkeletonMammothTorso, 0.000007, Free]
+               # # Harvestable
+               # - [CoralBig08, 0.00001, Free]
+               # - [RockResourceGold, 0.000008, Free]
+
+    # Grass:
+               # - Name: GrassBrown01
+                 # Density: 0.002
+                 # Preset: GrassDense   
+
+               
+               
+
+
+# # ============================================================== # Technical biome to add height after dunes got applied. 
+  # - Name: Technical_Height   # Name doesn't show up in-game. Pushes up all dunes a bit.
+    # Texture: [0, 0, 0]   
+
+    # Color: [0.3, 0.0, 0.0]  
+    # SelectionCriteria:  
+    # - Height > 600
+
+    
+    # StampForcesBiome: true
+    # StampForcesBiomeType: OverlapOther  
+    # StampTries: 7
+    # Stamps:
+    # - GroundShape_4_ADD, 0.9         # 'ADD' stamp with b-yOffset 600
+    # - GroundShape_2_ADD, 0.5         # very large add stamp. Will fail in class 3 and below.
+
+    # Decorations:  
+
+    # Grass:  
+
+# # ==============================================================
+  # - Name: Plateau
+    # AmbientSound: DesertHighPlains
+    # Texture: [5, 6, 0.5, 2, 1, 0.2, -0.4]
+
+
+    # SelectionCriteria: 
+    # - Height > 260 
+    # Color: [0.6, 0.4, 0.4]
+    
+    # StampForcesBiome: true
+    # StampForcesBiomeType: OverlapAll
+    # StampTries: 7
+    # Stamps:
+ 
+    # - MountainEroded_01_BM, 0.4
+    # - MountainEroded_01b, 0.2
+    
+    # UndergroundLayers:
+               # - [5, 3]
+               # - [11, 4]
+               # - [10, 20]
+               # - [9, -1]
+               # - [10, 1]
+    
+    # Decorations:  
+               # - [DesertRock1, 0.0002, Free]
+               # - [DesertRock2, 0.0002, Free]
+               # - [RockGrey01Large, 0.001]
+               # - [RockGrey02Large, 0.001]
+               # - [BushGreen01, 0.001, Plant]
+               # - [BushGreen02, 0.001, Plant]
+               # - [ElderberryBushRed, 0.0001, Free]
+               
+               # # Harvestables
+               # - [ClusterShroom, 0.002, Plant]
+               # - [PulpitFungus, 0.002]
+               # - [DesertPlant20, 0.0005, Plant]
+               # - [PixieStalks, 0.0005, Plant]
+               # - [Snakeweed, 0.005, Plant]
+               # # Rock Resources
+               # - [RockResourceSilicon, 0.0005, Plant]
+               # - [RockResourceCobalt, 0.0001, Plant]
+               # - [RockResourceIron, 0.0005, Plant]
+               
+    # Grass:  
+               # - Name: GrassGreen06
+                 # Density: 0.008
+                 # Preset: GrassDense
+               # - Name: GrassBrown06
+                 # Density: 0.1
+                 # Preset: GrassDense
+               # - Name: Plant01Brown
+                 # Density: 0.001
+                 # Preset: GrassDense
+
+
+
+               
+
+                 
+# ============================================================== # Base terrain elevation, for more diversity. Will be totally overlaid by any other biome mountain.
+  - Name: LowMountains
+    # AmbientSound: DesertCricket 
+    Texture: [2, 1, 0.55, 10, 9, 0.5, 0.8]
+
+    SelectionCriteria: 
+    - Height > 260 
+    Color: [0.4, 0.4, 0.4]
+    
+    StampForcesBiome: true
+    StampForcesBiomeType: OverlapOff
+    StampTries: 15
+    Stamps:
+
+    # - _MountainsRadzone_01_A_450x300_SUB, 0.4
+               - AlienSpire_01, 0.9
+               - AlienGroundSlick_01, 0.15
+    
+    UndergroundLayers:
+               - [2, 2]
+               - [10, 80]
+               - [9, -1]
+               - [10, 1]
+    
+    
+    Decorations:  
+               - [DesertRock1, 0.002, Free]
+               - [DesertRock2, 0.002, Free]
+               - [RealRock1, 0.0003, Free]
+               - [RockGrey01Large, 0.0007, Plant]
+               - [RockGrey02Large, 0.0007, Plant]
+               
+               - [Boulder1, 0.0001, Free]
+               - [Boulder2, 0.0001, Free]
+               - [Boulder3, 0.0001, Free]
+               - [Boulder4, 0.00008, Free]
+#               - [Boulder5, 0.0002, Free]   # Billboard is too dark!
+
+               # # Harvestables
+               # - [Snakeweed, 0.001, Free]
+               # - [Cactus1, 0.0008, Free]
+               # - [CornDogBush, 0.004, Free]
+               # Rock Resources
+               - [CrystalStraight, 0.0001, Free]
+               - [RockResourceSilicon, 0.0006, Free]
+               - [RockResourceIron, 0.0004, Free]
+
+    Grass:  
+               # - Name: GrassBrown06
+                 # Density: 0.1
+                 # Preset: GrassDense
+                 
+
+
+
+                 
+
+
+# # ==============================================================
+  # - Name: Crater
+    # AmbientSound: DesertHighPlains
+    # Texture: [5, 6, 0.5, 2, 2, 0.5, -0.3]
+    
+    # SelectionCriteria: 
+    # - Height > 260 
+    # Color: [0.8, 0.4, 0.4]
+    
+    # StampForcesBiome: true
+    # StampForcesBiomeType: OverlapAll
+    # StampTries: 2
+    # Stamps:
+ 
+    # - CraterMoon_9, 0.8
+    # - CraterMoon_12, 0.4
+    
+    # UndergroundLayers:
+               # - [5, 2]
+               # - [11, 4]
+               # - [9, 3]
+               # - [11, 4]
+               # - [10, 20]
+               # - [9, -1]
+               # - [10, 1]
+    
+    # Decorations:  
+               # - [DesertRock1, 0.0002, Free]
+               # - [DesertRock2, 0.0002, Free]
+               # - [Boulder1, 0.01]
+               # - [Boulder2, 0.01]
+               # - [Boulder3, 0.01]
+               # - [Boulder4, 0.015]
+               # - [Boulder5, 0.015]
+               
+               # # Harvestables
+               # - [Snakeweed, 0.005, Plant]
+               # # Rock Resources
+               # - [CrystalStraight, 0.0003, Free]
+               # - [CrystalsPyramidBlue, 0.00002, Free]
+               # - [RockResourceSilicon, 0.001, Free]
+               # - [RockResourceSathium, 0.0025, Free]
+               # - [RockResourceNeodymium, 0.0005, Free]
+    # Grass:  
+               # - Name: GrassBrown02
+                 # Density: 0.01
+                 # Preset: GrassDense
+               # - Name: GrassBrown02c
+                 # Density: 0.025
+                 # Preset: GrassDense
+
+               
+
+
+
+
+# # ==============================================================
+# # CATCH ALL
+# # ==============================================================
+
+  # - Name: Rough
+    # AmbientSound: DesertLowPlains
+    # Texture: [6,5,0.5, 2,2,0.5, -0.3]
+    # UndergroundLayersDefault: True
+    # UndergroundLayers:
+               # - [6, 2]
+               # - [11, 4]
+               # - [10, 20]
+               # - [9, -1]
+               # - [10, 1]
+    # SelectionCriteria:  
+       # - true                                    
+
+    # Color: [0.8, 0.7, 0.4]  
+    # StampProb: 0.3
+    # Stamps: 
+               # - Hollow_01_SUB, 0.4
+               # - Pools_01, 0.4
+               # - Spring_01, 0.6
+               # - DunesSea_01_BM2, 0.1
+               # # - Cliff_1, 0.4
+               # # - Cliff_2, 0.4
+               # # - Cliff_3, 0.6
+               # # - Valley_1, 0.1
+               # # - Valley_2, 0.05
+               # # - Valley_3, 0.05
+
+    # Decorations:  
+               # - [Cactus2, 0.003, Free]
+               # - [DesertRock1, 0.0008, Free]
+               # - [DesertRock2, 0.0008, Free]
+               # - [Boulder2, 0.00001, Free]
+               # - [SkeletonMammothTorso, 0.00001, Free]
+               # - [ModRocksBrown02, 0.00001, Free]
+               # - [ModRocksBrown04, 0.00001, Free]
+               # # Harvestables:
+               # - [Cactus1, 0.007, Plant]
+               # - [OpuntiaCactus, 0.003, Plant]
+               # - [Snakeweed, 0.001, Plant]
+               # - [CornDogBush, 0.002, Free]
+               # # Rock Resources
+               # - [RockResourceSilicon, 0.0005, Free]
+               
+    # Grass:  
+               # - Name: GrassBrown02b
+                 # Density: 0.05
+                 # Preset: GrassDense
+               # - Name: Plant01Brown
+                 # Density: 0.005
+                 # Preset: GrassDense
+                 
+
+
+                 

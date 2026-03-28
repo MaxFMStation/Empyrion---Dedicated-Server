@@ -1,0 +1,4335 @@
+PlayfieldType: Space
+TemperatureDay: 122
+Radiation: 27.9283962
+PlanetType: Proto Orbit
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  Difficulty: [c][ff0000]Hard[-][/c]
+
+  Space around a young proto star system.
+
+
+  [c][ffffff][i]Mining asteroids claimed by a faction is considered an act of war. Presence of POIs affected by galaxy faction territory.[/i][-][/c]
+PlayfieldLevel: 1
+BaseAttackCount: 0
+PlanetClass: Proto Orbit
+UseFixed: true
+Build: 4960
+Music: Helios
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: Eden_AsteroidFieldL_LavaRing
+    Name: Asteroid Field
+    Pos:
+    - 0
+    - 10000
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel02Carbon
+    Prefab: AsteroidVoxel02Carbon
+    Name: Carbon Asteroid
+    Properties: &o0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -20224
+    - 467
+    - 5114
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Carbon
+    Prefab: AsteroidVoxel03Carbon
+    Name: Carbon Asteroid
+    Properties: *o0
+    Pos:
+    - 9525
+    - 842
+    - -11431
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Iron
+    Prefab: AsteroidVoxel01Iron
+    Name: Iron Asteroid
+    Properties: &o1
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -3761
+    - 100
+    - 3932
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Iron
+    Prefab: AsteroidVoxel01Iron
+    Name: Iron Asteroid
+    Properties: *o1
+    Pos:
+    - 6562
+    - 100
+    - -2787
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Silicon
+    Prefab: AsteroidVoxel03Silicon
+    Name: Silicon Asteroid
+    Properties: &o2
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -8188
+    - 100
+    - -4728
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Silicon
+    Prefab: AsteroidVoxel03Silicon
+    Name: Silicon Asteroid
+    Properties: *o2
+    Pos:
+    - -2216
+    - 100
+    - 9637
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Cobalt
+    Prefab: AsteroidVoxel01Cobalt
+    Name: Cobalt Asteroid
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -1141
+    - 100
+    - -6281
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Neodymium
+    Prefab: AsteroidVoxel03Neodymium
+    Name: Neodymium Asteroid
+    Properties: &o3
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 4313
+    - 100
+    - 8852
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel02Neodymium
+    Prefab: AsteroidVoxel02Neodymium
+    Name: Neodymium Asteroid
+    Properties: *o3
+    Pos:
+    - 3010
+    - 100
+    - -6471
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidFieldFewBoxExclude
+    Prefab: AsteroidFieldFewBoxExclude
+    Mode: Survival
+    Name: Asteroid Field
+    InitPower: true
+    Faction: None
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_SectorAudio_DroneSwarm
+    Prefab: Eden_SectorAudio_DroneSwarm
+    Mode: Survival
+    Name: Ambience
+    InitPower: true
+    Faction: None
+    FactionTerritory:
+    - Eden_DroneHome
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 7737
+    - -1150
+    - 8525
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT1
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: &o4
+    - Xenu
+    Properties: &o5
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 1825
+    - 3286
+    - 1871
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT1
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -2659
+    - -3449
+    - -419
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT3
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -11524
+    - -4171
+    - -17389
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -17500
+    - 4277
+    - 11353
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT1
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -2307
+    - -2287
+    - -4678
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxSolarArrayT1
+    Mode: Survival
+    Name: Solar Array
+    InitPower: true
+    Faction: Zirax
+    Properties: &o6
+    - Key: RegenAfter
+      Value: 720
+    - Key: StationInterface
+      Value: Fuel:1.5,O2:1.5,Warp:1.5,Ammo:1.5,Repair:1.75,Shield:1.5,IfNeutral:0.15,IfHonored:-0.15
+    Pos:
+    - -4667
+    - -1054
+    - 9328
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 0.25
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxOutpostT1
+    Mode: Survival
+    Name: Orbital Outpost
+    InitPower: true
+    Faction: Zirax
+    Properties: *o6
+    Pos:
+    - 1465
+    - -431
+    - 2387
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 0.25
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxSolarArrayT1
+    Mode: Survival
+    Name: Solar Array
+    InitPower: true
+    Faction: Zirax
+    Properties: *o6
+    Pos:
+    - -4421
+    - 3695
+    - -2767
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 0.25
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxOutpostT1
+    Mode: Survival
+    Name: Orbital Outpost
+    InitPower: true
+    Faction: Zirax
+    Properties: *o6
+    Pos:
+    - -7448
+    - 555
+    - -7303
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 0.25
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxOutpostT1
+    Mode: Survival
+    Name: Orbital Outpost
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: &o7
+    - Xenu
+    Properties: &o8
+    - Key: RegenAfter
+      Value: 720
+    - Key: StationInterface
+      Value: Fuel:1.5,O2:1.5,Warp:1.5,Ammo:1.5,Repair:1.75,Shield:1.5,IfNeutral:0.15,IfHonored:-0.15
+    Pos:
+    - 7927
+    - -3119
+    - 6777
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 0.25
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxOutpostT1
+    Mode: Survival
+    Name: Orbital Outpost
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o7
+    Properties: *o8
+    Pos:
+    - -243
+    - -292
+    - -10428
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 0.25
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxSupplyT2
+    Mode: Survival
+    Name: Supply Station
+    InitPower: true
+    Faction: Zirax
+    Properties: &o9
+    - Key: RegenAfter
+      Value: 720
+    - Key: StationInterface
+      Value: Fuel:1.5,O2:1.5,Warp:1.5,Ammo:1.5,Repair:1.75,Shield:1.5,IfNeutral:0.15,IfHonored:-0.15
+    Pos:
+    - 5946
+    - -2439
+    - -8569
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 0.25
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxShipyardT2
+    Mode: Survival
+    Name: Naval Shipyard
+    InitPower: true
+    Faction: Zirax
+    Properties: *o9
+    Pos:
+    - 8374
+    - -1291
+    - -6218
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 0.25
+    SpaceDefensePrice:
+      Min: 15
+      Max: 30
+    SpaceDefensePriceMinMax:
+    - 15
+    - 30
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxSupplyT2
+    Mode: Survival
+    Name: Supply Station
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory:
+    - Xenu
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    - Key: StationInterface
+      Value: Fuel:1.5,O2:1.5,Warp:1.5,Ammo:1.5,Repair:1.75,Shield:1.5,IfNeutral:0.15,IfHonored:-0.15
+    Pos:
+    - -1862
+    - -3446
+    - 1967
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 1
+    SpaceDefensePrice:
+      Min: 60
+      Max: 120
+    SpaceDefensePriceMinMax:
+    - 60
+    - 120
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxOutpostT1
+    Mode: Survival
+    Name: Orbital Outpost
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: &o10
+    - Xenu
+    Properties: &o11
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -2016.15259
+    - -4395.729
+    - 1021.45642
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxOutpostT1
+    Mode: Survival
+    Name: Orbital Outpost
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o10
+    Properties: *o11
+    Pos:
+    - -1511.97583
+    - -4146.21973
+    - 3223.01563
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxSolarArrayT1
+    Mode: Survival
+    Name: Solar Array
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o10
+    Properties: *o11
+    Pos:
+    - -1071.89221
+    - -3653.17017
+    - 2801.88574
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxComStationT3
+    Mode: Survival
+    Name: Communication Station
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory:
+    - Xenu
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    - Key: StationInterface
+      Value: Fuel:1.5,O2:1.5,Warp:1.5,Ammo:1.5,Repair:1.75,Shield:1.5,IfNeutral:0.15,IfHonored:-0.15
+    Pos:
+    - -238
+    - -3486
+    - 10427
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+    SpaceDefenseProbability: 1
+    SpaceDefensePrice:
+      Min: 120
+      Max: 180
+    SpaceDefensePriceMinMax:
+    - 120
+    - 180
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxSupplyT2
+    Mode: Survival
+    Name: Supply Station
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory:
+    - Xenu
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -985.608093
+    - -4003.25195
+    - 10485.7646
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxOutpostT1
+    Mode: Survival
+    Name: Orbital Outpost
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o10
+    Properties: *o11
+    Pos:
+    - -121.962776
+    - -3068.90479
+    - 11851.6709
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: &o12
+    - Xenu
+    Properties: &o13
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -437.232422
+    - -2912.54736
+    - 9868.35547
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT3
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o12
+    Properties: *o13
+    Pos:
+    - 43.232605
+    - -2820.40308
+    - 11153.9893
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o12
+    Properties: *o13
+    Pos:
+    - -683.631592
+    - -4290.62305
+    - 9633.13672
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    FactionTerritory: *o12
+    Properties: *o13
+    Pos:
+    - -20.6758728
+    - -2429.41895
+    - 9458.02832
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_RaiderMineLava
+    Mode: Survival
+    Name: Illegal Mining Operation
+    InitPower: true
+    Faction: Warlord
+    Properties: &o14
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 10982
+    - 4438
+    - 17734
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_RaiderMineLava
+    Mode: Survival
+    Name: Illegal Mining Operation
+    InitPower: true
+    Faction: Warlord
+    Properties: *o14
+    Pos:
+    - 3960
+    - 2744
+    - 3392
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RE2_BAO_RaiderMineLava
+    Mode: Survival
+    Name: Illegal Mining Operation
+    InitPower: true
+    Faction: Warlord
+    FactionTerritory:
+    - Epsilon
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 4106
+    - -231
+    - -3215
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyBandit
+    Mode: Survival
+    Name: Bandit Rally Point
+    InitPower: true
+    Faction: Warlord
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 28058
+    - -2229
+    - 16426
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: RBAO_FarrSupplyStation
+    Mode: Survival
+    Name: Resupply station
+    InitPower: true
+    Faction: Farr
+    Properties:
+    - Key: Music
+      Value: NebularClouds
+    - Key: Discovery
+      Value: False
+    - Key: StationInterface
+      Value: Fuel:1.5,O2:1.5,Warp:1.5,Ammo:1.5,Repair:1.75,Shield:1.5,IfNeutral:0.15,IfHonored:-0.15
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -8888
+    - 1858
+    - 5820
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_SectorNebulaSDustSphere2
+    Prefab: Eden_SectorNebulaSDustSphere2
+    Mode: Survival
+    Name: Dust Cloud
+    InitPower: true
+    Faction: None
+    Properties: &o16
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -3890
+    - -8673
+    - -12730
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidCobalt1
+    Mode: Survival
+    Name: Cobalt Asteroid
+    Faction: None
+    Properties: &o17
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 720
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -3938.75562
+    - -8521.79297
+    - -12832.373
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidPromethium1
+    Mode: Survival
+    Name: Promethium Asteroid
+    Faction: None
+    Properties: &o15
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 720
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -3817.51294
+    - -8537.28516
+    - -12704.249
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidNeodymium3
+    Mode: Survival
+    Name: Neodymium Asteroid
+    Faction: None
+    Properties: *o15
+    Pos:
+    - -3872.64136
+    - -8536.68457
+    - -12629.916
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_SectorNebulaSDustSphere2
+    Prefab: Eden_SectorNebulaSDustSphere2
+    Mode: Survival
+    Name: Dust Cloud
+    InitPower: true
+    Faction: None
+    Properties: *o16
+    Pos:
+    - 5463
+    - 1130
+    - 12327
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIron3
+    Mode: Survival
+    Name: Iron Asteroid
+    Faction: None
+    Properties: *o17
+    Pos:
+    - 5608.82813
+    - 1154.3573
+    - 12460.1982
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidNeodymium3
+    Mode: Survival
+    Name: Neodymium Asteroid
+    Faction: None
+    Properties: *o15
+    Pos:
+    - 5450.97168
+    - 1176.21326
+    - 12513.999
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidNeodymium2
+    Mode: Survival
+    Name: Neodymium Asteroid
+    Faction: None
+    Properties: *o15
+    Pos:
+    - 5241.229
+    - 1243.05054
+    - 12320.8271
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_SectorNebulaSDustSphere2
+    Prefab: Eden_SectorNebulaSDustSphere2
+    Mode: Survival
+    Name: Dust Cloud
+    InitPower: true
+    Faction: None
+    Properties: *o16
+    Pos:
+    - 3931
+    - -2243
+    - 13412
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidCopper1
+    Mode: Survival
+    Name: Copper Asteroid
+    Faction: None
+    Properties: *o17
+    Pos:
+    - 4025.07959
+    - -2189.8833
+    - 13532.7129
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidPromethium1
+    Mode: Survival
+    Name: Promethium Asteroid
+    Faction: None
+    Properties: *o15
+    Pos:
+    - 3832.67285
+    - -2288.73877
+    - 13243.9531
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_AnomalyLavaGeode2
+    Prefab: Eden_AnomalyLavaGeode2
+    Mode: Survival
+    Name: Rock Formation
+    InitPower: true
+    Faction: None
+    FactionTerritory:
+    - Warlord
+    - Zirax
+    - Pirates
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -13634
+    - 4229
+    - 15788
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidNeodymium2
+    Mode: Survival
+    Name: Neodymium Asteroid
+    Faction: None
+    Properties: *o15
+    Pos:
+    - -13582.7275
+    - 4299.95752
+    - 15861.0215
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidZascosium1
+    Mode: Survival
+    Name: Zascosium Asteroid
+    Faction: None
+    Properties:
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 720
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -13696.3164
+    - 4279.75488
+    - 15714.3682
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_AsteroidFieldL_BlackThick
+    Prefab: Eden_AsteroidFieldL_BlackThick
+    Mode: Survival
+    Name: Asteroid Field
+    InitPower: true
+    Faction: Zirax
+    Pos:
+    - 8447
+    - -2079
+    - 6786
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT1
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: &o18
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 7657.26563
+    - -2321.21948
+    - 6581.42578
+    Rot:
+    - 301
+    - 258
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 8470.5332
+    - -180.970947
+    - 7324.20166
+    Rot:
+    - 132
+    - 194
+    - 328
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT1
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 8198.3877
+    - -3487.54004
+    - 8053.33105
+    Rot:
+    - 337
+    - 264
+    - 120
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT3
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 8000.46289
+    - -364.372559
+    - 6760.67139
+    Rot:
+    - 148
+    - 27
+    - 68
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidSilicon1
+    Mode: Survival
+    Name: Silicon Asteroid
+    Faction: Zirax
+    Properties: &o19
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 9144.88965
+    - -2965.78638
+    - 6751.34424
+    Rot:
+    - 243
+    - 134
+    - 8
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidSilicon1
+    Mode: Survival
+    Name: Silicon Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 7994.19092
+    - -1871.86133
+    - 6685.39355
+    Rot:
+    - 154
+    - 269
+    - 112
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidCobalt1
+    Mode: Survival
+    Name: Cobalt Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 7989.24805
+    - -1925.93591
+    - 6548.34766
+    Rot:
+    - 116
+    - 290
+    - 93
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidAluminium3
+    Mode: Survival
+    Name: Aluminium Asteroid
+    Faction: Zirax
+    Properties: &o20
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 9283.44727
+    - -1496.0896
+    - 6047.31738
+    Rot:
+    - 160
+    - 350
+    - 267
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidSilicon2
+    Mode: Survival
+    Name: Silicon Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 7221.66895
+    - -1357.9917
+    - 7901.32959
+    Rot:
+    - 263
+    - 213
+    - 254
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidCobCop1
+    Mode: Survival
+    Name: Cobalt-Copper Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 9466.69238
+    - -2488.0835
+    - 6700.66504
+    Rot:
+    - 72
+    - 345
+    - 161
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidNeodymium2
+    Mode: Survival
+    Name: Neodymium Asteroid
+    Faction: Zirax
+    Properties: *o20
+    Pos:
+    - 7982.94189
+    - -3110.89868
+    - 7796.50684
+    Rot:
+    - 94
+    - 43
+    - 210
+  - Type: Eden_AsteroidFieldL_BlackThick
+    Prefab: Eden_AsteroidFieldL_BlackThick
+    Mode: Survival
+    Name: Asteroid Field
+    InitPower: true
+    Faction: Zirax
+    Pos:
+    - 19647
+    - 2579
+    - 7007
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT1
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 19562.5918
+    - 2712.20776
+    - 6735.47314
+    Rot:
+    - 197
+    - 107
+    - 149
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT3
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 19362.3535
+    - 2679.87817
+    - 6746.22998
+    Rot:
+    - 294
+    - 327
+    - 245
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 19263.2832
+    - 3198.57764
+    - 7264.71045
+    Rot:
+    - 91
+    - 93
+    - 81
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT3
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 19917.3184
+    - 2914.67993
+    - 6881.11328
+    Rot:
+    - 230
+    - 266
+    - 245
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidSilicon3
+    Mode: Survival
+    Name: Silicon Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 18286.2227
+    - 1987.9541
+    - 6561.63379
+    Rot:
+    - 339
+    - 311
+    - 313
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidCopper1
+    Mode: Survival
+    Name: Copper Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 20081.4727
+    - 2818.09204
+    - 7121.67041
+    Rot:
+    - 278
+    - 120
+    - 1
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidCopper2
+    Mode: Survival
+    Name: Copper Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 20890.5469
+    - 1887.99365
+    - 5846.39697
+    Rot:
+    - 111
+    - 0
+    - 225
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidTitan2
+    Mode: Survival
+    Name: Titan Asteroid
+    Faction: Zirax
+    Properties: *o20
+    Pos:
+    - 19345.082
+    - 3170.97119
+    - 8009.80811
+    Rot:
+    - 123
+    - 338
+    - 16
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidCopper1
+    Mode: Survival
+    Name: Copper Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 19874.8594
+    - 2489.54492
+    - 7269.60059
+    Rot:
+    - 237
+    - 21
+    - 127
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIron3
+    Mode: Survival
+    Name: Iron Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 19021.0039
+    - 2586.28223
+    - 8596.13184
+    Rot:
+    - 104
+    - 122
+    - 17
+  - Type: Eden_AsteroidFieldL_BlackThick
+    Prefab: Eden_AsteroidFieldL_BlackThick
+    Mode: Survival
+    Name: Asteroid Field
+    InitPower: true
+    Faction: Zirax
+    Pos:
+    - 1331
+    - -24
+    - -12264
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 1802.72498
+    - 206.171524
+    - -12764.1221
+    Rot:
+    - 357
+    - 303
+    - 330
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT1
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 2483.03809
+    - 400.933899
+    - -11161.8477
+    Rot:
+    - 55
+    - 32
+    - 166
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 674.096008
+    - 120.948029
+    - -12617.6484
+    Rot:
+    - 308
+    - 155
+    - 82
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 2146.68726
+    - 807.007813
+    - -12300.1289
+    Rot:
+    - 218
+    - 224
+    - 291
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT2
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 1983.61011
+    - 127.227692
+    - -11517.5156
+    Rot:
+    - 180
+    - 289
+    - 276
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: R2BAO_ZiraxDefenseT3
+    Mode: Survival
+    Name: Defense Satellite
+    InitPower: true
+    Faction: Zirax
+    Properties: *o18
+    Pos:
+    - 740.174866
+    - 280.831055
+    - -14133.2939
+    Rot:
+    - 59
+    - 236
+    - 342
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidSilicon2
+    Mode: Survival
+    Name: Silicon Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 685.552429
+    - -618.075012
+    - -11175.4795
+    Rot:
+    - 347
+    - 155
+    - 219
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIron3
+    Mode: Survival
+    Name: Iron Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 2208.80103
+    - -1434.21497
+    - -13365.2754
+    Rot:
+    - 84
+    - 18
+    - 279
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidMagnesium3
+    Mode: Survival
+    Name: Magnesium Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 1327.02136
+    - -59.0342979
+    - -10303.3174
+    Rot:
+    - 179
+    - 88
+    - 43
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidSilicon1
+    Mode: Survival
+    Name: Silicon Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 1172.24292
+    - 68.5353317
+    - -13874.5508
+    Rot:
+    - 222
+    - 73
+    - 193
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidAluminium1
+    Mode: Survival
+    Name: Aluminium Asteroid
+    Faction: Zirax
+    Properties: *o20
+    Pos:
+    - 767.840088
+    - -532.677246
+    - -12964.8477
+    Rot:
+    - 211
+    - 256
+    - 277
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIron3
+    Mode: Survival
+    Name: Iron Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 1875.00366
+    - 1008.56274
+    - -13769.6221
+    Rot:
+    - 324
+    - 192
+    - 149
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidIron1
+    Mode: Survival
+    Name: Iron Asteroid
+    Faction: Zirax
+    Properties: *o19
+    Pos:
+    - 614.42334
+    - -496.042847
+    - -12865.6621
+    Rot:
+    - 179
+    - 238
+    - 68
+  - Type: SV_Player
+    Prefab: SVJ_WreckedEagle
+    Mode: Survival
+    Name: Wrecked Fighter
+    InitPower: true
+    Faction: None
+    FactionTerritory: &o21
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties: &o22
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -9532
+    - 2450
+    - -4235
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: SV_Player
+    Prefab: SV_Destroyed1
+    Mode: Survival
+    Name: Small Shipwreck
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o21
+    Properties: *o22
+    Pos:
+    - 3305
+    - -373
+    - 778
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: CV_Player
+    Prefab: CVJ_OsanWreck
+    Mode: Survival
+    Name: Wreck
+    InitPower: true
+    Faction: None
+    FactionTerritory: &o23
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties: &o24
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -8106
+    - 4652
+    - -6565
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: CV_Player
+    Prefab: CVJ_WarlordHunter
+    Mode: Survival
+    Name: Hunter
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o23
+    Properties: *o24
+    Pos:
+    - -3547
+    - -177
+    - 9808
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_09
+    Mode: Survival
+    Name: Severed Antenna Array
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o25
+    - Rados
+    - Eden_PolarisTerritory
+    - Eden_TraderTerritory
+    - Farr
+    - Eden_ColonistsTerritory
+    Properties: &o26
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -4035
+    - -230
+    - -3305
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_04
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o25
+    Properties: *o26
+    Pos:
+    - 10382
+    - -812
+    - -994
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_04
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o25
+    Properties: *o26
+    Pos:
+    - -18294
+    - -2446
+    - 10024
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_49
+    Mode: Survival
+    Name: Jettisoned Cargo Pod
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o25
+    Properties: *o26
+    Pos:
+    - -4119
+    - 836
+    - 2291
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_05
+    Mode: Survival
+    Name: Chemical Tanks
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o27
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties: &o28
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 656
+    - -2739
+    - -5174
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_29
+    Mode: Survival
+    Name: Wrecked Cargo Arm
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o27
+    Properties: *o28
+    Pos:
+    - 4609
+    - -1006
+    - -20345
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_16
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o27
+    Properties: *o28
+    Pos:
+    - 3895
+    - 2900
+    - -3468
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_18
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o27
+    Properties: *o28
+    Pos:
+    - 817
+    - 821
+    - 3086
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_48
+    Mode: Survival
+    Name: Destroyed Satellite
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o27
+    Properties: *o28
+    Pos:
+    - -3422
+    - -2337
+    - -327
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_25
+    Mode: Survival
+    Name: Promethium Tank
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o27
+    Properties: *o28
+    Pos:
+    - 2360
+    - 37
+    - 4650
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_36
+    Mode: Survival
+    Name: Abandoned Oxygen Tanks
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o27
+    Properties: *o28
+    Pos:
+    - -4591
+    - -280
+    - -156
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_49
+    Mode: Survival
+    Name: Jettisoned Cargo Pod
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o29
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties: &o30
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -14565
+    - -1246
+    - 14933
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_42
+    Mode: Survival
+    Name: Industrial Wreck
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o31
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties: &o32
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -14549.6738
+    - -1237.58777
+    - 14866.252
+    Rot:
+    - 323
+    - 140
+    - 134
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_DebrisT1_04
+    Mode: Survival
+    Name: Debris
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o33
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties: &o34
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -14546.2402
+    - -1251.12488
+    - 14966.8057
+    Rot:
+    - 150
+    - 266
+    - 238
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_27
+    Mode: Survival
+    Name: Toxic Waste Tank
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o29
+    Properties: *o30
+    Pos:
+    - 6651
+    - -536
+    - -8034
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_11
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o31
+    Properties: *o32
+    Pos:
+    - 6610.81201
+    - -547.49115
+    - -8029.8916
+    Rot:
+    - 297
+    - 350
+    - 171
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_DebrisT1_03
+    Mode: Survival
+    Name: Debris
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o33
+    Properties: *o34
+    Pos:
+    - 6699.95361
+    - -512.579346
+    - -7986.68164
+    Rot:
+    - 99
+    - 22
+    - 237
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_12
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o29
+    Properties: *o30
+    Pos:
+    - -14087
+    - 2303
+    - 15385
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_25
+    Mode: Survival
+    Name: Promethium Tank
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o31
+    Properties: *o32
+    Pos:
+    - -14040.4404
+    - 2275.76074
+    - 15417.5469
+    Rot:
+    - 224
+    - 5
+    - 135
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_48
+    Mode: Survival
+    Name: Destroyed Satellite
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o31
+    Properties: *o32
+    Pos:
+    - -14079.707
+    - 2333.55225
+    - 15350.0371
+    Rot:
+    - 212
+    - 230
+    - 352
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_18
+    Mode: Survival
+    Name: Torn Thruster Array
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o35
+    - Rados
+    - Eden_PolarisTerritory
+    - Eden_TraderTerritory
+    - Farr
+    - Eden_ColonistsTerritory
+    Properties: &o36
+    - Key: MapDistance
+      Value: 9000
+    - Key: HudDistance
+      Value: 9000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - 1364
+    - -3354
+    - -5113
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_24
+    Mode: Survival
+    Name: Wrecked Orbital Farm
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o35
+    Properties: *o36
+    Pos:
+    - 589
+    - -2685
+    - 10413
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_21
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory:
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties:
+    - Key: MapDistance
+      Value: 9000
+    - Key: HudDistance
+      Value: 9000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - -18815
+    - 1752
+    - -9010
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_03
+    Mode: Survival
+    Name: Station Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory:
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties:
+    - Key: MapDistance
+      Value: 9000
+    - Key: HudDistance
+      Value: 9000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - 3866
+    - 488
+    - -20499
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_34
+    Mode: Survival
+    Name: Emergency Beacon
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o31
+    Properties: *o32
+    Pos:
+    - 3818.85571
+    - 411.192413
+    - -20468.9492
+    Rot:
+    - 172
+    - 230
+    - 335
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_13
+    Mode: Survival
+    Name: Wrecked Cargo Vessel
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory:
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties:
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - 3905.92261
+    - 550.51123
+    - -20453.5293
+    Rot:
+    - 203
+    - 7
+    - 301
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_18
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o31
+    Properties: *o32
+    Pos:
+    - 3922.93188
+    - 546.212402
+    - -20568.4199
+    Rot:
+    - 157
+    - 341
+    - 180
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_Audio01
+    Mode: Survival
+    Name: Ambient Audio
+    InitPower: true
+    Faction: None
+    FactionTerritory:
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 3944.95581
+    - 576.896912
+    - -20540.7051
+    Rot:
+    - 170
+    - 18
+    - 305
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_DebrisT1_04
+    Mode: Survival
+    Name: Debris
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o33
+    Properties: *o34
+    Pos:
+    - 3911.07104
+    - 517.196411
+    - -20389.4551
+    Rot:
+    - 110
+    - 239
+    - 308
+    SpaceDefenseOverrideDefaults: true
+  - Type: CV_Player
+    Prefab: CVJ_Soul-Crusher
+    Mode: Survival
+    Name: Soul Crusher Space Wreck
+    InitPower: true
+    Faction: None
+    FactionTerritory: &o49
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties: &o50
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - 3876.45361
+    - 403.035004
+    - -20403.8379
+    Rot:
+    - 196
+    - 51
+    - 141
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_GasRed4
+    Mode: Survival
+    Name: Gas Cloud
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o47
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties: &o48
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 3913.08325
+    - 557.36908
+    - -20493.7949
+    Rot:
+    - 170
+    - 137
+    - 125
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_46
+    Mode: Survival
+    Name: Abandoned Pallet
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o31
+    Properties: *o32
+    Pos:
+    - 3792.73901
+    - 461.759583
+    - -20540.0879
+    Rot:
+    - 198
+    - 109
+    - 181
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_21
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o41
+    - Wastelanders
+    Properties: &o42
+    - Key: MapDistance
+      Value: 9000
+    - Key: HudDistance
+      Value: 9000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - -5332
+    - 2323
+    - 2112
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_35
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o39
+    - Wastelanders
+    Properties: &o40
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -5265.51953
+    - 2355.96216
+    - 2034.91016
+    Rot:
+    - 331
+    - 88
+    - 285
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_25
+    Mode: Survival
+    Name: Wrecked PentaCorp Lab
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o37
+    - Wastelanders
+    Properties: &o38
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - -5298.104
+    - 2430.86304
+    - 2097.41895
+    Rot:
+    - 79
+    - 301
+    - 32
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_DebrisT1_03
+    Mode: Survival
+    Name: Debris
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o43
+    - Wastelanders
+    Properties: &o44
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -5374.5415
+    - 2273.58081
+    - 2057.4751
+    Rot:
+    - 149
+    - 291
+    - 208
+    SpaceDefenseOverrideDefaults: true
+  - Type: CV_Player
+    Prefab: CVJ_AZZBergbauMKII
+    Mode: Survival
+    Name: AZZ - Miner MK II
+    InitPower: true
+    Faction: None
+    FactionTerritory: &o45
+    - Wastelanders
+    Properties: &o46
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -5364.69043
+    - 2233.91357
+    - 2156.94385
+    Rot:
+    - 351
+    - 348
+    - 2
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_GasBrown6
+    Mode: Survival
+    Name: ''
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: &o53
+    - Wastelanders
+    Properties: &o54
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -5334.3584
+    - 2241.7041
+    - 2101.53931
+    Rot:
+    - 190
+    - 354
+    - 41
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_18
+    Mode: Survival
+    Name: Torn Thruster Array
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o37
+    Properties: *o38
+    Pos:
+    - -5384.74951
+    - 2427.8501
+    - 2176.65234
+    Rot:
+    - 72
+    - 214
+    - 114
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_21
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o39
+    Properties: *o40
+    Pos:
+    - -5278.55811
+    - 2342.1582
+    - 2055.63574
+    Rot:
+    - 333
+    - 127
+    - 282
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_11
+    Mode: Survival
+    Name: Wrecked Smeltery
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o41
+    Properties: *o42
+    Pos:
+    - -6684
+    - 2000
+    - 1741
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_32
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o39
+    Properties: *o40
+    Pos:
+    - -6630.77686
+    - 1966.65271
+    - 1826.38892
+    Rot:
+    - 80
+    - 293
+    - 218
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_42
+    Mode: Survival
+    Name: Industrial Wreck
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o39
+    Properties: *o40
+    Pos:
+    - -6625.21436
+    - 1894.32446
+    - 1685.62903
+    Rot:
+    - 231
+    - 170
+    - 229
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_20
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o39
+    Properties: *o40
+    Pos:
+    - -6735.04395
+    - 1877.98633
+    - 1719.47913
+    Rot:
+    - 206
+    - 47
+    - 101
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_Audio07
+    Mode: Survival
+    Name: Ambient Audio
+    InitPower: true
+    Faction: None
+    FactionTerritory: &o51
+    - Wastelanders
+    Properties: &o52
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -6719.60254
+    - 1948.17664
+    - 1622.6665
+    Rot:
+    - 59
+    - 287
+    - 311
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_DebrisT1_04
+    Mode: Survival
+    Name: Debris
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o43
+    Properties: *o44
+    Pos:
+    - -6780.47852
+    - 2007.30823
+    - 1700.21423
+    Rot:
+    - 85
+    - 310
+    - 176
+    SpaceDefenseOverrideDefaults: true
+  - Type: CV_Player
+    Prefab: CVJ_WarlordHunter
+    Mode: Survival
+    Name: Hunter
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o45
+    Properties: *o46
+    Pos:
+    - -6774.13965
+    - 1953.71436
+    - 1706.62769
+    Rot:
+    - 24
+    - 199
+    - 79
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT3_01
+    Mode: Survival
+    Name: Destroyed Alloy Smeltery
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory:
+    - Pirates
+    - Warlord
+    - Wastelanders
+    Properties:
+    - Key: MapDistance
+      Value: 9000
+    - Key: HudDistance
+      Value: 9000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - -9260
+    - -2382
+    - 4799
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_08
+    Mode: Survival
+    Name: Severed Antenna Array
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o31
+    Properties: *o32
+    Pos:
+    - -9233.3584
+    - -2260.28369
+    - 4938.44287
+    Rot:
+    - 180
+    - 242
+    - 117
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT1_04
+    Mode: Survival
+    Name: Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o31
+    Properties: *o32
+    Pos:
+    - -9110.9668
+    - -2358.17432
+    - 4700.91113
+    Rot:
+    - 181
+    - 57
+    - 78
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_GasBrown4
+    Mode: Survival
+    Name: ''
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o47
+    Properties: *o48
+    Pos:
+    - -9335.39844
+    - -2189.88257
+    - 4719.9624
+    Rot:
+    - 129
+    - 293
+    - 254
+    SpaceDefenseOverrideDefaults: true
+  - Type: CV_Player
+    Prefab: CVJ_Turtle
+    Mode: Survival
+    Name: Wreck
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o49
+    Properties: *o50
+    Pos:
+    - -9290.57617
+    - -2381.6084
+    - 4934.59473
+    Rot:
+    - 299
+    - 284
+    - 303
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT3_11
+    Mode: Survival
+    Name: Station Wreck
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory:
+    - Wastelanders
+    Properties:
+    - Key: MapDistance
+      Value: 9000
+    - Key: HudDistance
+      Value: 9000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - 20794
+    - 3403
+    - 1652
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_Audio06
+    Mode: Survival
+    Name: Ambient Audio
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o51
+    Properties: *o52
+    Pos:
+    - 20921.2578
+    - 3474.20776
+    - 1687.13879
+    Rot:
+    - 67
+    - 63
+    - 96
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_04
+    Mode: Survival
+    Name: Large Wreckage
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o37
+    Properties: *o38
+    Pos:
+    - 20700.123
+    - 3507.07227
+    - 1722.7467
+    Rot:
+    - 153
+    - 235
+    - 107
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_DebrisT2_01
+    Mode: Survival
+    Name: Debris Field
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory:
+    - Wastelanders
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 20818.3418
+    - 3289.70337
+    - 1553.63672
+    Rot:
+    - 115
+    - 328
+    - 47
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_23
+    Mode: Survival
+    Name: Wrecked Gas Harvester
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o37
+    Properties: *o38
+    Pos:
+    - 20906.1738
+    - 3294.89746
+    - 1724.90198
+    Rot:
+    - 167
+    - 247
+    - 289
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_GasRed2
+    Mode: Survival
+    Name: Gas Cloud
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o53
+    Properties: *o54
+    Pos:
+    - 20728.748
+    - 3282.36011
+    - 1636.75854
+    Rot:
+    - 184
+    - 134
+    - 319
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAOJ_JunkT2_10
+    Mode: Survival
+    Name: Wrecked Smeltery
+    InitPower: true
+    Faction: Eden_Wreck
+    FactionTerritory: *o37
+    Properties: *o38
+    Pos:
+    - 20720.8789
+    - 3303.39063
+    - 1755.21033
+    Rot:
+    - 322
+    - 278
+    - 144
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT3_2
+    Mode: Survival
+    Name: Rich Protonium Asteroids
+    InitPower: true
+    Faction: Prey
+    FactionTerritory: &o55
+    - Rados
+    - Kriel
+    Properties: &o56
+    - Key: RegenAfter
+      Value: 4320
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - 1272
+    - 932
+    - 12841
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT3_3
+    Mode: Survival
+    Name: Rich Protonium Asteroids
+    InitPower: true
+    Faction: Prey
+    FactionTerritory: *o55
+    Properties: *o56
+    Pos:
+    - -4066
+    - 136
+    - 11243
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT3_4
+    Mode: Survival
+    Name: Rich Protonium Asteroids
+    InitPower: true
+    Faction: Prey
+    FactionTerritory: *o55
+    Properties: *o56
+    Pos:
+    - 2897
+    - 226
+    - 7981
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT4_1
+    Mode: Survival
+    Name: Rich Dronite Asteroids
+    InitPower: true
+    Faction: Prey
+    FactionTerritory: &o57
+    - Eden_DroneHome
+    Properties: &o58
+    - Key: RegenAfter
+      Value: 4320
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - 8930
+    - 1381
+    - 7775
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT4_1
+    Mode: Survival
+    Name: Rich Dronite Asteroids
+    InitPower: true
+    Faction: Prey
+    FactionTerritory: *o57
+    Properties: *o58
+    Pos:
+    - -8445
+    - 488
+    - 5118
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT4_3
+    Mode: Survival
+    Name: Rich Dronite Asteroids
+    InitPower: true
+    Faction: Prey
+    FactionTerritory: *o57
+    Properties: *o58
+    Pos:
+    - -3335
+    - -503
+    - 13426
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT4_2
+    Mode: Survival
+    Name: Rich Dronite Asteroids
+    InitPower: true
+    Faction: Prey
+    FactionTerritory: *o57
+    Properties: *o58
+    Pos:
+    - -18579
+    - 267
+    - -9487
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT5_3
+    Mode: Survival
+    Name: Rich Legacite Asteroids
+    InitPower: true
+    Faction: Prey
+    FactionTerritory: &o59
+    - TheLegacy
+    - Eden_Progenitor
+    Properties: &o60
+    - Key: RegenAfter
+      Value: 4320
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - -5483
+    - -527
+    - 13472
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT5_3
+    Mode: Survival
+    Name: Rich Legacite Asteroids
+    InitPower: true
+    Faction: Prey
+    FactionTerritory: *o59
+    Properties: *o60
+    Pos:
+    - -10979
+    - 1900
+    - 4429
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: AsteroidVoxel01Pentaxid
+    Prefab: Eden_Asteroid_PentT1_3
+    Mode: Survival
+    Name: Pentaxid Asteroid
+    Faction: None
+    Properties: &o61
+    - Key: MapDistance
+      Value: 6500
+    - Key: HudDistance
+      Value: 6500
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -10727
+    - -1733
+    - 8735
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Pentaxid
+    Prefab: Eden_Asteroid_PentT1_4
+    Mode: Survival
+    Name: Pentaxid Asteroid
+    Faction: None
+    Properties: *o61
+    Pos:
+    - -6174
+    - -1599
+    - 5627
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Pentaxid
+    Prefab: Eden_Asteroid_PentT1_5
+    Mode: Survival
+    Name: Pentaxid Asteroid
+    Faction: None
+    Properties: *o61
+    Pos:
+    - 10652
+    - -779
+    - -34
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Pentaxid
+    Prefab: Eden_Asteroid_PentT1_5
+    Mode: Survival
+    Name: Pentaxid Asteroid
+    Faction: None
+    Properties: *o61
+    Pos:
+    - 145
+    - -1133
+    - -7122
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Pentaxid
+    Prefab: Eden_Asteroid_PentT1_1
+    Mode: Survival
+    Name: Pentaxid Asteroid
+    Faction: None
+    Properties: *o61
+    Pos:
+    - -8164
+    - 365
+    - 11391
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Pentaxid
+    Prefab: Eden_Asteroid_PentT1_5
+    Mode: Survival
+    Name: Pentaxid Asteroid
+    Faction: None
+    Properties: *o61
+    Pos:
+    - 20856
+    - -1334
+    - 361
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: AsteroidVoxel02Copper
+    Mode: Survival
+    Name: Claimed Copper Asteroid
+    Faction: Main
+    FactionTerritory: &o62
+    - Eden_PolarisTerritory
+    - Trader
+    - Eden_PiratesTerritory
+    Properties: &o63
+    - Key: MapDistance
+      Value: 6000
+    - Key: HudDistance
+      Value: 6000
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 8124
+    - -394
+    - 10375
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: AsteroidVoxel03Copper
+    Mode: Survival
+    Name: Claimed Copper Asteroid
+    Faction: Main
+    FactionTerritory: *o62
+    Properties: *o63
+    Pos:
+    - 12266
+    - -1350
+    - -16873
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: AsteroidVoxel01Zascosium
+    Mode: Survival
+    Name: Claimed Zascosium Asteroid
+    Faction: Main
+    FactionTerritory: &o64
+    - Rados
+    - Trader
+    - Tesch
+    - TheLegacy
+    - Kriel
+    Properties: &o65
+    - Key: MapDistance
+      Value: 6000
+    - Key: HudDistance
+      Value: 6000
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -9975
+    - -661
+    - 4041
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: AsteroidVoxel01Zascosium
+    Mode: Survival
+    Name: Claimed Zascosium Asteroid
+    Faction: Main
+    FactionTerritory: *o64
+    Properties: *o65
+    Pos:
+    - -447
+    - 1811
+    - 11774
+    Rot:
+    - 0
+    - 0
+    - 0
+DroneBaseSetup:
+  Fixed:
+  - Pos:
+    - 4845.12012
+    - -642
+    - -5497.67139
+    DroneOnDuty:
+    - Name: DroneSpaceZiraxRocket
+      Faction: Zirax
+      Pos:
+      - -5026.15527
+      - 937
+      - -2028.34082
+      Radius: 9684
+      Properties: &o66
+      - Key: AIManMaxPursuitRange
+        Value: 5000
+    - Name: DroneSpaceZiraxLaser
+      Faction: Zirax
+      Pos:
+      - 7252.69873
+      - -1702
+      - -775.112427
+      Radius: 5492
+      Properties: *o66
+    - Name: DroneSpaceZiraxLaser
+      Faction: Zirax
+      Pos:
+      - -5442.53125
+      - -171
+      - -2616.9397
+      Radius: 8997
+      Properties: *o66
+    - Name: DroneSpaceZiraxRocket
+      Faction: Zirax
+      Pos:
+      - -1636.45728
+      - 1101
+      - 4202.63086
+      Radius: 5223
+      Properties: *o66
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Zirax
+      Pos:
+      - -6993.01465
+      - 2057
+      - -3054.48975
+      Radius: 9493
+      Properties: *o66
+    - Name: DroneSpaceZiraxRocket
+      Faction: Zirax
+      Pos:
+      - 3466.53979
+      - 2378
+      - -6830.71729
+      Radius: 2686
+      Properties: *o66
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Zirax
+      Pos:
+      - 41.915123
+      - 1668
+      - -7234.87842
+      Radius: 9530
+      Properties: *o66
+    - Name: DroneSpaceZiraxRocket
+      Faction: Zirax
+      Pos:
+      - 3923.99243
+      - -843
+      - -2313.07349
+      Radius: 2042
+      Properties: *o66
+    - Name: DroneSpaceZiraxRocket
+      Faction: Zirax
+      Pos:
+      - -6735.0791
+      - 1463
+      - -3876.48608
+      Radius: 9383
+      Properties: &o67
+      - Key: AIManPatrolFactions
+        Value: Zirax, Rados, Ghyst, Epsilon, Xenu
+      - Key: AIManMaxPursuitRange
+        Value: 5000
+    - Name: DroneSpaceZiraxLaser
+      Faction: Zirax
+      Pos:
+      - 5476.64746
+      - -492
+      - -2984.37622
+      Radius: 6308
+      Properties: *o67
+    - Name: DroneSpaceZiraxRocket
+      Faction: Zirax
+      Pos:
+      - 5900.36279
+      - -531
+      - 5298.17188
+      Radius: 9116
+      Properties: *o67
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Zirax
+      Pos:
+      - -5702.23291
+      - -1945
+      - 4404.15283
+      Radius: 3439
+      Properties: *o67
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Zirax
+      Pos:
+      - 5058.88184
+      - -696
+      - 34.5558815
+      Radius: 1387
+      Properties: *o67
+    - Name: DroneSpaceZiraxRocket
+      Faction: Xenu
+      Pos:
+      - -6545.84131
+      - -1629
+      - -889.495361
+      Radius: 1939
+      Properties: &o68
+      - Key: AIManMaxPursuitRange
+        Value: 7500
+    - Name: DroneSpaceZiraxRocket
+      Faction: Xenu
+      Pos:
+      - 3380.55347
+      - -1557
+      - -3690.78345
+      Radius: 8485
+      Properties: *o68
+    - Name: DroneSpaceZiraxRocket
+      Faction: Xenu
+      Pos:
+      - 3293.26758
+      - -249
+      - 4587.26514
+      Radius: 1348
+      Properties: *o68
+    - Name: DroneSpaceZiraxRocket
+      Faction: Xenu
+      Pos:
+      - -3351.0166
+      - -1934
+      - 4698.41797
+      Radius: 1225
+      Properties: *o68
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Xenu
+      Pos:
+      - -2793.96851
+      - -1165
+      - 3885.81226
+      Radius: 9960
+      Properties: *o68
+    - Name: DroneSpaceZiraxRocket
+      Faction: Xenu
+      Pos:
+      - 277.60788
+      - -953
+      - -4558.55469
+      Radius: 7477
+      Properties: *o68
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Xenu
+      Pos:
+      - 4536.37598
+      - -2261
+      - -3469.41089
+      Radius: 4563
+      Properties: *o68
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Xenu
+      Pos:
+      - -7637
+      - 1932
+      - 0.668738425
+      Radius: 9049
+      Properties: *o68
+    - Name: DroneSpaceZiraxLaser
+      Faction: Xenu
+      Pos:
+      - -353.349457
+      - 198
+      - -4986.49658
+      Radius: 7518
+      Properties: *o68
+    - Name: DroneSpaceZiraxRocket
+      Faction: Xenu
+      Pos:
+      - -1467.8573
+      - -410
+      - -5563.62402
+      Radius: 2118
+      Properties: *o68
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Xenu
+      Pos:
+      - -3481.45044
+      - 1967
+      - -4238.48193
+      Radius: 5258
+      Properties: &o69
+      - Key: AIManPatrolFactions
+        Value: Zirax, Rados, Ghyst, Epsilon, Xenu
+      - Key: AIManMaxPursuitRange
+        Value: 7500
+    - Name: DroneSpaceZiraxRocket
+      Faction: Xenu
+      Pos:
+      - -4601.96533
+      - -2235
+      - 1844.90759
+      Radius: 1811
+      Properties: *o69
+    - Name: DroneSpaceZiraxLaser
+      Faction: Xenu
+      Pos:
+      - -6262.54199
+      - 864
+      - -3479.00342
+      Radius: 907
+      Properties: *o69
+    - Name: DroneSpaceZiraxPlasma
+      Faction: Xenu
+      Pos:
+      - 6298.78564
+      - -1648
+      - -1063.88379
+      Radius: 3123
+      Properties: *o69
+    - Name: DroneSpaceZiraxLaser
+      Faction: Xenu
+      Pos:
+      - 4135.78613
+      - 910
+      - -3484.49976
+      Radius: 3692
+      Properties: *o69
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 4845.80615
+      - -290
+      - -541.796021
+      Radius: 2993
+      Properties: &o70
+      - Key: AIManMaxPursuitRange
+        Value: 10000
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 6628.90039
+      - 392
+      - -673.23877
+      Radius: 8896
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -6299.30518
+      - 4
+      - 3536.2312
+      Radius: 4888
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 4895.24316
+      - 707
+      - -3572.14111
+      Radius: 1264
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 6625.24609
+      - -2411
+      - -2544.3125
+      Radius: 6002
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -2697.42993
+      - 1597
+      - 6910.18066
+      Radius: 4845
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -7530.79443
+      - 1092
+      - -2250.94165
+      Radius: 9591
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 4681.33252
+      - 1898
+      - -1267.92188
+      Radius: 8191
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -5042.17334
+      - -2020
+      - 2206.92163
+      Radius: 8602
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -4793.25098
+      - 803
+      - 4427.23096
+      Radius: 6572
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 2320.86206
+      - 11
+      - 4279.13818
+      Radius: 4464
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 4867.45508
+      - -2314
+      - -157.41684
+      Radius: 6374
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 5716.97412
+      - 1891
+      - 2228.61084
+      Radius: 3202
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -6212.38867
+      - 1456
+      - 1734.56787
+      Radius: 3934
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 78.6071091
+      - 838
+      - -7991.61377
+      Radius: 3095
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 774.976807
+      - -1465
+      - 7862.90088
+      Radius: 5652
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -5092.4082
+      - 618
+      - -5010.40088
+      Radius: 7957
+      Properties: *o70
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -4846.2832
+      - 1494
+      - 4295.5918
+      Radius: 4386
+      Properties: &o71
+      - Key: AIManPatrolFactions
+        Value: Main
+      - Key: AIManMaxPursuitRange
+        Value: 10000
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 686.318909
+      - 1638
+      - 5937.46533
+      Radius: 4727
+      Properties: *o71
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -6110.29346
+      - 1406
+      - 3590.24805
+      Radius: 3496
+      Properties: *o71
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -1123.65796
+      - -20
+      - 5587.12695
+      Radius: 1980
+      Properties: *o71
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - 4940.48486
+      - -580
+      - -2786.24976
+      Radius: 3036
+      Properties: *o71
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -7780.24121
+      - -1564
+      - 1137.80896
+      Radius: 1935
+      Properties: *o71
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -5371.79541
+      - -652
+      - -2028.39294
+      Radius: 1184
+      Properties: *o71
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -7352.70508
+      - 2283
+      - -1887.06287
+      Radius: 6075
+      Properties: *o71
+    - Name: SpaceDroneKrielLaser
+      Faction: Kriel
+      Pos:
+      - -3633.49146
+      - -1868
+      - -5704.02539
+      Radius: 804
+      Properties: *o71
+    - Name: SpaceDronePlasma
+      Faction: Warlord
+      Pos:
+      - -7604.18457
+      - 2084
+      - 111.3377
+      Radius: 9592
+      Properties: &o72
+      - Key: AIManMaxPursuitRange
+        Value: 3000
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      Pos:
+      - 3979.89331
+      - 501
+      - 3279.49658
+      Radius: 4951
+      Properties: *o72
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      Pos:
+      - 4304.93359
+      - 730
+      - 3235.08447
+      Radius: 7992
+      Properties: *o72
+    - Name: SpaceDronePlasma
+      Faction: Warlord
+      Pos:
+      - -2194.33594
+      - -863
+      - -7163.44531
+      Radius: 8472
+      Properties: *o72
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      Pos:
+      - -1807.76477
+      - 1751
+      - -4581.22363
+      Radius: 5237
+      Properties: *o72
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      Pos:
+      - 3833.37939
+      - 297
+      - 5204.66064
+      Radius: 8607
+      Properties: *o72
+    - Name: SpaceDronePlasma
+      Faction: Warlord
+      Pos:
+      - -4178.90186
+      - 441
+      - -5765.88379
+      Radius: 2203
+      Properties: *o72
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      Pos:
+      - 4506.38281
+      - -78
+      - -2370.86011
+      Radius: 6706
+      Properties: *o72
+    - Name: SpaceDronePlasma
+      Faction: Warlord
+      Pos:
+      - -3645.53418
+      - 311
+      - -5066.81787
+      Radius: 8658
+      Properties: *o72
+    - Name: SpaceDroneLaser
+      Faction: Warlord
+      Pos:
+      - 1946.71997
+      - -80
+      - -4230.59473
+      Radius: 9494
+      Properties: *o72
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 2475.23389
+      - -1621
+      - 4465.92139
+      Radius: 3679
+      Properties: &o73
+      - Key: AIManMaxPursuitRange
+        Value: 20000
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -5470.46729
+      - -2265
+      - -2862.21387
+      Radius: 5807
+      Properties: *o73
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 6820.63232
+      - -976
+      - -1822.79407
+      Radius: 7168
+      Properties: *o73
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -5617.48096
+      - -2160
+      - -5667.83057
+      Radius: 5089
+      Properties: *o73
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 2440.98608
+      - 239
+      - 4623.15576
+      Radius: 8988
+      Properties: *o73
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -4330.74316
+      - 844
+      - 1640.37292
+      Radius: 8594
+      Properties: *o73
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -4965.05078
+      - -177
+      - 3363.37256
+      Radius: 1202
+      Properties: *o73
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 2606.29321
+      - 1132
+      - 4218.87598
+      Radius: 9560
+      Properties: *o73
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 5173.26807
+      - 2108
+      - -5810.82568
+      Radius: 4271
+      Properties: *o73
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -2337.44556
+      - -884
+      - -5821.24365
+      Radius: 1143
+      Properties: *o73
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 5249.3623
+      - -2463
+      - 1472.58215
+      Radius: 8734
+      Properties: &o74
+      - Key: AIManPatrolFactions
+        Value: TheLegacy, Eden_Wreck
+      - Key: AIManMaxPursuitRange
+        Value: 20000
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 1282.83862
+      - 2105
+      - -5061.97705
+      Radius: 1341
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -5164.93506
+      - -2418
+      - 4344.24219
+      Radius: 5842
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -4225.11816
+      - 1311
+      - -4578.34912
+      Radius: 8167
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 4681.30518
+      - 1214
+      - 2868.00977
+      Radius: 8681
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 1149.34448
+      - -579
+      - -6539.771
+      Radius: 4840
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 2236.4126
+      - -1590
+      - -5501.83398
+      Radius: 3611
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 5050.58545
+      - -2275
+      - -4825.12305
+      Radius: 4822
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -257.983521
+      - 157
+      - 5758.22412
+      Radius: 9359
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -288.318787
+      - 461
+      - 5981.05469
+      Radius: 1384
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - 2390.49634
+      - 278
+      - -3813.72925
+      Radius: 7978
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -5716.23926
+      - 1265
+      - -5389.00195
+      Radius: 3133
+      Properties: *o74
+    - Name: SpaceDroneLegacyLaser
+      Faction: TheLegacy
+      Pos:
+      - -3673.45386
+      - 1072
+      - 2740.36963
+      Radius: 5329
+      Properties: *o74
+    SpaceVessel:
+    - Name: R2OPVZiraxT0
+      Faction: Zirax
+      FixedMaxSpeed: 88
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -7110.50391
+        - 1616.49146
+        - -10526.7363
+        Radius: 3360
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 3
+        Extra: 0
+      Properties: &o75
+      - Key: AIManMaxPursuitRange
+        Value: 7500
+    - Name: R2OPVZiraxT0
+      Faction: Zirax
+      FixedMaxSpeed: 94
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -1419.55896
+        - 3118.05127
+        - 3927.39868
+        Radius: 5804
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 2
+        Extra: 0
+      Properties: *o75
+    - Name: R2OPVZiraxT1
+      Faction: Zirax
+      FixedMaxSpeed: 71
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 6451.15381
+        - -7866.24658
+        - 6933.82813
+        Radius: 7348
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 3
+        Extra: 0
+      Properties:
+      - Key: AIManMaxPursuitRange
+        Value: 7500
+    - Name: R2OPVZiraxT0
+      Faction: Xenu
+      FixedMaxSpeed: 95
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 3026.04858
+        - -4034.0813
+        - -3346.59766
+        Radius: 2783
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 3
+        Extra: 0
+      Properties:
+      - Key: AIManMaxPursuitRange
+        Value: 7500
+    - Name: R2OPVZiraxT1
+      Faction: Xenu
+      FixedMaxSpeed: 66
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -706.623291
+        - 3837.88745
+        - 1792.00256
+        Radius: 5346
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 2
+        Extra: 0
+      Properties:
+      - Key: AIManMaxPursuitRange
+        Value: 7500
+    - Name: R2OPVZiraxT2
+      Faction: Xenu
+      FixedMaxSpeed: 51
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 3387.36743
+        - 2001.18823
+        - 5668.6709
+        Radius: 6439
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 2
+        Extra: 0
+      Properties: &o76
+      - Key: AIManMaxPursuitRange
+        Value: 7500
+    - Name: R2OPVZiraxT2
+      Faction: Xenu
+      FixedMaxSpeed: 61
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -5769.71094
+        - 270.231018
+        - 441.352081
+        Radius: 7160
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 2
+        Extra: 0
+      Properties: *o76
+    - Name: OPVFarrRG
+      Faction: Farr
+      FixedMaxSpeed: 74
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 2928.09302
+        - -1842.47961
+        - -6614.21094
+        Radius: 6466
+      Stock:
+      - Name: SpaceDronePolarisLaser
+        Amount: 3
+        Extra: 0
+      Properties: &o77
+      - Key: AIManMaxPursuitRange
+        Value: 5000
+    - Name: OPVFarrRG
+      Faction: Farr
+      FixedMaxSpeed: 60
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 11256.4473
+        - -4878.96875
+        - -938.295044
+        Radius: 2301
+      Stock:
+      - Name: SpaceDronePolarisLaser
+        Amount: 3
+        Extra: 0
+      Properties: *o77
+    - Name: OPVFarrRG
+      Faction: Farr
+      FixedMaxSpeed: 54
+      Mission: Freighter
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      Freighter:
+        DelayBetweenRespawn: 3600
+        DelayBeforeSelfDestruction: 3600
+        PathWayPoint:
+        - - -4567
+          - -40
+          - 3083
+        - - -5469
+          - -2621
+          - -572
+        - - -3594
+          - 6753
+          - -3718
+        - - -407
+          - -3912
+          - -5791
+        - - 3893
+          - -5233
+          - -5363
+        - - 6954
+          - 3319
+          - -1736
+        - - 6781
+          - -433
+          - 3304
+        - - 3105
+          - -4646
+          - 6968
+        - - -2043
+          - -1202
+          - 7137
+      Stock:
+      - Name: SpaceDronePolarisLaser
+        Amount: 1
+        Extra: 0
+    - Name: OPVFarrRG
+      Faction: Farr
+      FixedMaxSpeed: 55
+      Mission: Freighter
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      Freighter:
+        DelayBetweenRespawn: 3600
+        DelayBeforeSelfDestruction: 3600
+        PathWayPoint:
+        - - 2744
+          - 3392
+          - 947
+        - - 2733
+          - 6991
+          - -3622
+        - - -2775
+          - 2749
+          - -3970
+        - - -4725
+          - -6742
+          - 1441
+        - - -88
+          - 2819
+          - 4899
+      Stock:
+      - Name: SpaceDronePolarisLaser
+        Amount: 1
+        Extra: 0
+    - Name: RE2_OPVRaiderT1
+      Faction: Warlord
+      FixedMaxSpeed: 65
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -2859.26099
+        - 654.520996
+        - 2602.87793
+        POINameAsPositionRef: &o78
+        - Eden_BA_DummyBandit
+        Radius: 282
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: &o79
+      - Key: Discovery
+        Value: False
+      - Key: AIManPatrolFactions
+        Value: Colonists, Warlord, Pirates, Zirax
+      - Key: AIManMaxPursuitRange
+        Value: 7500
+    - Name: RE2_OPVRaiderT1
+      Faction: Warlord
+      FixedMaxSpeed: 65
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -1419.03284
+        - 2983.82056
+        - 2300.54395
+        POINameAsPositionRef: *o78
+        Radius: 427
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o79
+    - Name: RE2_OPVRaiderT1
+      Faction: Warlord
+      FixedMaxSpeed: 65
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -2181.41382
+        - 4746.97412
+        - 6003.89404
+        POINameAsPositionRef: *o78
+        Radius: 292
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o79
+    - Name: RE2_OPVRaiderT1
+      Faction: Warlord
+      FixedMaxSpeed: 65
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 569.252808
+        - 2588.05151
+        - -3012.53369
+        POINameAsPositionRef: *o78
+        Radius: 390
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o79
+    - Name: RE2_OPVRaiderT1
+      Faction: Warlord
+      FixedMaxSpeed: 65
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - -4186.45752
+        - 4347.84473
+        - 5144.03027
+        POINameAsPositionRef: *o78
+        Radius: 462
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties: *o79
+    - Name: RE2_OPVRaiderT2
+      Faction: Warlord
+      FixedMaxSpeed: 65
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      RangePatrol:
+        Position3D:
+        - 2869.15283
+        - 1697.69189
+        - 2328.3418
+        POINameAsPositionRef:
+        - Eden_BA_DummyBandit
+        Radius: 365
+      Stock:
+      - Name: SpaceDronePlasma
+        Amount: 0
+        Extra: 0
+      Properties:
+      - Key: Discovery
+        Value: False
+      - Key: AIManPatrolFactions
+        Value: Colonists, Warlord, Pirates, Zirax
+      - Key: AIManMaxPursuitRange
+        Value: 7500

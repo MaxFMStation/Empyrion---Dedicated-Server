@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<Root>
+    <Header CurrentModuleId="7" DataMin="0" DataMax="0" DataMedian="0" />
+    <Module Name="Perlin0" TypeId="0" ModuleId="0" Frequency="5" Lacunarity="2" Persistence="1.08" OctaveCount="2" Seed="0" WinPosX="1646" WinPosY="606" />
+    <Module Name="ScaleBias1" TypeId="9" ModuleId="1" Bias="0" Scale="11.46" InputModuleName="Perlin0" InputModuleId="0" WinPosX="1558" WinPosY="687" />
+    <Module Name="Exponent2" TypeId="5" ModuleId="2" Exponent="1.74" InputModuleName="ScaleBias1" InputModuleId="1" ScaleBias0IsSet="2" Scale0="1" Bias0="0" WinPosX="1552" WinPosY="703" />
+    <Module Name="Invert3" TypeId="8" ModuleId="3" InputModuleName="Exponent2" InputModuleId="2" ScaleBias0IsSet="2" Scale0="1" Bias0="0" WinPosX="1554" WinPosY="745" />
+    <Module Name="Clamp4" TypeId="7" ModuleId="4" LowerBound="-38.6" UpperBound="1" InputModuleName="Invert3" InputModuleId="3" ScaleBias0IsSet="2" Scale0="1" Bias0="0" WinPosX="1556" WinPosY="666" />
+    <Module Name="Perlin5" TypeId="0" ModuleId="5" Frequency="5" Lacunarity="2" Persistence="0.5" OctaveCount="2" Seed="10" WinPosX="1646" WinPosY="606" />
+    <Module Name="ScaleBias6" TypeId="9" ModuleId="6" Bias="0" Scale="6.29" InputModuleName="Perlin5" InputModuleId="5" WinPosX="1558" WinPosY="687" />
+    <Module Name="Add7" TypeId="12" ModuleId="7" InputModuleName0="ScaleBias6" InputModuleId0="6" ScaleBias0IsSet="2" Scale0="1" Bias0="0" InputModuleName1="Clamp4" InputModuleId1="4" ScaleBias1IsSet="2" Scale1="1" Bias1="0" WinPosX="1556" WinPosY="601" />
+    <Footer Name="OutputScaleBias" TypeId="20" ModuleId="9" Bias="32" Scale="1" ScalePoint="1" InputModuleName="Add7" InputModuleId="7" />
+</Root>

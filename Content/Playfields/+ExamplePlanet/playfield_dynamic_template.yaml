@@ -1,0 +1,65 @@
+---
+# # ============================================================== 
+PlanetSize: 
+  SizeRange: [2,3,4,5]               # size classes of planet
+  SizeProbs: [0.05,0.40,0.50,0.05]   # probability for the different size classes. Range [0, 1] - SizeProbs must sum up to 1
+PlanetAxis: [-25,25]                 # inclination of the planet axis (positive values = longer days on northern hemisphere, negative values = longer days on southern hemisphere). Range [-45, 45]
+# PlayfieldLevelOverride: [3,4]      # Allows to override the playfield level given in solarsystemconfig.yaml 
+ 
+TemperatureMin: [-3,-1]              # minimal temperature on the planet. Range [-200, 500]              
+TemperatureMax: [35,40]              # maximal temperature on the planet. Range [-200, 500]     
+TemperatureNight: [10,15]            # temperature reduction during night. Range [-200, 200]. Positive values = temperature reduction, Negative values = temperature increase      
+           
+HumidityMin: [0.10, 0.15]            # minimal humidity on the planet. Range [0, 1]                    
+HumidityMax: [0.28, 0.35 ]           # maximal humidity on the planet. Range [0, 1]         
+            
+Radiation: [0, 0]                    # overall radiation level on the planet. Range [0, 20] 
+
+# Important: BaseLevel < SeaLevel < TerrainLevel
+BaseLevel: [0, 0]                    # height of the base terrain. water level and the "normal" terrain will be placed above. Range [0, 400]
+SeaLevel: [35, 40]                   # on random terrain: the average depth of lakes and oceans, on fixed terrain: the y-position of the water plane. Range [0, 400]                            
+TerrainLevel: [130, 140]             # height of the normal terrain without stamps (the higher the bumpier the terrain). Range [0, 400]          
+TerrainHeightMapMax: 490             # max height of the overall terrain: low values will squeeze the terrain. Range [0, 490] 
+LandWaterRatio: [0.20, 0.25]         # ratio between water and land. 0.2 = 20% water, 80% land. Range [0, 1] 
+
+# Temperature decreases when vertically moving upwards and when moving towards poles
+TemperatureHeightRange: [30, 350]    # first value = up to this height, the temperature does not decrease. second value = lower number implies higher temperature on mountain tops 
+TemperatureNoiseFac: 0.5             # noise factor for global temperature distribution
+TemperatureGradientRange: [0.55, 0]
+
+# Humidity is maximal at sea level and decreases when vertically moving upwards 
+HumidityHeightFac: [28, 270]         # first value = up to this height, the humidity does not decrease. second value = lower number implies higher humidity on mountain tops 
+HumidityNoiseFac: 0.6                # noise factor for global humidity distribution
+
+GravityMinMax: [-10, -8]             # Influences jump height and flying behavior of vessels
+AtmosphereDensityMinMax: [0.9, 1.2]  # Influences aerodynamic drag of vessels, range of weapons and visibility of stars during day (if <1.2 stars are visible during day, the lower the value the better the visibility)
+AtmosphereO2MinMax: [0.15, 0.25]     # Oxygen level of atmosphere, influences speed of survival o2 generator
+AtmoBreathableProb: 0.8              # Probability that planet has a breathable atmosphere
+WaterProb: 0.7                       # Probability that planet has water
+GroundFogIntensityRange: [0.01, 0.1] # Float [0, 1] - Ground Layer Fog: larger values = stronger
+GroundFogHeightRange: [0, 800]       # Float [0, 800] - Ground Layer Fog Height
+AtmosphereFogRange: [0.4, 0.5]       # Float [0, 1] - Distant fog: larger values = stronger
+PvPProb: 0                           # Float [0, 1] - Probability that planet is a PvP playfield, otherwise it will be PvE
+
+Water: [WaterGreen, WaterBlue]       # Choose from pre-selection [WaterGreen, WaterBlue, WaterBrown, WaterRed]
+Music: [temperate]                   # Background music playing on this playfield. Choose from pre-selection:                                     
+                                     # 2473, Adrift, alien, alien2, AlteredPhase, Anomalous, Apogee, Artefact, barren, BarrenMoon, Blight, ColdDivide, DarkSoundscape, DarkSoundscape2, DarkSoundscape3, desert, desert2, DistantWorlds, Dusk, Eden, Encryptor, EnergyMatrix, EvilWhispering, ExtraktTechno, FirstHours, Fragments, Ghost, Helios, Hyperion, JungleDepths, lava, lava2, Magnitude, Migration, moonstone, NebularClouds, Obelisk, Orbiting, Praxis, Reaver, Resurgence, Sanctuary, snow, space, StellarGrasp, SunnySkies, temperate, temperate2, temperate3, Tempest, Transit, Vanguard
+# ==============================================================
+
+GroundShapes:               # Shape defined in '.GroundShapeDatabase.txt'. Very large stamps, with a set number of placements tied to a planet's size class. Will be placed first in the stamp stack. The number behind the stamp is the individual spawning chance, in relation to all stamps of this kind.
+  - GroundShape_1, 1         
+  - GroundShape_2, 0.5
+
+HumidityMasks:              # Mask defined in '.GlobalMaskDatabase.txt'. Changes the global humidity distribution of a planet.
+  - Global_3 
+  - Global_4 
+
+TemperatureMasks:           # Mask defined in '.GlobalMaskDatabase.txt'. Changes the global temperature distribution of a planet.
+  - Global_1, 0.125 
+  - Global_1a, 0.125 
+  - Global_2, 0.125 
+
+BiomeStampTries: 20         # Number of tries to place biome stamps for a class 2 planet with 100% land, more tries the more water and the bigger the planet (class 3 = x3, class 4 = x6, class 5 = x15)
+
+# ==============================================================
+Biomes: 

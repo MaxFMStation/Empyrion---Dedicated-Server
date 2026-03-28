@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<Root>
+    <Header CurrentModuleId="13" DataMin="0" DataMax="0" DataMedian="0" />
+    <Module Name="Perlin0" TypeId="0" ModuleId="0" Frequency="2" Lacunarity="2" Persistence="2" OctaveCount="2" Seed="0" WinPosX="1694" WinPosY="636" />
+    <Module Name="Invert1" TypeId="8" ModuleId="1" InputModuleName="Perlin0" InputModuleId="0" ScaleBias0IsSet="2" Scale0="1" Bias0="0" WinPosX="1366" WinPosY="352" />
+    <Module Name="Clamp2" TypeId="7" ModuleId="2" LowerBound="-1" UpperBound="1" InputModuleName="Perlin0" InputModuleId="0" ScaleBias0IsSet="2" Scale0="1" Bias0="0" WinPosX="1594" WinPosY="341" />
+    <Module Name="ScaleBias3" TypeId="9" ModuleId="3" Bias="0" Scale="1" InputModuleName="No InputModule" InputModuleId="-1" WinPosX="1618" WinPosY="335" />
+    <Module Name="Clamp4" TypeId="7" ModuleId="4" LowerBound="-2.11" UpperBound="-1.64" InputModuleName="Invert1" InputModuleId="1" ScaleBias0IsSet="2" Scale0="1" Bias0="0" WinPosX="1337" WinPosY="232" />
+    <Module Name="Add5" TypeId="12" ModuleId="5" InputModuleName0="Clamp2" InputModuleId0="2" ScaleBias0IsSet="2" Scale0="1" Bias0="0" InputModuleName1="Clamp4" InputModuleId1="4" ScaleBias1IsSet="2" Scale1="1" Bias1="-1.58" WinPosX="1487" WinPosY="579" />
+    <Module Name="Perlin6" TypeId="0" ModuleId="6" Frequency="3.96" Lacunarity="2" Persistence="0.5" OctaveCount="1" Seed="0" WinPosX="1379" WinPosY="350" />
+    <Module Name="Add7" TypeId="12" ModuleId="7" InputModuleName0="Add5" InputModuleId0="5" ScaleBias0IsSet="2" Scale0="1" Bias0="5" InputModuleName1="Perlin6" InputModuleId1="6" ScaleBias1IsSet="2" Scale1="0.66" Bias1="-0.11" WinPosX="1339" WinPosY="610" />
+    <Module Name="Ridged8" TypeId="2" ModuleId="8" Frequency="0.7" Lacunarity="4" OctaveCount="5" Seed="15" WinPosX="1663" WinPosY="132" />
+    <Module Name="Perlin9" TypeId="0" ModuleId="9" Frequency="0.3" Lacunarity="2" Persistence="0.5" OctaveCount="1" Seed="15" WinPosX="1387" WinPosY="279" />
+    <Module Name="Selector10" TypeId="16" ModuleId="10" LowerBound="-0.11" UpperBound="1" EdgeFalloff="0.44" InputModuleName0="Add7" InputModuleId0="7" ScaleBias0IsSet="2" Scale0="2" Bias0="-5" InputModuleName1="Ridged8" InputModuleId1="8" ScaleBias1IsSet="2" Scale1="6" Bias1="16.3" ControlModuleName="Perlin9" ControlModuleId="9" ScaleBias2IsSet="2" Scale2="1" Bias2="0" WinPosX="1337" WinPosY="88" />
+    <Module Name="Max11" TypeId="10" ModuleId="11" InputModuleName0="Selector10" InputModuleId0="10" ScaleBias0IsSet="2" Scale0="1" Bias0="0" InputModuleName1="Perlin9" InputModuleId1="9" ScaleBias1IsSet="2" Scale1="1" Bias1="-1.9" WinPosX="1379" WinPosY="358" />
+    <Module Name="Perlin12" TypeId="0" ModuleId="12" Frequency="1.3" Lacunarity="2" Persistence="0.5" OctaveCount="1" Seed="0" WinPosX="1122" WinPosY="633" />
+    <Module Name="Selector13" TypeId="16" ModuleId="13" LowerBound="-1.82" UpperBound="0.4" EdgeFalloff="0.17" InputModuleName0="Perlin12" InputModuleId0="12" ScaleBias0IsSet="2" Scale0="2" Bias0="-0.5" InputModuleName1="Max11" InputModuleId1="11" ScaleBias1IsSet="2" Scale1="1" Bias1="0" ControlModuleName="Perlin14" ControlModuleId="14" ScaleBias2IsSet="2" Scale2="1" Bias2="0" WinPosX="1125" WinPosY="110" />
+    <Module Name="Perlin14" TypeId="0" ModuleId="14" Frequency="0.21" Lacunarity="2" Persistence="0.5" OctaveCount="1" Seed="0" WinPosX="1355" WinPosY="587" />
+    <Footer Name="OutputScaleBias" TypeId="20" ModuleId="16" Bias="32" Scale="9.96094" ScalePoint="1" InputModuleName="Selector13" InputModuleId="13" />
+</Root>

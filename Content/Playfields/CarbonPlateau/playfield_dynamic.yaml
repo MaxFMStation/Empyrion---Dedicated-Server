@@ -1,0 +1,577 @@
+---
+# # ==============================================================
+PlanetSize: 
+  SizeRange: [3,4]
+  SizeProbs: [0.5,0.5]
+TemperatureMin: [45,45]  # 25, 30
+TemperatureMax: [145,150] # [100,150]  
+TemperatureNight: [50,60]
+PlanetAxis: [-25,25]
+HumidityMin: [0.1, 0.1]
+HumidityMax: [0.35, 0.35 ]
+Radiation: [10, 15]
+LandWaterRatio: [0.02, 0.02]
+SeaLevel: [20, 20]
+TerrainLevel: [200,200] #
+BaseLevel: [180, 180] #
+
+TemperatureHeightRange: [14, 160]
+TemperatureGradientRange: [0.75, 0.10]
+TemperatureNoiseFac: 0.49
+HumidityHeightFac: [20, 325]
+HumidityNoiseFac: 0.54
+
+GravityMinMax: [-12, -10]
+AtmosphereDensityMinMax: [1.2, 1.8]
+AtmosphereO2MinMax: [0.005, 0.009]
+AtmoBreathableProb: 0
+
+AtmosphereFogRange: [0.1, 0.1]
+GroundFogProb: 1
+GroundFogIntensityRange: [0.06, 0.06]
+GroundFogHeightRange: [140, 140]
+
+WaterProb: 1
+PvPProb: 0.7
+Water: [WaterRed]
+Music: [Voyage]
+# Music: snow  # 
+
+
+
+# ==============================================================
+
+TerrainHeightMapMax: 490 # (Please do not change. Affects if ADD stamps are inset correctly into the terrain. (Stamp database is fitted to 490))
+
+
+
+GroundShapes:
+
+
+BiomeStampTries: 60
+  
+Biomes: 
+
+  - Name: Pole          # same as Rocks biome
+    # Weather: PoleFog
+    IgnoreForcedBiome: true
+    
+
+    Texture: [0, 0, 0.2]  
+    SelectionCriteria:  
+    - +Lat > 0.975
+    Color: [0.2, 0.4, 0.2] 
+    
+
+
+# ==============================================================
+  - Name: HighMountains
+    IgnoreForcedBiome: true
+    AmbientSound: Mountains 
+    Texture: [7,8,0.9, 8,7,0.9, 0.1]
+    UndergroundLayers:
+               - [10, 1]   #  ==== CARBON RESOURCE (Top layer) ==== 
+               - [9, 7]
+               - [19, 2] # Bedrock
+               - [15, -1]
+               - [19, 1]
+    SelectionCriteria:   
+    - Height > 380   
+    Color: [1, 1, 1]
+    Decorations:  
+
+               - [ "RealRock1Dark", 0.002]
+               - [ "RealRock2Dark", 0.0005]
+               - [ "RealRock3Dark", 0.003]
+               - [ "RealRock4Dark", 0.003]
+               - [ "RealRock8Dark", 0.003]
+               - [ "RealRock10Dark", 0.003]   
+
+               
+
+
+
+# ============================================================
+  - Name: Fluid
+    IgnoreForcedBiome: true
+    AmbientSound: Lava 
+    Texture: [9,1, -0.2]
+    UndergroundLayers:
+               - [9, 1]
+               - [9, -1]
+               - [15, 1]
+    SelectionCriteria: 
+    - Height < SeaLevel
+    Color: [1, 0, 0]
+
+# ==============================================================
+  - Name: Shore
+    IgnoreForcedBiome: true  
+
+    AmbientSound: LavaFog 
+    Texture: [9,1, -0.2]
+    UndergroundLayers:
+               - [1, -1]
+               - [15, 1]
+               
+    SelectionCriteria:
+    - Height < SeaLevel + 2
+    - Humidity > 0.1
+    - Temperature > 0
+    Color: [0.9, 0.9, 0]
+
+
+# ==============================================================
+  - Name: DeepCanyon
+    IgnoreForcedBiome: true  
+
+    AmbientSound: LavaFog 
+    Texture: [9,1, -0.2]
+    
+
+    UndergroundLayers:
+               - [15, -1]
+               - [15, 1]
+               
+    SelectionCriteria:
+    - Height < 100
+    - Height > SeaLevel + 1.5
+
+    Color: [0.9, 0.9, 0.9] 
+
+               
+               
+# ==============================================================
+  - Name: Canyon
+    IgnoreForcedBiome: true  
+
+    AmbientSound: LavaFog 
+    Texture: [3,2, 0.4]
+    UndergroundLayers:
+               - [15, -1]
+               - [15, 1]
+               
+    SelectionCriteria:
+    - Height < 130
+    - Height > SeaLevel + 1.5
+    Color: [0.8, 0.8, 0.3] 
+               
+# ==============================================================
+  - Name: ShallowCanyon
+    IgnoreForcedBiome: true 
+    AmbientSound: LavaPlains 
+    Texture: [ 11,2, 0.2] 
+
+    
+    UndergroundLayers:
+               - [11, 30]
+               - [9, 2]
+               - [11, 60]   
+               - [15, -1]
+               - [15, 1]
+               
+    SelectionCriteria:
+    - Height < 150
+    - Height > SeaLevel + 1.5
+
+    # SelectionCriteria: 
+       # - false
+    Color: [0.8, 0.2, 0.3] 
+    
+    # StampForcesBiome: true  
+    # StampForcesBiomeType: OverlapOther
+    # StampTries: 20
+    # Stamps:
+    # - _ErosionIce_02_A_300x150_SUB, 1
+ 
+    
+    Decorations:  
+               - [RockGrey01Large, 0.007]
+               - [RockGrey02Large, 0.007]
+               
+# ==============================================================
+  - Name: CanyonEdge
+    IgnoreForcedBiome: true 
+    AmbientSound: LavaPlains 
+    Texture: [ 11, 2, 0.2] 
+
+    
+    UndergroundLayers:
+               - [11, 30]
+               - [9, 2]
+               - [11, 60]   
+               - [15, -1]
+               - [15, 1]
+    SelectionCriteria: 
+       - false
+    Color: [0.2, 0.1, 0.1] 
+    
+    StampForcesBiome: true  
+    StampForcesBiomeType: OverlapOther
+    StampTries: 20
+    Stamps:
+    - _ErosionIce_02_A_300x150_SUB, 1
+ 
+    
+    Decorations:  
+               - [RockGrey01Large, 0.007]
+               - [RockGrey02Large, 0.007]
+               
+               
+# ==============================================================
+  - Name: Mountains
+    IgnoreForcedBiome: true   
+    AmbientSound: Mountains 
+    Texture: [8, 11, 0.3]  
+    UndergroundLayers:
+               - [5, 7]
+               - [19, 2] # Bedrock
+               - [15, -1]
+               - [19, 1]
+
+    SelectionCriteria: 
+    - Height > 320
+    Color: [0.4, 0.4, 0.6] 
+   
+    Decorations:  
+               - [RockGrey01Large, 0.007]
+               - [RockGrey02Large, 0.007]
+            
+            
+            
+# ============================================================               
+  - Name: SmallCrater
+    IgnoreForcedBiome: true
+
+    AmbientSound: LavaFog 
+    Texture: [11, 4, 0.2]
+    UndergroundLayers:
+               - [11, 1]    
+               - [15, -1]
+               - [15, 1]
+    SelectionCriteria: 
+       - false
+    Color: [1, 0, 0.3]
+    
+    StampForcesBiome: true   
+    StampForcesBiomeType: OverlapAll
+    StampTries: 400
+    Stamps:
+    - CraterMoon_1, 0.9
+    - CraterMoon_3, 0.4    
+    - CraterMoon_4, 0.2  
+    - CraterMoon_5, 0.1  
+    - CraterMoon_6, 0.07  
+
+
+    Radiation: 5
+    Temperature: 3
+    Decorations:  
+               - [RealRock10Dark, 0.005, Free]
+               - [RealRock4Dark, 0.003, Free]
+               - [RealRock1Dark, 0.001, Free]
+               
+               - [RockResourcePromethium, 0.0025, Tree]
+               - [CrystalStraight, 0.007, Tree]
+               - [RockResourceNeodymium, 0.0005, Free]
+               - [RockResourceCobalt, 0.0005, Free]
+               - [RockResourceIron, 0.0005, Plant]
+
+# ============================================================               
+  - Name: Rifts
+    IgnoreForcedBiome: true
+
+    AmbientSound: LavaFog 
+    Texture: [11, 4, 0.2]
+    UndergroundLayers:
+               - [11, 1]    
+               - [15, -1]
+               - [15, 1]
+    SelectionCriteria: 
+       - false
+    Color: [1, 0, 0.3]
+    
+    StampForcesBiome: true   
+    StampForcesBiomeType: OverlapAll
+    StampTries: 20 
+    Stamps:
+    - CraterLava_3_HI, 0.05
+
+    Radiation: 5
+    Temperature: 3
+    Decorations:  
+               - [RealRock10Dark, 0.05, Free]  
+               - [RealRock4Dark, 0.03, Free]
+               - [RealRock1Dark, 0.01, Free]
+               
+               - [RockResourcePromethium, 0.005, Tree]
+               - [CrystalStraight, 0.007, Tree]
+               
+               - [RockResourceNeodymium, 0.001, Free]  # good
+               # - [RockResourceSathium, 0.001, Free]
+               - [RockResourceCobalt, 0.001, Free]
+               - [RockResourceIron, 0.001, Plant]
+               # - [RockResourceCopper, 0.001, Plant]
+
+    
+            
+# ==============================================================
+  - Name: LowMountains
+    IgnoreForcedBiome: true 
+    AmbientSound: LavaPlains 
+    Texture: [6,5,0.5, 11,11,0.5, 0.2]
+
+    UndergroundLayers:
+               - [5, 7]
+               - [19, 2] # Bedrock
+               - [15, -1]
+               - [19, 1]
+
+    SelectionCriteria: 
+    - Height > 280
+    Color: [0.2, 0.2, 0.3] 
+    
+    StampForcesBiome: true  
+    StampForcesBiomeType: OverlapOwn
+    StampTries: 125  #75
+    Stamps:
+
+    - _MountainsSharp01_A_305x238_MAX, 0.5, S,T,11,2
+    
+    
+    Decorations:  
+               - [RockGrey01Large, 0.007]
+               - [RockGrey02Large, 0.007]
+               
+# ============================================================
+  - Name: DustBowl
+    IgnoreForcedBiome: true
+    AmbientSound: LavaFog 
+    Texture: [5, 4, -0.3]
+    UndergroundLayers:
+               - [5, 1]
+               - [15, -1]
+               - [15, 1]
+    SelectionCriteria: 
+       - false
+    Color: [1, 0, 0.6]
+    
+    StampForcesBiome: true   
+    StampForcesBiomeType: OverlapOff
+    StampTries: 80 #50 when overlapOther
+    Stamps:
+    # - Erosion_2, 0.8
+    - Erosion_2_HI, 0.8
+
+
+# ============================================================
+  - Name: HighPlateau
+    IgnoreForcedBiome: true
+    AmbientSound: LavaFog 
+    Texture: [5, 10, -0.3]    #  ===== CARBON RESOURCE as side texture ====
+    UndergroundLayers:
+               - [5, 7]
+               - [19, 2] # Bedrock
+               - [15, -1]
+               - [19, 1]
+
+
+    SelectionCriteria: 
+       - false
+    Color: [1, 0.5, 0.6]
+    
+    StampForcesBiome: true   
+    StampForcesBiomeType: OverlapOther
+    StampTries: 80
+    Stamps:
+               - HighPlateau_Large, 0.4
+               - HighPlateau_Small, 0.8
+
+
+# ==============================================================
+    
+  - Name: PoleEdge
+    IgnoreForcedBiome: true
+    Texture: [0, 0, 0.2]
+    SelectionCriteria:  
+    - +Lat > 0.93
+    Color: [0.3, 0.5, 0.3] 
+
+
+
+
+
+# ==============================================================
+  - Name: Hills
+    AmbientSound: LavaPlains 
+    Texture: [4, 2, -0.2]
+    
+    UndergroundLayers:
+               - [11, 1]
+               - [15, -1]
+               - [15, 1]  
+    SelectionCriteria:  
+    - Humidity > 0.17
+    
+    StampProb: 0.1
+    Stamps: 
+    - HillsLava_1, 0.9   
+ 
+    Color: [0.4, 0.4, 0.015]
+
+    Decorations:  
+               - [ RealRock4Dark, 0.015]
+               - [ RealRock3Dark, 0.015]
+               - [ RealRock1Dark, 0.015]
+
+
+
+
+
+ # ==============================================================
+  - Name: Rocks
+    AmbientSound: LavaPlains 
+    # Texture: [9, 2, -0.1] # Dirt tex
+    Texture: [9, 2, -0.3] # stone tex
+    UndergroundLayers:
+               - [11, 9]
+               - [15, -1]
+               - [15, 1]  
+    SelectionCriteria:
+    - Height > 235
+    - Humidity > 0.16     #0.13
+    Color: [0.2, 0.4, 0.2]
+    
+    Decorations:
+
+               - [ "AridRock03", 0.02]
+               - [ "RealRock1Dark", 0.03]
+               - [ "RealRock2Dark", 0.01]
+               - [ "RealRock3Dark", 0.03]
+               - [ "RealRock4Dark", 0.03]
+               - [ "RealRock8Dark", 0.03]
+               - [ "RealRock10Dark", 0.05]   
+
+               - [RockResourcePromethium, 0.0015, Tree]
+               - [CrystalStraight, 0.0035, Tree]
+
+#    Grass:
+
+ # ==============================================================
+  - Name: RocksEdge
+    AmbientSound: LavaPlains 
+
+    Texture: [6,9,0.5, 2,2,0.5, -0.1]
+    UndergroundLayers:
+               - [11, 1]
+               - [15, -1]
+               - [15, 1]  
+    SelectionCriteria:
+    - Height > 225
+    - Humidity > 0.15     #0.13
+    # - Humidity > 0.25
+    # - Temperature > 30
+    Color: [0.25, 0.45, 0.25]
+    
+    Decorations:
+
+               - [ "RealRock1Dark", 0.03]
+               - [ "RealRock2Dark", 0.01]
+               - [ "RealRock3Dark", 0.03]
+               - [ "RealRock4Dark", 0.03]
+               - [ "RealRock8Dark", 0.03]
+               - [ "RealRock10Dark", 0.05]   
+
+               
+# ==============================================================
+  - Name: CrystallizedRocks
+    AmbientSound: LavaPlains 
+    Texture: [0, 2, -0.2]
+
+    UndergroundLayers:
+               - [11, 2]
+               - [15, -1]
+               - [15, 1]  
+
+
+    SelectionCriteria:
+    - Humidity > 0.1
+    - Temperature > 80
+
+    
+    Color: [0.65, 0.55, 0.45]
+  
+    StampProb: 0.3
+    StampForcesBiomeType: OverlapOther
+    Stamps: 
+    - Crystalline_Plates, 0.8
+    
+
+  
+    Decorations:  
+               - [RealRock4Dark, 0.001, Free]
+               - [RealRock3Dark, 0.001, Free]
+               - [RealRock1Dark, 0.001, Free]
+               
+               - [RockResourceCobalt, 0.0008, BigPlant]
+               
+# ==============================================================
+  - Name: Dunes
+    AmbientSound: LavaPlains 
+    Texture: [5, 9, -0.25]
+    UndergroundLayers:
+               - [11, 8]
+               - [15, -1]
+               - [15, 1]  
+    SelectionCriteria: 
+    - Humidity < 0.15 
+    - Temperature > 71
+    Color: [0.55, 0.45, 0.45]
+    
+
+    
+
+    Decorations:
+               - [RealRock4Dark, 0.01]
+               
+               - [RockResourceSilicon, 0.001, Plant]
+               - [RockResourceSilicon, 0.0003, Free]
+               - [RockResourceNeodymium, 0.0001, Plant]
+               
+# ==============================================================
+# CATCH ALL
+# ==============================================================
+  - Name: Plains
+    AmbientSound: LavaPlains 
+    Texture: [6,0,0.5, 11,11,0.5, -0.10]
+    UndergroundLayers:
+               - [11, 2]
+               - [11, 2]
+               - [15, -1]
+               - [15, 1]  
+               
+               # - [11, 12]
+
+               # - [15, -1]
+               # - [15, 1]  
+               
+    SelectionCriteria:
+       - true
+    Color: [0.6, 0.4, 0.4]
+  
+    StampProb: 0.5
+    StampForcesBiomeType: OverlapOther
+    Stamps: 
+
+    - _MountainsSharp01_A_305x238_MAX, 0.5, S,T,11,2
+
+  
+    Decorations:  
+               - [RealRock4Dark, 0.001, Free]
+               - [RealRock3Dark, 0.001, Free]
+               - [RealRock1Dark, 0.001, Free]
+               
+               - [RockResourceCobalt, 0.0008, BigPlant]
+
+
+

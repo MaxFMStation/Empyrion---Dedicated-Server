@@ -1,0 +1,511 @@
+PlayfieldType: Space
+TemperatureDay: -124
+Radiation: 7.365798
+PlanetType: EdenSpace_POI_CombatT2_4
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  Type: [c][ff0000]Combat Site[-][/c] - [c][00ff00]Class 2[-][/c]
+
+  Gravitational Anomaly: [c][ffff00]Capital Vessels Restricted from warping to this sector.[-][/c]
+
+
+  Sensors pick up high levels of radio signals indicating the presence of ships or stations.
+
+
+  [c][ffffff][i]Mining asteroids claimed by a faction is considered an act of war. Presence of POIs affected by galaxy faction territory.[/i][-][/c]
+PlayfieldLevel: 1
+BaseAttackCount: 0
+PlanetClass: EdenSpace_POI_CombatT2_4
+UseFixed: true
+Build: 4960
+AllowCV: false
+AllowBA: false
+Music: AlteredPhase
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: AsteroidVoxel03Iron
+    Prefab: AsteroidVoxel03Iron
+    Name: Iron Asteroid
+    Properties: &o0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -7681
+    - -50
+    - 7057
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Iron
+    Prefab: AsteroidVoxel01Iron
+    Name: Iron Asteroid
+    Properties: *o0
+    Pos:
+    - -20387
+    - 5
+    - 4419
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Titan
+    Prefab: AsteroidVoxel01Titan
+    Name: Titan Asteroid
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 856
+    - 3
+    - 20842
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: RE2_BAOCombatT2_4A
+    Mode: Survival
+    Name: Sieged Freighter
+    InitPower: true
+    Faction: Eden_Defender
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: Discovery
+      Value: False
+    - Key: RegenAfter
+      Value: 4320
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyBandit
+    Mode: Survival
+    Name: Bandit Rally Point
+    InitPower: true
+    Faction: Warlord
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyBandit
+    Mode: Survival
+    Name: Bandit Rally Point
+    InitPower: true
+    Faction: Warlord
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -750
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyBandit
+    Mode: Survival
+    Name: Bandit Rally Point
+    InitPower: true
+    Faction: Warlord
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 750
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyBandit
+    Mode: Survival
+    Name: Bandit Rally Point
+    InitPower: true
+    Faction: Warlord
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 0
+    - 0
+    - -750
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyBandit
+    Mode: Survival
+    Name: Bandit Rally Point
+    InitPower: true
+    Faction: Warlord
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 0
+    - 0
+    - 750
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+DroneBaseSetup:
+  Fixed:
+  - Pos:
+    - -4538.71631
+    - 670
+    - -5607.30322
+    DroneOnDuty:
+    - Name: Eden_SpaceDroneBandit
+      Faction: Warlord
+      POINameAsPositionRef: &o1
+      - Eden_BA_DummyBandit
+      Pos:
+      - 2385.92139
+      - -2127
+      - 7115.64502
+      Radius: 475
+      Properties: &o2
+      - Key: AIManPatrolFactions
+        Value: Warlord, Eden_Defender
+      - Key: AIManMaxPursuitRange
+        Value: 3000
+    - Name: Eden_SpaceDroneBandit
+      Faction: Warlord
+      POINameAsPositionRef: *o1
+      Pos:
+      - -1248.41357
+      - -2430
+      - 826.119019
+      Radius: 448
+      Properties: *o2
+    - Name: Eden_SpaceDroneBandit
+      Faction: Warlord
+      POINameAsPositionRef: *o1
+      Pos:
+      - 83.9129944
+      - 1079
+      - -1946.19177
+      Radius: 366
+      Properties: *o2
+    - Name: Eden_SpaceDroneBandit
+      Faction: Warlord
+      POINameAsPositionRef: *o1
+      Pos:
+      - 11.2927637
+      - -978
+      - -4.05875349
+      Radius: 662
+      Properties: *o2
+    - Name: Eden_SpaceDroneBandit
+      Faction: Warlord
+      POINameAsPositionRef: *o1
+      Pos:
+      - -292.796021
+      - 1039
+      - -1489.49475
+      Radius: 503
+      Properties: *o2
+    - Name: Eden_SpaceDroneBandit
+      Faction: Warlord
+      POINameAsPositionRef: *o1
+      Pos:
+      - 5453.48291
+      - -492
+      - -5541.67383
+      Radius: 408
+      Properties: *o2
+    - Name: Eden_SpaceDroneBandit
+      Faction: Warlord
+      POINameAsPositionRef: *o1
+      Pos:
+      - -6807.62549
+      - -504
+      - -3600.22705
+      Radius: 598
+      Properties: *o2
+    - Name: Eden_SpaceDroneBandit
+      Faction: Warlord
+      POINameAsPositionRef: *o1
+      Pos:
+      - 2198.11792
+      - -1472
+      - 1056.88135
+      Radius: 264
+      Properties: *o2
+    - Name: Eden_SpaceDroneBandit
+      Faction: Warlord
+      POINameAsPositionRef: *o1
+      Pos:
+      - -3521.38452
+      - -853
+      - 6512.99219
+      Radius: 694
+      Properties: *o2
+    SpaceVessel:
+    - Name: RE2_OPVBanditT1
+      Faction: Warlord
+      FixedMaxSpeed: 47
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 844.227722
+        - 1330.61743
+        - -1731.17334
+        POINameAsPositionRef: &o3
+        - Eden_BA_DummyBandit
+        Radius: 715
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: &o4
+      - Key: MapDistance
+        Value: 3000
+      - Key: HudDistance
+        Value: 3000
+      - Key: AIManPatrolFactions
+        Value: Warlord, Eden_Defender
+      - Key: AIManMaxPursuitRange
+        Value: 3000
+    - Name: RE2_OPVBanditT1
+      Faction: Warlord
+      FixedMaxSpeed: 42
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 6137.93359
+        - -5006.29395
+        - -2823.82153
+        POINameAsPositionRef: *o3
+        Radius: 495
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: RE2_OPVBanditT1
+      Faction: Warlord
+      FixedMaxSpeed: 47
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 1344.80811
+        - 2759.32593
+        - -3171.41724
+        POINameAsPositionRef: *o3
+        Radius: 622
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: RE2_OPVBanditT1
+      Faction: Warlord
+      FixedMaxSpeed: 44
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - -1300.37549
+        - -821.108765
+        - 1884.88123
+        POINameAsPositionRef: *o3
+        Radius: 302
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: RE2_OPVBanditT1
+      Faction: Warlord
+      FixedMaxSpeed: 52
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 1732.79956
+        - 801.375549
+        - -1488.64868
+        POINameAsPositionRef: *o3
+        Radius: 476
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: RE2_OPVBanditT1
+      Faction: Warlord
+      FixedMaxSpeed: 58
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - -6164.50879
+        - -4641.85986
+        - 2910.67456
+        POINameAsPositionRef: *o3
+        Radius: 701
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o4
+    - Name: RE2_OPVBanditBomberT1
+      Faction: Warlord
+      FixedMaxSpeed: 25
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - -3602.76416
+        - -428.95697
+        - -7449.87207
+        POINameAsPositionRef: &o5
+        - Eden_BA_DummyBandit
+        Radius: 372
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: &o6
+      - Key: MapDistance
+        Value: 3000
+      - Key: HudDistance
+        Value: 3000
+      - Key: AIManPatrolFactions
+        Value: Warlord, Eden_Defender
+      - Key: AIManMaxPursuitRange
+        Value: 3000
+    - Name: RE2_OPVBanditBomberT1
+      Faction: Warlord
+      FixedMaxSpeed: 22
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 5250.25537
+        - 1638.98743
+        - -5938.68799
+        POINameAsPositionRef: *o5
+        Radius: 484
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o6
+    - Name: RE2_OPVBanditBomberT1
+      Faction: Warlord
+      FixedMaxSpeed: 28
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - 1413.64771
+        - -1008.51581
+        - 1730.55896
+        POINameAsPositionRef: *o5
+        Radius: 606
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o6
+    - Name: RE2_OPVBanditBomberT1
+      Faction: Warlord
+      FixedMaxSpeed: 29
+      Mission: SpacePatrol
+      DelayBetweenRespawn: 3600
+      DelayBeforeSelfDestruction: 3600
+      IsRespawnAfterDestruction: true
+      RangePatrol:
+        Position3D:
+        - -2491.73584
+        - -509.353271
+        - 7823.55908
+        POINameAsPositionRef: *o5
+        Radius: 527
+      Stock:
+      - Name: SpaceDroneLaser
+        Amount: 0
+        Extra: 0
+      Properties: *o6

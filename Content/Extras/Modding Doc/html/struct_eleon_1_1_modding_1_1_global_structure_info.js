@@ -1,0 +1,25 @@
+var struct_eleon_1_1_modding_1_1_global_structure_info =
+[
+    [ "classNr", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a955be0bd16c74b65bf991f17a8c4b7c0", null ],
+    [ "cntBlocks", "struct_eleon_1_1_modding_1_1_global_structure_info.html#ac822894d5883444431260234709667bc", null ],
+    [ "cntDevices", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a4fae80baed2dc6416ef990cb2305cdaa", null ],
+    [ "cntLights", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a31abc51bd8583e842248b3dffef71146", null ],
+    [ "cntTriangles", "struct_eleon_1_1_modding_1_1_global_structure_info.html#ad6acc7e91ff3617e7a30cbbd9a3a2bea", null ],
+    [ "coreType", "struct_eleon_1_1_modding_1_1_global_structure_info.html#ab3afb56d894892bda97df91c09b304ec", null ],
+    [ "dockedShips", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a9585147af3563bc893c1729034167bf9", null ],
+    [ "factionGroup", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a20b03b1f2f053cc7fa76f94e57dec458", null ],
+    [ "factionId", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a07b398845ed7e3e77d002bdfb650bc0e", null ],
+    [ "fuel", "struct_eleon_1_1_modding_1_1_global_structure_info.html#ace1fceb370c8afe451b481394156080f", null ],
+    [ "id", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a85137d37eeeaa6f80b066fc748a61bcd", null ],
+    [ "lastVisitedUTC", "struct_eleon_1_1_modding_1_1_global_structure_info.html#ae3e46b94ad65d57fb516a4061715bfcd", null ],
+    [ "name", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a2754695340f989d855c431f0afc39c63", null ],
+    [ "pilotId", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a49b3c0ceeb8d513582ae344bd379e681", null ],
+    [ "PlayfieldName", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a05a44f3434bc9da2b4a0988029348590", null ],
+    [ "pos", "struct_eleon_1_1_modding_1_1_global_structure_info.html#ad912715437ded1b424f8c7c3b9f38872", null ],
+    [ "powered", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a09aab209ec5296451ad6d40fc93a4148", null ],
+    [ "rot", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a1e3ed1859282b43be49fe4f4505aa7a2", null ],
+    [ "Sector", "struct_eleon_1_1_modding_1_1_global_structure_info.html#a57c608e3449bbf50cccd33c71546af11", null ],
+    [ "SolarSystemCoord", "struct_eleon_1_1_modding_1_1_global_structure_info.html#adf5b2223ab2a2bd8c5140a0b0ec07263", null ],
+    [ "SolarSystemName", "struct_eleon_1_1_modding_1_1_global_structure_info.html#aad7a337e7c33fd410ff576a3cd1406c8", null ],
+    [ "type", "struct_eleon_1_1_modding_1_1_global_structure_info.html#afcb86aae00ca76ad89707ae9d323f82d", null ]
+];

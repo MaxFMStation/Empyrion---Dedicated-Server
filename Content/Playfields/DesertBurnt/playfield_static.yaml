@@ -1,0 +1,1271 @@
+---
+# Playfield Configuration
+# IMPORTANT: YAML files use spaces as indentation. Please don't use TABs - tab indentation is forbidden: http://yaml.org/faq.html
+
+
+Description: |
+  During its formation, this world never got much 'stirred through'.
+
+  Now it suffers from a stagnant core, and vast thermal differences between all rock layers - And no plate tectonics to release the pressure.
+
+  By that, the mantle layer cools far too quickly in comparison to the rest of the planet - Shrinking and cracking its surface like a giant egg shell.
+
+  And while there are usually no volcanoes, ... IF they do break through such a fissure, they tend to be ultra violent. - - With continent-sized lava flows and planet-wide ash covers.
+
+  Of such a recent eruption, there are still survivors:
+  Out of the drains and the burrows, life slowly explores a strange new world...
+
+
+PlanetType: DesertBurnt
+PlayfieldType: Planet
+Difficulty: 3
+
+LandClaimZone: Device
+
+
+# Special Effects 
+SpecialEffectsLocal:
+  - Name: FireFliesRed
+    Biome: [Water, ShallowWater, Shore]
+    Time: Night
+    MaxHeight: 40
+  - Name: Grime
+    Biome: [Plains, Flowers, FlowersEdge, Wadi, DustBowl]
+    Time: Night
+    MaxHeight: 150
+  - Name: Pollen
+    Biome: [Plains, DustBowl, Plantation, Flowers, FlowersEdge, Oasis]
+    Time: Day
+    MaxHeight: 150
+  - Name: FireFliesGreen
+    Biome: [Oasis, Plantation]
+    Time: Night
+    MaxHeight: 150
+
+
+
+SpecialEffectsGlobal:
+# Weather
+  - Name: Clear
+    Type: Weather
+    InitialDelay: 0
+    Delay: 2
+    Lifetime: 1200
+  - Name: HeatWave
+    Type: Weather
+    InitialDelay: 48
+    Delay: 12
+    Lifetime: 1200
+  - Name: Wind
+    Type: Weather
+    InitialDelay: 20
+    Delay: 8
+    Lifetime: 500
+
+
+
+
+# ==================
+
+# Atmosphere and Sky
+AtmosphereEnabled: True
+AtmosphereColor: "0.77, 0.57, 0.44"  
+SkyColor: "0.90, 0.3, 0.3"
+SkyHorizonColor: "1, 0.2, 0"
+AtmosphereParams: [5, 1.5]
+
+# Light
+DayLightIntensity: 1.2
+NightLightIntensity: 0.3
+
+LightZenithColor: "0.5,0,0"
+LightHorizonColor: "1, 0.5, 0"
+NightLightColor: "0.78, 0.78, 1"
+DayShadowStrength: 1
+NightShadowStrength: 1
+
+# Sun
+SunFlare: EnvironmentalEffects/SunFlareRed
+
+# Fog
+AtmosphereFog: 0.35
+FogColor: "0.46, 0.2, 0.19"
+FogCloudIntensity: 0.8
+GroundFogIntensity: 0.05
+GroundFogHeight: 60
+
+# Clouds & Wind
+CloudsDensity: 0.1
+CloudsSharpness: 0.05
+CloudsOpacity: 0.3
+CloudsBrightness: 0.7
+
+CloudsZenithColor: "0.85, 0.36, 0.20" 
+CloudsHorizonColor: "0.2, 0.04, 0.03" 
+CloudsNightZenithColor: "0.03, 0.012, 0.012"
+CloudsNightHorizonColor: "0.03, 0.012, 0.012"
+
+WindSpeed: 3
+
+
+# ==============================================================
+
+### Resource Deposits
+RandomResources:
+#T0
+
+    - Name: CarbonResource
+      # Biome: [ Sand, Dunes ]
+      CountMinMax: [ 3, 4 ] 
+      IsScalingCount: True
+      SizeMinMax: [ 2, 6 ] 
+      DepthMinMax: [ 5, 15 ] 
+      DroneProb: 0.2 
+
+
+#T1
+    - Name: IronResource
+      Biome: [ LavaPlains, Dunes ]
+      CountMinMax: [ 2, 3 ] 
+      IsScalingCount: True
+      SizeMinMax: [ 5, 7 ] 
+      DepthMinMax: [ 5, 15 ] 
+      DroneProb: 0.2 
+
+    - Name: SiliconResource
+      Biome: [ Dunes ]
+      IsImportant: True
+      CountMinMax: [ 2, 3 ]
+      IsScalingCount: True
+      SizeMinMax: [ 4, 9 ]
+      DepthMinMax: [ 0, 1 ] 
+      DroneProb: 0.1
+      MaxDroneCount: 1
+
+
+
+#T2
+
+    - Name: NeodymiumResource
+      Biome: [ Mountains, LowMountains, LowMountains_1 ]
+      CountMinMax: [ 4, 6 ]
+      IsScalingCount: True
+      SizeMinMax: [ 7, 9 ]
+      DepthMinMax: [ 10, 15 ] 
+      DroneProb: 0.8
+      MaxDroneCount: 4 
+
+#T3
+
+
+    - Name: SathiumResource
+      Biome: [ CausticPlateau, CausticPlateau ]
+      CountMinMax: [ 3, 6 ]
+      IsScalingCount: True
+      SizeMinMax: [ 3, 6 ]
+      DepthMinMax: [ 15, 20 ] 
+      DroneProb: 0.8
+      MaxDroneCount: 4 
+
+
+    - Name: ErestrumResource
+      Biome: [ Volcano ]
+      CountMinMax: [ 0, 2 ]
+      IsScalingCount: True
+      SizeMinMax: [ 4, 7 ]
+      DepthMinMax: [ 7, 12 ] 
+      DroneProb: 0.6
+      MaxDroneCount: 45
+
+
+
+### Resource Asteroids
+AsteroidResources:
+     - Name: IronResource
+       Threshold: 0.2
+       Amount: 0.2
+     - Name: SiliconResource
+       Threshold: 0.2
+       Amount: 0.2
+     - Name: NeodymiumResource
+       Threshold: 0.2
+       Amount: 0.2
+     - Name: SathiumResource
+       Threshold: 0.2
+       Amount: 0.2
+
+
+### POIs
+POIs:
+    Random:
+
+
+
+
+# =============== SPAWN CONTROL POI ================
+
+# ==== Used for a mission. Please keep this entry unless the mission is changed.
+
+# IMPORTANT NOTE: If a 'Void' faction POI will spawn on the planet, ALL other faction POIs will fail to spawn.
+# (Due to SpawnPOIAvoid & SpawnPOINear settings.)
+# This is intended. The Progenitor keep this world free of the other aliens.
+
+        - GroupName: VOIDSoulAnchor
+          BiomesExcluded: [ Plains ] # Too close at poles
+          Faction: Void  
+          NoShieldReload: True
+          CountMinMax: [ 2, 3 ]
+          DroneProb: 0
+          DronesMinMax: [ 0, 1 ]
+          ReserveCount: 3
+         # TroopTransport: True
+         # SpawnPOINear: [TOP]
+         # SpawnPOINearRange: [500, 1500]
+          Properties: 
+            - Key: Music
+              Value: lava 
+            - Key: RegenAfter
+              Value: 720
+
+
+          # Helper POI =============
+          # Used as an extra condition to dedice if any other faction should be allowed spawn.
+          #  (Other factions will try to 'SpawnNear', as "cluster POI" and if this POI isn't there, the spawn will fail.)
+        - GroupName: PlayerSpawnerWater  # (Invisible POI without geometry.)  
+          Faction: None
+          IsImportant: True
+          CountMinMax: [ 1, 1]
+
+          BiomesExcluded: [ Plains ] # Too close at poles
+          PlaceAt: Terrain, OnWater
+          # FactionTerritory: [All] 
+          Territory: False
+
+          SpawnPOIAvoid: [ VOIDSoulAnchor ]
+          SpawnPOIAvoidDistance: 46000  # (Max46000) Will not spawn if there is already a different helper POI spawned by a different faction
+          SpawnPOINear: [START] 
+          SpawnPOINearRange: [0, 1000] # This increases spawn chances, and keeps the SpawnPOIAvoid working
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+            - Key: Discovery
+              Value: True
+            - Key: HudDistance
+              Value: 0
+            - Key: MapDistance
+              Value: 0
+
+
+
+
+## ========================================================================
+##                     POI: DRONE BASES / COMMAND CENTERS / MAIN CLUSTER ANCHORS
+## ========================================================================
+
+
+        # DB ZIRAX ========
+        
+        - GroupName: DroneBaseT1                  #CommandCenter
+          Faction: Zirax  
+
+          IsCommandCenter: True
+          DroneBaseSetup: DroneBaseSetup
+
+          IsImportant: True
+          Biome: [ Plateau, LowMountains, LowMountains_1, Mountains, LavaField ]
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOIAvoid: [VOIDSoulAnchor]  
+          SpawnPOIAvoidDistance: 46000 # (Max 46000) Bigger than any size class of most DesertBurnts. Means, if VOID spawns, this POI, and all its attached cluster POI, will not show up.)
+          # SpawnPOINear: [PlayerSpawnerWater]  # THIS CONTROLS THE SPAWN - It there is no such POI to spawn next to, it will fail. (Intended.)
+          # SpawnPOINearRange: [100, 30000]     # (Spawn distance does not matter here)
+
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          SpawnResource: ["IronResource:0-1"]
+          SpawnResourceRange: [150,400]
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+
+
+        # POLARIS CLUSTER ANCHOR ========
+
+          # Main Trading Station. Tied to Plantation spawn.
+        - GroupName: TS_Planet
+          Faction: ArkenianRepublic    # (Faction exclusion zone will prevent placement too close to hostile factions)
+
+          IsImportant: True
+          Biome: [ Dunes, LavaFolds ]
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOIAvoid: [VOIDSoulAnchor]  
+          SpawnPOIAvoidDistance: 46000 # (Max46000) Bigger than any size class of most DesertBurnts. Means, if VOID spawns, this POI, and all its attached cluster POI, will not show up.)
+
+          # SpawnPOINear: [PlayerSpawnerWater]  # THIS CONTROLS THE SPAWN - It there is no such POI to spawn next to, it will fail. (Intended.)
+          # SpawnPOINearRange: [100, 20000]     # (Spawn distance does not matter here)
+
+          NoShieldReload: True
+          SpawnResource: ["IronResource:1-2"]
+          SpawnResourceRange: [150,400]
+          Properties: 
+            - Key: Music
+              Value: SunnySkies      
+            - Key: RegenAfter
+              Value: 720 
+
+
+        # Extra ZIRAX CLUSTER ANCHOR ========
+
+
+        - GroupName: PlanetVesselBase 
+          Faction: Zirax  
+
+          PlanetVesselBaseSetup: PlanetVesselBaseSetup
+
+          IsImportant: True
+          BiomesExcluded: [ Plains ]
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOIAvoid: [VOIDSoulAnchor]  
+          SpawnPOIAvoidDistance: 46000 # (Bigger than any size class of DesertBurnt. Means, if VOID spawns, this POI, and all its attached cluster POI, will not show up.)
+
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 3 ]
+          ReserveCount: 3
+          TroopTransport: True
+          SpawnResource: ["NeodymiumResource:1-2"]
+          SpawnResourceRange: [80,100]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+        # TRADER CLUSTER ANCHOR ========
+
+        - GroupName: TraderMain 
+          Faction: PrennFederation    
+
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOIAvoid: [VOIDSoulAnchor]  
+          SpawnPOIAvoidDistance: 46000 # (Bigger than any size class of DesertBurnt. Means, if VOID spawns, this POI, and all its attached cluster POI, will not show up.)
+
+          NoShieldReload: True
+          Properties: 
+            - Key: Music
+              Value: AlteredPhase
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+## ========================================================================
+##                     POI SPAWNS: Factions
+## ========================================================================
+
+          # ================ RADOS ================
+          # ================ 
+
+        - GroupName: RadosDefenceT1Sand
+          Faction: Rados  
+          NoShieldReload: True
+          CountMinMax: [ 2, 2 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: True
+          SpawnPOINear: [DroneBaseT1]
+          SpawnPOINearRange: [200, 300]
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+
+          # ================ POLARIS ================
+          # ================ 
+
+          # ==== Cluster spawning text to trading station
+        - GroupName: PolarisLogisticsAux
+          Faction: ArkenianRepublic  
+          NoShieldReload: True
+          IsImportant: True
+          BiomesExcluded: [ LowMountains, LowMountains_1, Mountains ]
+          CountMinMax: [ 2, 3 ]
+          SpawnPOINear: [TS_Planet]
+          SpawnPOINearRange: [150, 300]
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: JunkT1
+          Faction: None  
+          BiomesExcluded: [ LowMountains, LowMountains_1, Mountains ]
+          CountMinMax: [ 3, 4 ]
+          SpawnPOINear: [TS_Planet]
+          SpawnPOINearRange: [150, 450]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: Ruins
+          Faction: ArkenianRepublic  
+          NoShieldReload: True
+          BiomesExcluded: [ LowMountains, LowMountains_1, Mountains ]
+          CountMinMax: [ 1, 2 ]
+          SpawnPOINear: [TS_Planet]
+          SpawnPOINearRange: [250, 500]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: Wreckage
+          Faction: ArkenianRepublic  
+          NoShieldReload: True
+          BiomesExcluded: [  LowMountains, LowMountains_1, Mountains ] 
+          CountMinMax: [ 1, 1 ]
+          SpawnPOINear: [TS_Planet]
+          SpawnPOINearRange: [400, 650]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+ 
+        - GroupName: PolarisDefenceSand
+          Faction: ArkenianRepublic   
+          NoShieldReload: True 
+          BiomesExcluded: [ LowMountains, LowMountains_1, Mountains ]
+          CountMinMax: [ 5, 6 ]
+          SpawnPOINear: [TS_Planet]
+          SpawnPOINearRange: [300, 400] 
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+ 
+         # Scattered Polaris Settlements around planet  ===
+        - GroupName: PolarisLogisticsAux
+          Faction: ArkenianRepublic  
+          IsScalingCount: True
+          CountMinMax: [ 3, 4 ]
+
+          SpawnPOIAvoid: [VOIDSoulAnchor]  
+          SpawnPOIAvoidDistance: 46000 # (Bigger than any size class of DesertBurnt. Means, if VOID spawns, this POI, and all its attached cluster POI, will not show up.)
+
+          DroneProb: 0.8 
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 3
+          TroopTransport: False
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+          # ================ POLARIS ================
+          # ================ 
+
+
+         # Cluster spawning next to TraderMain POI
+
+        - GroupName: TraderDefenseHQ 
+          Faction: PrennFederation    
+          NoShieldReload: True
+          CountMinMax: [ 1, 3 ]
+          SpawnPOINear: [TraderMain]
+          SpawnPOINearRange: [100,250]
+          Properties: 
+            - Key: Music
+              Value: AlteredPhase
+            - Key: RegenAfter
+              Value: 720 
+
+
+          # Random on planet
+        - GroupName: TraderSettlement
+          Faction: PrennFederation    
+          CountMinMax: [ 3, 5 ]
+
+          SpawnPOIAvoid: [VOIDSoulAnchor]  
+          SpawnPOIAvoidDistance: 46000 # (Bigger than any size class of DesertBurnt. Means, if VOID spawns, this POI, and all its attached cluster POI, will not show up.)
+
+          NoShieldReload: True
+          Properties: 
+            - Key: Music
+              Value: AlteredPhase
+            - Key: RegenAfter
+              Value: 720 
+
+         # One of the random POIs is better defended
+        - GroupName: TraderDefenseA 
+          Faction: PrennFederation    
+          NoShieldReload: True
+          CountMinMax: [ 1, 2 ]
+          SpawnPOINear: [TraderSettlement]
+          SpawnPOINearRange: [100,250]
+          Properties: 
+            - Key: Music
+              Value: AlteredPhase
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+          # ================ ZIRAX ================
+          # ================ 
+
+
+          # PlanetVesselBase cluster
+
+
+          # Storage
+        - GroupName: RadosAuxT1Sand
+          Faction: Rados  
+          NoShieldReload: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 0.9
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOINear: [PlanetVesselBase]
+          SpawnPOINearRange: [100, 250]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+          
+          # Defence
+        - GroupName: RadosDefenceT1Sand
+          Faction: Rados  
+          NoShieldReload: True
+          CountMinMax: [ 2, 4 ]
+          DroneProb: 0.7
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOINear: [PlanetVesselBase]
+          SpawnPOINearRange: [250, 400]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: CrashedShip
+          Faction: None  
+          CountMinMax: [ 0, 1 ]
+          DroneProb: 0.3
+          DronesMinMax: [ 1, 1 ]
+          ReserveCount: 0
+          TroopTransport: False
+          SpawnPOINear: [PlanetVesselBase] 
+          SpawnPOINearRange: [500, 700]
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+
+          # Zirax mining facilities ===
+
+          # === Power station / Refinery cluster ===
+        - GroupName: RadosMainSand
+          Faction: Rados  
+          IsImportant: True
+          BiomesExcluded: [ Plains ]
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOIAvoid: [VOIDSoulAnchor]  
+          SpawnPOIAvoidDistance: 46000 # (Bigger than any size class of DesertBurnt. Means, if VOID spawns, this POI, and all its attached cluster POI, will not show up.)
+
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 3 ]
+          ReserveCount: 2
+          TroopTransport: True
+          # SpawnResource: ["PromethiumResource:1-2"]
+          # SpawnResourceRange: [80,100]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: RadosAuxT1Sand
+          Faction: Rados  
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1
+          DronesMinMax: [ 3, 3 ]
+          ReserveCount: 2
+          TroopTransport: False
+          NoShieldReload: True
+          SpawnPOINear: [RadosMainSand]
+          SpawnPOINearRange: [100, 250]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+          # Defence
+        - GroupName: RadosDefenceT1Sand
+          Faction: Rados  
+          CountMinMax: [ 1, 2 ]
+          DroneProb: 0.7
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          NoShieldReload: True
+          SpawnPOINear: [RadosMainSand]
+          SpawnPOINearRange: [250, 400]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+          # Zirax military cluster close to PlanetVesselbase cluster ====
+
+          # Sub-CLUSTER ANCHOR
+        - GroupName: RadosBunker
+          Faction: Rados  
+          IsImportant: True
+          BiomesExcluded: [ Plains ] 
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 3 ]
+          ReserveCount: 5
+          TroopTransport: True
+          NoShieldReload: True
+          SpawnPOINear: [PlanetVesselBase] 
+          SpawnPOINearRange: [1500, 2000]
+          SpawnResource: ["CobaltResource:1-2"]
+          SpawnResourceRange: [80,100]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: RadosMainSand 
+          Faction: Rados  ´
+          BiomesExcluded: [ Plains ] 
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 3 ]
+          ReserveCount: 2
+          TroopTransport: True
+          NoShieldReload: True
+          SpawnPOINear: [RadosBunker]
+          SpawnPOINearRange: [200, 250]
+          # SpawnResource: ["PromethiumResource:1-1"]
+          # SpawnResourceRange: [80,100]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: RadosAuxT1Sand
+          Faction: Rados  
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1
+          DronesMinMax: [ 1, 3 ]
+          ReserveCount: 2
+          TroopTransport: True
+          NoShieldReload: True
+          SpawnPOINear: [RadosBunker]
+          SpawnPOINearRange: [150, 400]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: RadosDefenceT1Sand
+          Faction: Rados  
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 0.7
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          NoShieldReload: True
+          SpawnPOINear: [RadosBunker]
+          SpawnPOINearRange: [300, 550]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: JunkT1
+          Faction: None  
+          CountMinMax: [ 1, 1 ]
+          SpawnPOINear: [RadosBunker]
+          SpawnPOINearRange: [300, 650]
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+        # === General Zirax outposts ===
+
+        - GroupName: RadosAuxT1Sand
+          Faction: Rados  
+
+          BiomesExcluded: [Plains]
+          CountMinMax: [ 5, 7 ]
+          IsScalingCount: True
+          
+          SpawnPOIAvoid: [VOIDSoulAnchor]  
+          SpawnPOIAvoidDistance: 46000 # (Bigger than any size class of DesertBurnt. Means, if VOID spawns, this POI, and all its attached cluster POI, will not show up.)
+
+          DroneProb: 0.3
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: True
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+
+          # ================ CIVILIANS ================
+          # ================ 
+
+
+        - GroupName: CivilMain
+          Territory: False
+          Faction: Colonists                    #primarily for outside the territories
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOINear: [PlayerSpawnerWater]
+          SpawnPOINearRange: [100, 30000]  # CONTROLS SPAWNING - If this anchor POI is not there, then the Pirate POI will not appear (intended). See top of POI definitions for more info.
+
+          NoShieldReload: True
+          Properties:  
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: CivilSettlement 
+          Territory: False
+          Faction: Colonists                    #primarily for outside the territories
+          CountMinMax: [ 3, 4 ]
+
+          SpawnPOINear: [PlayerSpawnerWater]
+          SpawnPOINearRange: [100, 30000]  # CONTROLS SPAWNING - If this anchor POI is not there, then the Pirate POI will not appear (intended). See top of POI definitions for more info.
+
+          NoShieldReload: True
+          Properties:  
+            - Key: RegenAfter
+              Value: 720 
+
+        # - GroupName: CivilSettlement 
+        # #  Territory: False
+          # Faction: Main                    #fill up territories when CIV faction is not placed
+          # NoShieldReload: True
+          # CountMinMax: [ 3, 4 ]
+          # Properties:  
+            # - Key: RegenAfter
+              # Value: 720 
+
+
+
+          # ================ KRIEL ================
+          # ================ 
+
+          # Randomly scattered
+        - GroupName: KrielMain 
+          Faction: Kriel    
+          BiomesExcluded: [ Plains ] # Too close at poles
+          CountMinMax: [ 1, 2 ]
+          SpawnPOIAvoid: [KrielMain]  
+          SpawnPOIAvoidDistance: 800 # (Spreading them further apart
+
+          SpawnPOINear: [PlayerSpawnerWater]
+          SpawnPOINearRange: [100, 30000]  # CONTROLS SPAWNING - If this anchor POI is not there, then the Pirate POI will not appear (intended). See top of POI definitions for more info.
+
+          NoShieldReload: True
+          Properties: 
+            - Key: Music
+              Value: AlteredPhase
+            - Key: RegenAfter
+              Value: 720 
+
+          # Randomly scattered
+        - GroupName: KrielDefenseT1 
+          Faction: Kriel
+          BiomesExcluded: [ Plains ] # Too close at poles
+          CountMinMax: [ 3, 4 ]
+          IsScalingCount: True
+          SpawnPOIAvoid: [KrielDefenseT1]  
+          SpawnPOIAvoidDistance: 800 # (Spreading them further apart
+
+          SpawnPOINear: [PlayerSpawnerWater]
+          SpawnPOINearRange: [100, 30000]  # CONTROLS SPAWNING - If this anchor POI is not there, then the Pirate POI will not appear (intended). See top of POI definitions for more info.
+
+          NoShieldReload: True
+          Properties: 
+            - Key: Music
+              Value: AlteredPhase
+            - Key: RegenAfter
+              Value: 720 
+
+
+          # ================ PIRATES ================
+          # ================ 
+
+
+          # Randomly scattered
+        - GroupName: PiratesAuxDesert 
+          Faction: Pirates
+          BiomesExcluded: [ Plains ] # Too close at poles
+          CountMinMax: [ 0, 3 ]
+          SpawnPOIAvoid: [PiratesAuxDesert]  
+          SpawnPOIAvoidDistance: 2000 # (Spreading them further apart
+
+          SpawnPOINear: [PlayerSpawnerWater]
+          SpawnPOINearRange: [100, 30000]  # CONTROLS SPAWNING - If this anchor POI is not there, then the Pirate POI will not appear (intended). See top of POI definitions for more info.
+
+          Properties:  
+            - Key: RegenAfter
+              Value: 720 
+
+
+          # Randomly scattered
+        - GroupName: PiratesDefenseT2Desert 
+          Faction: Pirates
+          BiomesExcluded: [ Plains ] # Too close at poles
+          IsScalingCount: True
+          CountMinMax: [ 3, 4 ]
+          SpawnPOIAvoid: [PiratesDefenseT2Desert]  
+          SpawnPOIAvoidDistance: 800 # (Spreading them further apart
+
+          SpawnPOINear: [PlayerSpawnerWater]
+          SpawnPOINearRange: [100, 30000]  # CONTROLS SPAWNING - If this anchor POI is not there, then the Pirate POI will not appear (intended). See top of POI definitions for more info.
+
+          NoShieldReload: True 
+          Properties:  
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+
+          # ================ LEGACY ================
+          # ================ 
+
+        - GroupName: Artifacts
+          Faction: TheLegacy      # (Faction exclusion zone will place this further away from other factions)
+          BiomesExcluded: [ Plains]
+          CountMinMax: [ 1, 1 ]
+          IsScalingCount: True
+          Properties:  
+            - Key: Music
+              Value: EvilWhispering  
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+
+
+    FixedPlayerStart:
+        - Mode: Creative
+          SubMode: Empty
+          Armor: ArmorLight
+          Pos: [ 0, 147, 0 ]
+          RotY: 160
+
+        - Mode: Creative
+          SubMode: Normal
+          Armor: ArmorLight
+          Pos: [ 0, 52, 0 ]
+          RotY: 30
+
+        - Mode: Debug
+          Pos: [ 0, 147, 0 ]
+          RotY: 160
+
+        - Mode: Survival
+          Spawn: EscapePod
+          # Spawn: Structure
+          # Structure: "Wreckage"
+          Armor: ArmorLight
+          Items: [ "SurvivalTent, Flashlight, AntibioticOintment:2, Bandages:2, StomachPills:2, PowerBar:2, EnergyDrink:1", "SurvivalTent, Flashlight, AntibioticOintment:1, Bandages:1, PowerBar:1", "SurvivalTent, Flashlight, Bandages:1", "#FreshStart: SurvivalTent, Flashlight, Bandages:1, WaterBottle: 1" ]
+
+# ==============================================================
+### Drones
+DroneBaseSetup: 
+    Random:
+        - GroupName: DroneBaseSetup
+          DronesMinMax: [ 3, 5 ]
+          # ReserveCount: 5
+          # DroneProb: 1.0
+          Difficulty: 6
+          PresetStyle: 3
+          #    0 = no drone attack base,
+          #    1 = day + 2 triggers (base power and turret),
+          #    2 = night + 2 triggers (base power and turret),
+          #    3 = at once + 2 triggers (base power and turret),
+          #    4 = night + turret trigger 
+
+          Stock:
+              - Name: DroneSmallFast01Minigun
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneSmallFast01Rocket
+                Amount: 100
+                Extra: 0  
+    
+              - Name: DroneBomberAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: EnemyDroneV2Plasma
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: ZiraxMinigun
+                Amount: 500
+                Extra: 3
+
+              - Name: ZiraxRocket
+                Amount: 500
+                Extra: 3
+
+              - Name: RipperDog
+                Amount: 150
+                Extra: 3
+
+              - Name: Mechanoid
+                Amount: 300
+                Extra: 3
+
+                
+          PlanetVesselBase:
+              Name: PlanetVesselBaseSetup
+              Position3D: [ 0, 102, 0]
+              BaseType: PlanetVesselBase
+              KeyId: 0
+              PlanetVessel:
+                - Name: PVZiraxT2
+                  Mission: PlanetPatrol
+                  FixedMaxSpeed: 10
+                  RespawnDelay: 5
+
+                  RangePatrolTask:
+                    Position3D: [ 1500, 80, 0 ]
+                    Radius: 800
+                    DistToGround: 80
+
+                  AttackCVCircleAround:
+                    DistToTarget: 210
+
+
+# Drones that patrol on whole planet 
+# Type determined by stock of drone base (default drone - type = 0)
+DroneSpawning:
+    Random:
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: -5000
+          Radius: 3000
+
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: -5000
+          Radius: 3000
+
+
+# ==============================================================
+
+SpawnRateZones:
+   - SpawnAt: [TS_Planet]    #'Peaceful' zone
+     Radius: 400
+     RadiusRandom: 100
+     RateMultiplyerCenter: 0.0
+     RateMultiplyerEdge: 1.0
+     AffectEnemies: true
+     Color: "0.0, 1.0, 0.0, 0.7"
+
+
+SpawnZones:
+
+
+
+
+     # ====================
+     # MARKER ZONES
+     # (To easily find important POI in the SSG  - - has no other function. 
+     # Please keep these active.)
+     # ====================
+
+   - SpawnAt: [PlayerSpawnerWater, VOIDSoulAnchor]  # Marker - Red
+     Radius: 600   # ((Set this to the range of the rocket turrets))
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 1.0, 1"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+   - SpawnAt: [PlayerSpawnerWater, VOIDSoulAnchor]  # Marker - Red
+     Radius: 50   # (Smaller area to see POI better in SSG)
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 1.0, 1"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+         
+   - SpawnAt: [PlayerSpawnerWater]  # Marker - Yellow (small)
+     Radius: 110
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 1.0, 1"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+   # ========== End of markers ==========
+
+   - SpawnAt: [ErestrumResource, PentaxidResource ]
+     # BiomesExcluded: [ LowMountains, LowMountains_1, Mountains ]
+     Radius: 150
+     RadiusRandom: 50
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.6
+     Color: "1.0, 1.0, 0.0, 0.8"
+     Entities:
+       - Names: [AlienAssassinGreysInfected]
+         Biomes: [CausticPlateau]
+         Amount: 200
+         Period: Day
+         DelayMinMax: [-1, -1]
+       - Names: [AlienBugs03]
+         Biomes: [CausticPlateau, CausticMountains, Volcano]
+         Amount: 300
+         Period: Day
+         DelayMinMax: [-1, -1]
+
+
+
+   - SpawnAt: [DroneBaseT1]
+     BiomesExcluded: [ LowMountains, LowMountains_1, Mountains ]
+     Radius: 10000
+     RadiusRandom: 50
+     RateMultiplyerCenter: 1
+     RateMultiplyerEdge: 1
+     Color: "1.0, 0.0, 0.0, 1.0"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [ZiraxMechanoidPatrol]
+         Biomes: [Mountains]
+         Amount: 10
+         Period: Always
+         DelayMinMax: [-1, -1]
+       - Names: [ZiraxRipperDogPatrol]
+         Biomes: [LowMountains_2, Mountains]
+         Amount: 8
+         Period: Always
+         DelayMinMax: [-1, -1]
+       - Names: [ZiraxMechanoidPatrol]
+         Biomes: [LowMountains_2]
+         Amount: 8
+         Period: Night
+         DelayMinMax: [-1, -1]
+
+
+
+
+   - SpawnAt: [DroneBaseT1, RadosBunker ]
+     BiomesExcluded: [ LowMountains, LowMountains_1, Mountains ]
+     Radius: 500
+     RadiusRandom: 50
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.6
+     Color: "1.0, 0.0, 0.0, 1.0"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [ZiraxMinigunPatrol, ZiraxRocketPatrol, ZiraxShotgunPatrol, ZiraxMechanoidPatrol]
+         Biomes: [Any]
+         Amount: 200
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+   - SpawnAt: [ PlanetVesselBase, RadosMain ]
+     BiomesExcluded: [ LowMountains, LowMountains_1, Mountains ]
+     Radius: 500
+     RadiusRandom: 25
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.6
+     Color: "1.0, 0.0, 0.0, 1.0"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [ZiraxMinigunPatrol, ZiraxShotgunPatrol, ZiraxCrawlerPatrol]
+         Biomes: [Any]
+         Amount: 50
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+   - SpawnAt: [ RadosAuxT1Sand ]
+     BiomesExcluded: [ LowMountains, LowMountains_1, Mountains ]
+     Radius: 100
+     RadiusRandom: 25
+     RateMultiplyerCenter: 0.3
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 0.0, 1.0" 
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [ZiraxShotgunPatrol, ZiraxCrawlerPatrol]
+         Biomes: [Any]
+         Amount: 10
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+
+### Creatures
+
+CreatureSpawning:
+    - Biomes: [CausticMountains, Volcano, CausticPlateau] 
+      Entities:
+        - Name: Overseers
+          Period: Night
+          Amount: 20
+          DelayMinMax: [20, 24]
+          Color: "1.0, 1.0, 0.3"
+        - Name: AlienBugs03   
+          Period: Always
+          Amount: 20
+          DelayMinMax: [20, 24]
+          Color: "1.0, 1.0, 0.7"
+        - Name: GolemsDesert   
+          Period: Night
+          Amount: 10
+          DelayMinMax: [20, 24]
+          Color: "1.0, 1.0, 0.7"
+        - Name: Otyughs   
+          Period: Always
+          Amount: 12
+          DelayMinMax: [20, 24]
+          Color: "1.0, 1.0, 0.7"
+
+
+
+
+    - Biomes: [LargeCrater]
+      Entities:
+        - Name: Otyughs
+          Period: Night
+          Amount: 12
+          DelayMinMax: [20, 24]
+        - Name: AlienBugs01
+          Period: Always
+          Amount: 12
+          DelayMinMax: [20, 24]
+
+
+    - Biomes: [Oasis, Shore]
+      Entities:
+        - Name: AlienBugs01
+          Period: Day
+          Amount: 10
+          DelayMinMax: [20, 24]
+        - Name: MegalonopsesBrown
+          Period: Night
+          Amount: 10
+          DelayMinMax: [20, 24]
+        - Name: Creepys
+          Period: Night
+          Amount: 10
+          Color: "1.0, 1.0, 0"
+          DelayMinMax: [20, 24]
+
+
+    - Biomes: [Flowers, FlowersEdge]
+      Entities:
+        - Name: MegalonopsesBrown
+          Period: Day
+          Amount: 10
+          DelayMinMax: [20, 24]
+        - Name: AlienBugs01
+          Period: Day
+          Amount: 10
+          DelayMinMax: [20, 24]
+        - Name: Creepys
+          Period: Night
+          Amount: 10
+          DelayMinMax: [20, 24]
+
+
+    - Biomes: [Dunes, LavaPlains, Plains, Plateau, DustBowl]
+      Entities:
+
+        - Name: Otyughs
+          Period: Night
+          Amount: 6
+          DelayMinMax: [20, 24]
+        - Name: WormsDesertLarge
+          Period: Always
+          Amount: 5
+          DelayMinMax: [20, 24]
+        - Name: RaptorHerd
+          Period: Day
+          Amount: 30
+          DelayMinMax: [20, 24]
+        - Name: AlienBugs03
+          Period: Day
+          Amount: 30
+          DelayMinMax: [20, 24]
+        - Name: MegalonopsesBrown
+          Period: Day
+          Amount: 10
+          DelayMinMax: [20, 24]
+        - Name: WormDesertHerd
+          Period: Always
+          Amount: 10
+          DelayMinMax: [20, 24]
+
+
+
+    - Biomes: [Wadi]
+      Entities:
+        - Name: AlienBugs02
+          Period: Always
+          Amount: 10
+          DelayMinMax: [20, 24]
+
+
+
+    - Biomes: [LowMountains_2]
+      Entities:
+        - Name: RipperDogsWildGroup
+          Period: Always
+          Amount: 8
+          DelayMinMax: [20, 24]
+        - Name: AlienAssassinsInfectedHerd
+          Period: Night
+          Amount: 10
+          DelayMinMax: [20, 24]
+
+    - Biomes: [Mountains]
+      Entities:
+        - Name: AlienAssassinsInfectedHerd
+          Period: Night
+          Amount: 10
+          DelayMinMax: [20, 24]
+
+
+

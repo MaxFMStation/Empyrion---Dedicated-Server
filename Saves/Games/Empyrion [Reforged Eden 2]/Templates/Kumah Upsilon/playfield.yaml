@@ -1,0 +1,616 @@
+PlayfieldType: Space
+TemperatureDay: -159
+Radiation: 7.59882307
+PlanetType: EdenSpace_POI_MiningT1_1
+AtmosphereEnabled: false
+FogCloudIntensity: 1
+CloudsSharpness: 1
+Description: >-
+  Type: [c][A0522D]Mining Site[-][/c] - [c][00ffff]Class 1[-][/c]
+
+  Gravitational Anomaly: [c][ffff00]Capital Vessels Restricted from warping to this sector.[-][/c]
+
+  Gravimetric anomalies indicate the presence of ore bearing asteroids.
+
+
+  [c][ffffff][i]Mining asteroids claimed by a faction is considered an act of war. Presence of POIs affected by galaxy faction territory.[/i][-][/c]
+PlayfieldLevel: 2
+BaseAttackCount: 0
+PlanetClass: EdenSpace_POI_MiningT1_1
+UseFixed: true
+Build: 4960
+AllowCV: false
+AllowBA: false
+Music: MorningLight
+LandClaimZone: Device
+POIs:
+  Fixed:
+  - Type: Eden_SectorAsteroidFieldThin
+    Name: Asteroid Field
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Copper
+    Prefab: AsteroidVoxel01Copper
+    Name: Copper Asteroid
+    Properties: &o0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -14897
+    - 21
+    - -14603
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Copper
+    Prefab: AsteroidVoxel03Copper
+    Name: Copper Asteroid
+    Properties: *o0
+    Pos:
+    - 1336
+    - -1
+    - 5040
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel02Silicon
+    Prefab: AsteroidVoxel02Silicon
+    Name: Silicon Asteroid
+    Properties: &o1
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 8765
+    - 46
+    - -5652
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel01Silicon
+    Prefab: AsteroidVoxel01Silicon
+    Name: Silicon Asteroid
+    Properties: *o1
+    Pos:
+    - -1584
+    - 36
+    - -2071
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel03Titan
+    Prefab: AsteroidVoxel03Titan
+    Name: Titan Asteroid
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -2604
+    - 15
+    - 4518
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: AsteroidVoxel02Sathium
+    Prefab: AsteroidVoxel02Sathium
+    Name: Sathium Asteroid
+    Properties:
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -19573
+    - 2
+    - 7213
+    Rot:
+    - 0
+    - 0
+    - 0
+  - Type: Eden_SectorNebulaRockField
+    Prefab: Eden_SectorNebulaRockField
+    Mode: Survival
+    Name: Rich Asteroid Field
+    InitPower: true
+    Faction: None
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT1_1
+    Mode: Survival
+    Name: Rich Neutronium Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: &o2
+    - Warlord
+    Properties: &o3
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 4320
+    - Key: MapMarker
+      Value: Neutral
+    Pos:
+    - 67.4232025
+    - 61.7912712
+    - -16.8805008
+    Rot:
+    - 187
+    - 285
+    - 304
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT1_3
+    Mode: Survival
+    Name: Rich Neutronium Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 55.0852699
+    - 9.14156532
+    - -43.8525314
+    Rot:
+    - 112
+    - 108
+    - 52
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_AsteroidRichT1_3
+    Mode: Survival
+    Name: Rich Neutronium Asteroids
+    InitPower: true
+    Faction: Eden_Resource
+    FactionTerritory: *o2
+    Properties: *o3
+    Pos:
+    - 4.02894115
+    - 50.5631523
+    - -52.4989128
+    Rot:
+    - 237
+    - 241
+    - 284
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1A
+    Mode: Survival
+    Name: Polaris Mining Vessel
+    InitPower: true
+    Faction: Eden_Defender
+    FactionTerritory:
+    - Warlord
+    Properties:
+    - Key: Discovery
+      Value: False
+    - Key: RegenAfter
+      Value: 360
+    Pos:
+    - 0
+    - 0
+    - -300
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI
+    Mode: Survival
+    Name: Dummy
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1E
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: &o4
+    - Warlord
+    Properties: &o5
+    - Key: MapDistance
+      Value: 3000
+    - Key: HudDistance
+      Value: 3000
+    - Key: MapMarker
+      Value: Neutral
+    - Key: RegenAfter
+      Value: 360
+    Pos:
+    - 244.338226
+    - 189.007858
+    - 7.47320461
+    Rot:
+    - 17
+    - 324
+    - 247
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1B
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -156.868835
+    - -173.84523
+    - 250.637207
+    Rot:
+    - 344
+    - 159
+    - 309
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1E
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - 57.5187721
+    - -182.073914
+    - -199.290436
+    Rot:
+    - 121
+    - 160
+    - 314
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1E
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - 502.192383
+    - 177.024261
+    - 336.69754
+    Rot:
+    - 126
+    - 264
+    - 166
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1C
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - 366.71991
+    - -144.246521
+    - -386.540344
+    Rot:
+    - 19
+    - 352
+    - 235
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1D
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -54.2559776
+    - -114.540825
+    - 220.119705
+    Rot:
+    - 247
+    - 190
+    - 141
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1E
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -48.3351479
+    - -150.022522
+    - 213.030411
+    Rot:
+    - 64
+    - 254
+    - 210
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1B
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - 306.269104
+    - 67.6818542
+    - 572.736816
+    Rot:
+    - 313
+    - 295
+    - 285
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1C
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -122.983238
+    - -76.0322876
+    - 224.462067
+    Rot:
+    - 16
+    - 43
+    - 295
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1D
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -32.233181
+    - 246.861938
+    - -204.216095
+    Rot:
+    - 154
+    - 227
+    - 292
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1B
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -48.6190414
+    - -408.785187
+    - -171.600876
+    Rot:
+    - 112
+    - 13
+    - 314
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1C
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -137.373734
+    - 374.043549
+    - 302.026276
+    Rot:
+    - 164
+    - 75
+    - 14
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1E
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - -345.683685
+    - 181.148376
+    - -306.111206
+    Rot:
+    - 215
+    - 0
+    - 53
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1B
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - 399.374207
+    - -28.9536781
+    - -21.5155087
+    Rot:
+    - 47
+    - 66
+    - 89
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1D
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - 139.184402
+    - -260.125153
+    - 131.497559
+    Rot:
+    - 36
+    - 201
+    - 268
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BAO_MiningT1_1D
+    Mode: Survival
+    Name: Metallic Crystals
+    InitPower: true
+    Faction: None
+    FactionTerritory: *o4
+    Properties: *o5
+    Pos:
+    - 309.726105
+    - 418.98053
+    - 313.351349
+    Rot:
+    - 345
+    - 119
+    - 77
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI4
+    Mode: Survival
+    Name: Dummy
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 250
+    - 50
+    - -250
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI4
+    Mode: Survival
+    Name: Dummy
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - -250
+    - 0
+    - -250
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI4
+    Mode: Survival
+    Name: Dummy
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    - Key: RegenAfter
+      Value: 720
+    Pos:
+    - 0
+    - -50
+    - 300
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+  - Type: BA_Alien
+    Prefab: Eden_BA_DummyPOI
+    Mode: Survival
+    Name: Dummy
+    InitPower: true
+    Faction: Warlord
+    Properties:
+    - Key: MapDistance
+      Value: 0
+    - Key: HudDistance
+      Value: 0
+    Pos:
+    - 0
+    - 0
+    - 0
+    Rot:
+    - 0
+    - 0
+    - 0
+    SpaceDefenseOverrideDefaults: true
+DroneBaseSetup:
+  Fixed:
+  - Pos:
+    - -2518.67261
+    - 2437
+    - -6350.78809
+    DroneOnDuty: []
+    SpaceVessel: []

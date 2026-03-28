@@ -1,0 +1,1103 @@
+---
+Seed: 8
+PlanetSize: 3
+PlanetAxis: 5
+TemperatureMinMax: [10, 55]
+TemperatureNight: 10
+HumidityMinMax: [0, 0.9]
+SeaLevel: 0
+TerrainLevel: 30
+BaseLevel: 30  #10 for pics
+LandWaterRatio: 0
+TemperatureHeightRange: [154, 113]
+TemperatureGradientRange: [0.75, 0.03]
+TemperatureNoiseFac: 0.6
+HumidityHeightFac: [10, 390]
+HumidityNoiseFac: 0.97
+
+Gravity: -5.335129
+Radiation: 14.27719
+AtmosphereDensity: 0
+AtmosphereO2: 0
+AtmosphereBreathable: False
+GroundFogIntensity: 0
+GroundFogHeight: 0
+AtmosphereFog: 0
+PvP: False
+PlayfieldLevel: 0
+
+Water: WaterGreen
+Music: desert
+
+TerrainHeightMapMax: 490
+
+BiomeStampTries: 500
+
+Biome:
+   - BiomeClusterData:
+         - Name: Pole
+           IgnoreForcedBiome: True
+           Weather: PoleFog
+           Texture: [5, 10, 0.5]
+           SelectionCriteria:
+               - "+Lat > 0.975"
+           Color: [1, 0.54, 0.18]
+           StampProb: 1
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+           AmbientSound: ArcticLowPlains
+           Decorations:
+           Grass:
+
+         - Name: Mountains
+           IgnoreForcedBiome: True
+           Texture: [3, 3, 0.7, 10, 10, 0.5, 0.2]
+           Texture: [10, 10, 0.7, 10, 10, 0.5, 0.2]
+           
+           
+           UndergroundLayers:
+           
+           
+               - [3, 2]
+               - [10, 200]
+               - [9, -1]
+               - [10, 1]
+           SelectionCriteria:
+               - "Height > 140"
+           Color: [0.6, 0.6, 0.6]
+           StampProb: 0.20           # ================
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapOther
+           StampTries: 0
+           Stamps:
+               - RiftLava_1_BM, 0.7
+               - RiftLava_1, 0.4
+               # - MountainEroded_01_V2, 0.5 1,2,3,4
+               - MountainPlateau_01_sp, 0.4, 1,2,3,4
+               
+               
+               
+           AmbientSound: Mountains
+
+           Decorations:
+               - [RockGrey01Large, 0.005]
+               - [RockGrey02Large, 0.005]
+               # - [Snakeweed, 0.003]
+               - [CrystalStraight, 0.00002, Free]
+           Grass:
+               # - Name: GrassBrown06
+                 # Density: 0.5
+                 # YScale: 0
+                 # Preset: GrassDense
+               # - Name: Plant01Brown
+                 # Density: 0.001
+                 # YScale: 0
+                 # Preset: GrassDense
+
+         - Name: PlateauMain
+           IgnoreForcedBiome: True
+           Texture: [5, 4, 0.55, 2, 10, 0.5, 0]
+           UndergroundLayers:
+               - [11, 1]
+               - [10, 200]
+               - [9, -1]
+               - [10, 1]
+           SelectionCriteria:
+               - "Height > 50"
+           Color: [0.6, 1, 0.6]
+           StampProb: 0.02
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+               - MountainPlateau_01_sp, 0.1, 1,2,3,4
+               # - MountainRadiated_01, 0.1
+           Decorations:
+           Grass:
+
+         - Name: PlateauPreparer
+           IgnoreForcedBiome: True
+           # Texture: [6, 5, -0.49]
+           Texture: [6, 5, -0.49]
+           
+           UndergroundLayers:
+               - [6, 10]
+               - [11, 15]
+               - [10, 20]
+               - [9, -1]
+               - [10, 1]
+           SelectionCriteria:
+               - "Height < 30"
+               - "Temperature > 15"
+               - "Humidity > 0.7"
+               - "-Lat > -0.5"
+           Color: [1, 0.8, 0]
+           StampProb: 0.03
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+               - MountainPlateau_01_sp, 0.05, 1,2,3,4
+           AmbientSound: ArcticLowPlains
+           Decorations:
+               - [PromethiumStone, 0.02, Tree]
+           Grass:
+
+         - Name: LowFlats
+           IgnoreForcedBiome: True
+           # Texture: [2, 3, 0.2, 10, 9, 0.5, 0.5]
+           Texture: [2,3,0.2, 10,9,1, 0.5]
+           
+           
+           UndergroundLayers:
+               - [10, 20]
+               - [9, -1]
+               - [10, 1]
+           SelectionCriteria:
+               - "Height > 1"
+           Color: [0.4, 0.4, 0.6]
+           StampProb: 0.2
+           StampForcesBiome: False
+           StampForcesBiomeType: OverlapAll
+           StampTries: 0
+           Stamps:
+               - Hollow_01_SUB, 0.05
+               - Flats_1a, 0.05
+               - Pools_01, 0.05
+               - Spring_01, 0.07
+               # - MountainRadiated_01, 0.002
+               - AlienSpire_01, 0.9
+               - AlienGroundSlick_01, 0.15
+           AmbientSound: DesertHighPlains
+           Decorations:
+               - [DesertRock1, 0.002, Free]
+               - [DesertRock2, 0.002, Free]
+               - [Boulder1, 0.0005, Free]
+               - [Boulder2, 0.0005, Free]
+               - [Boulder3, 0.0005, Free]
+               - [Boulder4, 0.0007, Free]
+               - [Boulder5, 0.0007, Free]
+               - [RockResourceGold, 0.0008, Free]
+           Grass:
+               # - Name: GrassBrown06
+                 # Density: 0.1
+                 # YScale: 0
+                 # Preset: GrassDense
+
+         - Name: LowMountains
+           Texture: [2, 1, 0.55, 10, 9, 0.5, 0.8]
+           UndergroundLayers:
+               - [2, 2]
+               - [10, 80]
+               - [9, -1]
+               - [10, 1]
+           SelectionCriteria:
+               - "Height > 260"
+           Color: [0.4, 0.4, 0.4]
+           StampProb: 1
+           StampForcesBiome: True
+           StampForcesBiomeType: OverlapOff
+           StampTries: 15
+           Stamps:
+               # - _MountainsRadzone_01_A_450x300_SUB, 0.4
+               - AlienSpire_01, 0.9
+               - AlienGroundSlick_01, 0.15
+           AmbientSound: DesertCricket
+           Decorations:
+               - [DesertRock1, 0.002, Free]
+               - [DesertRock2, 0.002, Free]
+               - [RealRock1, 0.0003, Free]
+               - [RockGrey01Large, 0.0007, Plant]
+               - [RockGrey02Large, 0.0007, Plant]
+               - [Boulder1, 0.0001, Free]
+               - [Boulder2, 0.0001, Free]
+               - [Boulder3, 0.0001, Free]
+               - [Boulder4, 0.00008, Free]
+               - [CrystalStraight, 0.0001, Free]
+               - [RockResourceSilicon, 0.0006, Free]
+               - [RockResourceIron, 0.0004, Free]
+           Grass:
+
+
+
+
+# Playfield Configuration
+# IMPORTANT: YAML files use spaces as indentation. Please don't use TABs - tab indentation is forbidden: http://yaml.org/faq.html
+
+
+
+PvP: True                 
+
+Description: |
+  An ice world that slowly gets melted and sublimated away by the star's intense flares. 
+  
+  ... After all these millions of years, the regions that resist or reflect light better, will be left standing, as ''mountains''.
+
+
+PlanetType: RadiatedIce
+PlayfieldType: Planet               
+Difficulty: 2                       
+
+
+
+# ==============================================================
+
+
+# Atmosphere and Sky
+
+AtmosphereEnabled: True
+
+DayLightIntensity: 0.55
+NightLightIntensity: 0.45
+
+
+
+
+AtmosphereColor: "0.19, 0.26, 0.35"
+
+SkyColor: "0.90, 0.5, 0.3"
+
+SkyHorizonColor: "1, 0.2, 0"
+
+
+# Light
+DayLightIntensity: 0.55   #1.4
+NightLightIntensity: 0.45
+
+#LightZenithColor: "1, 0.95, 0.85"
+#LightZenithColor: "1, 0.7, 0.7"
+#LightZenithColor: "0.85, 0.55, 0.55"  # Reddish
+LightZenithColor: "0.65, 0.65, 0.75"   # PaleBlue
+
+# LightZenithColor: "1.65, 1.65, 1.75"   # Glaring PaleBlue
+# LightZenithColor: "1.45, 1.55, 2.05"   #
+# LightZenithColor: "1.35, 1.55, 2.15"   #
+LightZenithColor: "2.05, 2.25, 3.15"   #
+
+#LightHorizonColor: "1, 0.5, 0"
+LightHorizonColor: "1, 0.5, 0.2"       # Orange
+
+
+#NightLightColor: "0.78, 0.78, 1"
+NightLightColor: "1, 0.2, 0"            # Red
+
+DayShadowStrength: 1
+NightShadowStrength: 1
+
+# Sun
+SunFlare: EnvironmentalEffects/SunFlareBlue       # Choose from pre-selection: SunFlareBlue, SunFlarePurple, SunFlareRed, SunFlareRedSpace, SunFlareWhite, SunFlareWhite2, SunFlareWhite3, SunFlareWhite3Space, SunFlareWhite4, SunFlareWhite4Space, SunFlareWhiteMoon, SunFlareWhiteSpace, SunFlareYellow, SunFlareYellow2, SunFlareYellow3
+# SunFlare: EnvironmentalEffects/SunFlareBlue
+
+# ==============================================================
+
+
+# Fog
+AtmosphereFog: 0.99
+# FogColor: "0.0, 0,0, 0.0"
+# FogColor: "0.0, 0,0, 0.5"    # Slight blue color will make the sunset rays colourful blue-pink?
+FogColor: "0.0, 0.05, 0.08"     # fixed typo
+
+FogCloudIntensity: 0.8
+GroundFogIntensity: 0
+GroundFogHeight: 0
+
+# Clouds
+CloudsDensity: 0.1
+CloudsSharpness: 0.1
+CloudsBrightness: 0.7
+CloudsOpacity: 0.4
+
+CloudsZenithColor: "1.0, 0.5, 0.6"
+CloudsHorizonColor: "1, 0.3, 0.1"
+
+# Wind Speed
+WindSpeed: 3
+
+
+
+# ==============================================================
+
+
+# Special Effects 
+SpecialEffectsLocal:
+
+  - Name: EnvironmentalEffects/Sparks              # The ground boils away...
+    Biome: [ LowFlats, PlateauPreparer ]
+    Time: Day
+    MaxHeight: 10
+
+
+
+SpecialEffectsGlobal:
+# Weather
+  - Name: Clear      # Will remove 'space view clouds'
+    Type: Weather
+    InitialDelay: 0
+    Delay: 2
+    Lifetime: 1200
+
+
+# Global Effects
+  - Name: MeteorShower
+    Biome: [ Mountains, PlateauMain, PlateauPreparer ]
+    Time: Always
+    InitialDelay: 3.5
+    Delay: 5
+    Lifetime: 60
+    PlyDist: 200
+    SpawnY: 100
+    Struct: Avoid
+
+
+
+
+# ==============================================================
+
+### Resource Deposits
+RandomResources:
+    - Name: IronResource # Very poor and shallow
+      Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, Dust, DustEdge, DeepDust ]
+      IsScalingCount: True
+      CountMinMax: [ 3, 5 ]
+      SizeMinMax: [ 5, 6 ]
+      DepthMinMax: [ 3, 7 ]
+      DroneProb: 0.3
+      MaxDroneCount: 1
+
+    - Name: MagnesiumResource  # Mountains, shallow, very poor
+      Biome: [ Mountains, Regolith, RegolithEdge ]
+      IsScalingCount: True 
+      CountMinMax: [ 1, 2 ]
+      SizeMinMax: [ 2, 3 ]
+      DepthMinMax: [ 5, 10 ]
+      DroneProb: 0.7
+      MaxDroneCount: 1 
+      
+    - Name: MagnesiumResource  # Below ice; bigger -> Needs HV excavator or autominer
+      Biome: [ Regolith, RegolithEdge, DustCenter ]
+      IsScalingCount: True 
+      CountMinMax: [ 1, 2 ]
+      SizeMinMax: [ 6, 7 ]
+      DepthMinMax: [ 70, 80 ]
+      DroneProb: 0.2
+      MaxDroneCount: 1 
+
+
+    - Name: PromethiumResource  # Will be grabbed by POI. - - Otherwise has an extremely small chance to spawn (due to tiny target biome)
+      # IsScalingCount: True
+      Biome: [ CrustedIce, DeepDust ]
+      CountMinMax: [ 1, 1 ]
+      SizeMinMax: [ 5, 6 ]
+      DroneProb: 1
+      MaxDroneCount: 2
+      DepthMinMax: [ 5, 10 ]
+      # DistTypeCylinder:
+        # MaxRadius: 13
+        # YVariance: 10
+
+    # - Name: PentaxidResource
+      # IsScalingCount: True
+      # CountMinMax: [ 4, 5 ]
+      # SizeMinMax: [ 2, 3 ]
+      # DroneProb: 0.6
+      # MaxDroneCount: 2
+      # DepthMinMax: [ 0, 5 ]
+      # DistTypeCylinder:
+        # MaxRadius: 13
+        # YVariance: 10
+
+### Resource Asteroids
+AsteroidResources:
+     - Name: IronResource
+       Threshold: 0.1
+       Amount: 0.1
+
+### POIs
+POIs:
+    Random:
+
+
+          # Helper POI
+        - GroupName: SignalMarker01  # Decides the location of a civilisation cluster
+          Faction: None
+          IsImportant: True
+          Biome: [Regolith, RegolithEdge, Cliffs, CrustedIce, LargeCrater] 
+          CountMinMax: [ 1, 1]
+          PlaceAt: Terrain, OnWater
+          # FactionTerritory: [All] 
+          Territory: False
+          SpawnPOIAvoid: [ START ]
+          SpawnPOIAvoidDistance: 2500 
+          SpawnPOINear: [START] 
+          SpawnPOINearRange: [2500, 2600]
+
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+            - Key: Discovery
+              Value: True
+            - Key: HudDistance
+              Value: 0
+            - Key: MapDistance
+              Value: 0
+
+
+       # Salvage junk ================ # Things in the dust zone have reduced detection range due to radiation
+
+
+
+
+        - GroupName: JunkT2  # Ruins to civ cluster, but in the dust zone
+          # Biome: [ DustEdge, DustCenter ]
+          Faction: None
+          CountMinMax: [ 7, 7 ]
+          IsScalingCount: True
+          DroneProb: 0.1
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOIAvoid: [JunkT2]
+          SpawnPOIAvoidDistance: 300
+          SpawnPOINear: [SignalMarker01 ]
+          SpawnPOINearRange: [0, 400]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+         # ============= DUST JUNK ============
+        - GroupName: JunkT1
+          Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, DeepDust, CrustedIce ]
+          Faction: None      
+          CountMinMax: [15, 20 ]
+          IsScalingCount: True
+          DroneProb: 0.2
+          DronesMinMax: [ 1, 1]
+          ReserveCount: 0
+          TroopTransport: False
+          # SpawnPOIAvoid: [ChainAnchor06, ChainAnchor01]
+          # SpawnPOIAvoidDistance: 1500
+          SpawnPOINear: [START ]
+          SpawnPOINearRange: [0, 1000 ]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+        - GroupName: JunkT3_Engine
+          Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, DeepDust, CrustedIce ]
+          Faction: None      
+          CountMinMax: [1, 3 ]
+          IsScalingCount: True
+          DroneProb: 0.2
+          DronesMinMax: [ 1, 1]
+          ReserveCount: 0
+          TroopTransport: False
+          # SpawnPOIAvoid: [ChainAnchor06, ChainAnchor01]
+          # SpawnPOIAvoidDistance: 1500
+          SpawnPOINear: [START ]
+          SpawnPOINearRange: [0, 1000 ]
+          
+          # AuxiliaryPOIs: [CV_ClaimShell2]
+          
+          
+          InitPower: False
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+          # # Claim-able & rebuildable vessel shells (Placeholder)
+        # - GroupName: OPVWarlordT5  # 
+          # Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, DeepDust, CrustedIce ]
+          # Type: CV_Player
+          # Faction: None
+          # CountMinMax: [ 2, 2 ]
+          # IsScalingCount: True
+          # DroneProb: 1.0
+          # DronesMinMax: [ 1, 2 ]
+          # ReserveCount: 2
+          # TroopTransport: True
+          # SpawnPOIAvoid: [OPVWarlordT5]
+          # SpawnPOIAvoidDistance: 300
+          # SpawnPOINear: [START ]
+          # SpawnPOINearRange: [0, 1000]
+          # Properties: 
+            # - Key: MapMarker
+              # Value: Neutral
+            # - Key: HudDistance
+              # Value: 250
+            # - Key: MapDistance
+              # Value: 250
+            # # - Key: RegenAfter
+              # # Value: 720
+
+
+        - GroupName: PlatformShellSpawnLarge  # chg ADDED
+          Biome: [ DustCenter, DeepDust, CrustedIce ]
+          Faction: None
+          CountMinMax: [2, 2 ]
+          IsImportant: True
+
+          IsScalingCount: True
+          DroneProb: 0.2
+          DronesMinMax: [ 1, 1]
+          ReserveCount: 0
+          TroopTransport: False
+          SpawnPOIAvoid: [PlatformShellSpawnLarge]
+          SpawnPOIAvoidDistance: 300
+          SpawnPOINear: [START ]
+          SpawnPOINearRange: [0, 2000 ]
+          
+          AuxiliaryPOIs: [CV_ClaimShell2]  # (Plz keep; needed to override the 'spawn distance' protection, despite of the CV not being a true auxPOI)
+
+
+          InitPower: False
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: Discovery
+              Value: True
+            - Key: HudDistance
+              Value: 0
+            - Key: MapDistance
+              Value: 0
+            - Key: RegenAfter
+              Value: 720
+
+
+          # Claim-able & rebuildable vessel shells (Placeholder)
+        - GroupName: CV_ClaimShell2  # 
+          Biome: [ DustCenter, DeepDust, DustBottom ]
+          Type: CV_Player
+          Faction: None
+          CountMinMax: [ 1, 1 ]  # Keep as 1, or else vessels spawn on top of each other
+          
+          IsImportant: True
+          # # UseEachGroupPoiOnlyOnce: True  # Diverse spawns  # chg ADDED - Does not work with AuxPOI well?
+          # # IsScalingCount: True
+          # DroneProb: 1.0
+          # DronesMinMax: [ 1, 2 ]
+          # ReserveCount: 2
+          # TroopTransport: True
+          # # SpawnPOIAvoid: [CV_ClaimShell2]
+          # # SpawnPOIAvoidDistance: 300
+          # # SpawnPOINear: [START ]
+          # # SpawnPOINearRange: [0, 3000]
+          
+          SpawnPOINear: [PlatformShellSpawnLarge ]
+          SpawnPOINearRange: [0, 5]
+
+
+          # IsAuxPOI: True #######  Will turn it into a BA, keep off
+          
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            # - Key: HudDistance
+              # Value: 250
+            # - Key: MapDistance
+              # Value: 250
+            # - Key: RegenAfter
+              # Value: 720
+
+
+
+
+          # Claim-able & rebuildable vessel shells (Placeholder) - Second spawn
+        - GroupName: CV_ClaimShell2  # 
+          Biome: [ DustCenter, DeepDust, DustBottom ]
+          Type: CV_Player
+          Faction: None
+          # CountMinMax: [ 2, 2 ]
+          CountMinMax: [ 1, 1 ]
+          
+          IsImportant: True
+          # # UseEachGroupPoiOnlyOnce: True  # Diverse spawns  # chg ADDED - Does not work with AuxPOI well?
+          # # IsScalingCount: True
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: True
+          SpawnPOIAvoid: [CV_ClaimShell2]
+          SpawnPOIAvoidDistance: 200
+          SpawnPOINear: [PlatformShellSpawnLarge ]
+          SpawnPOINearRange: [0, 2]
+
+
+          # IsAuxPOI: True #######  Will turn it into a BA, keep off
+          
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            # - Key: HudDistance
+              # Value: 250
+            # - Key: MapDistance
+              # Value: 250
+            # - Key: RegenAfter
+              # Value: 720
+
+
+
+        - GroupName: Ruins  # chg ADDED
+          Faction: None
+          CountMinMax: [2, 2 ]
+          IsScalingCount: True
+          DroneProb: 0.2
+          DronesMinMax: [ 1, 1]
+          ReserveCount: 0
+          TroopTransport: False
+          SpawnPOIAvoid: [Ruins]
+          SpawnPOIAvoidDistance: 150  # !! Careful with spawning too close! Keep distance to the AuxPOI.
+          SpawnPOINear: [PlatformShellSpawnLarge ]
+          SpawnPOINearRange: [100, 180 ]
+
+          InitPower: False
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            # - Key: Discovery
+              # Value: True
+            - Key: HudDistance
+              Value: 150
+            - Key: MapDistance
+              Value: 150
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+        # # - GroupName: CV_ClaimShell2  # 
+          # # Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, DeepDust, CrustedIce ]
+          # # Type: BA_Player
+          # # Faction: None
+          # # CountMinMax: [ 2, 2 ]
+          # # IsScalingCount: True
+          # # DroneProb: 1.0
+          # # DronesMinMax: [ 1, 2 ]
+          # # ReserveCount: 2
+          # # TroopTransport: True
+          # # SpawnPOIAvoid: [OPVWarlordT5]
+          # # SpawnPOIAvoidDistance: 300
+          # # SpawnPOINear: [START ]
+          # # SpawnPOINearRange: [0, 1000]
+          # # Properties: 
+            # # # - Key: MapMarker
+              # # # Value: Neutral
+            # # - Key: HudDistance
+              # # Value: 250
+            # # - Key: MapDistance
+              # # Value: 250
+            # # # - Key: RegenAfter
+              # # # Value: 720
+
+
+
+
+
+
+
+        - GroupName: JunkT1
+          # Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, DeepDust, CrustedIce ]
+          Faction: None      
+          CountMinMax: [7, 10 ]
+          IsScalingCount: True
+          # SpawnPOIAvoid: [ChainAnchor06, ChainAnchor01]
+          # SpawnPOIAvoidDistance: 1500
+          SpawnPOINear: [OPVWarlordT5 ]
+          SpawnPOINearRange: [0, 150 ]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+        - GroupName: CrashedShip  # Centered at dust area
+          Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, DeepDust, CrustedIce ]
+          Faction: None
+          CountMinMax: [ 6, 8 ]
+          IsScalingCount: True
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOIAvoid: [CrashedShip]
+          SpawnPOIAvoidDistance: 300
+          SpawnPOINear: [START ]
+          SpawnPOINearRange: [300, 1800]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+        - GroupName: JunkT1
+          Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, Dust, DustEdge ]
+          Faction: None      
+          CountMinMax: [ 10, 12 ]
+          IsScalingCount: True
+          DroneProb: 0.2
+          DronesMinMax: [ 1, 1]
+          ReserveCount: 0
+          TroopTransport: False
+          # SpawnPOIAvoid: [ChainAnchor06, ChainAnchor01]
+          # SpawnPOIAvoidDistance: 1500
+          SpawnPOINear: [START ]
+          SpawnPOINearRange: [0, 3000]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: HudDistance
+              Value: 250
+            - Key: MapDistance
+              Value: 250
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+        # (Crashed vessels elsewhere)
+        - GroupName: CrashedShip
+          Biome: [ SmallCrater, SmallCrater_1, LargeCrater ]
+          Faction: None      
+          CountMinMax: [ 3, 5 ]
+          IsScalingCount: True
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOIAvoid: [CrashedShip]
+          SpawnPOIAvoidDistance: 500
+          # SpawnPOINear: [START ]
+          # SpawnPOINearRange: [0, 3000]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: HudDistance
+              Value: 250
+            - Key: MapDistance
+              Value: 250
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+
+        # Civ cluster general clutter =====
+        - GroupName: JunkT1
+          Biome: [ SmallCrater, SmallCrater_1, LargeCrater, DustCenter, Dust, DustEdge ]
+          Faction: None      
+          CountMinMax: [4, 6 ]
+          IsScalingCount: True
+          DroneProb: 0.2
+          DronesMinMax: [ 1, 1]
+          ReserveCount: 0
+          TroopTransport: False
+          # SpawnPOIAvoid: [ChainAnchor06, ChainAnchor01]
+          # SpawnPOIAvoidDistance: 1500
+          SpawnPOINear: [SignalMarker01 ]
+          SpawnPOINearRange: [0, 500 ]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: HudDistance
+              Value: 250
+            - Key: MapDistance
+              Value: 250
+            - Key: RegenAfter
+              Value: 720
+
+
+        - GroupName: CrashedShip  # Junk close to civ cluster, but in the dust zone
+          Biome: [ DustEdge, DustCenter ]
+          Faction: None      
+          CountMinMax: [ 5, 5 ]
+          IsScalingCount: True
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          SpawnPOIAvoid: [CrashedShip]
+          SpawnPOIAvoidDistance: 300
+          SpawnPOINear: [SignalMarker01 ]
+          SpawnPOINearRange: [0, 1000]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: HudDistance
+              Value: 250
+            - Key: MapDistance
+              Value: 250
+            - Key: RegenAfter
+              Value: 720
+
+
+
+# 
+
+         # Zirax Ghyst ======
+
+        - GroupName: DroneBaseT1          #CommandCenter
+          Faction: Zirax  
+          NoShieldReload: True
+          IsCommandCenter: True
+          DroneBaseSetup: DroneBaseSetup
+          CountMinMax: [ 0, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 4, 5 ] 
+          ReserveCount: 5
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+        # - GroupName: PolarisLavaMining
+        # - GroupName: PolarisLavaMiningAux
+
+
+        - GroupName: GhystAuxT1
+          Faction: Zirax  
+          NoShieldReload: True
+          CountMinMax: [ 10, 10 ]
+          IsScalingCount: True 
+          DroneProb: 0.7
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: False
+          # SpawnResource: ["PentaxidResource:0-1"]
+          # ResourceDistance: 400
+          SpawnPOINear: [SignalMarker01 ]
+          SpawnPOINearRange: [0, 500]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+
+
+
+
+    FixedPlayerStart:
+        - Mode: Debug
+          Pos: [ 2000, 70, 0 ]
+          RotY: 125
+          Armor: ArmorMedium
+
+        - Mode: Survival
+          Pos: [ 2000, 70, 0 ]
+          RotY: 125
+          Armor: ArmorMedium
+
+
+
+
+
+### Drones
+DroneBaseSetup:
+    Random:
+        - GroupName: DroneBaseSetup
+          Difficulty: 0
+          PresetStyle: 0
+          Stock:
+              - Name: DroneSmallFast01Rocket
+                Amount: 100
+                Extra: 0
+
+              - Name: DroneSmallFast01Minigun
+                Amount: 200
+                Extra: 0
+
+              - Name: DroneLargeSlow01Minigun
+                Amount: 100
+                Extra: 0
+
+              - Name: DroneSmallSlow01Cannon
+                Amount: 200
+                Extra: 0
+
+              - Name: DroneSmallAttackBase
+                Amount: 300
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: ZiraxMinigun
+                Amount: 500
+                Extra: 3
+
+              # - Name: RipperDog  # No atmosphere. But Zirax wear at least masks.
+                # Amount: 400
+                # Extra: 3
+
+              - Name: ZiraxRocketPatrol
+                Amount: 100
+                Extra: 3
+                
+DroneSpawning:
+    Random:
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: -5000
+          Radius: 2000
+    
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: -2500
+          Radius: 1500
+
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: 2500
+          Radius: 1500
+          
+        - DronesMinMax: [ 5, 10 ]
+          CenterX: 5000
+          Radius: 2000
+
+
+
+SpawnRateZones: 
+
+
+
+      # # All creatures next to the dronebase already got killed.
+   # - SpawnAt: [PiratesDroneBase]
+     # Radius: 250
+     # RadiusRandom: 0
+     # RateMultiplyerCenter: 0.0
+     # RateMultiplyerEdge: 1.0
+     # AffectEnemies: true
+     # Color: "0.0, 1.0, 0.0, 0.7" 
+
+
+
+SpawnZones:
+
+
+     # ====================
+     # MARKER ZONES
+     # (To easily find important POI in the SSG  - - has no other function. 
+     # Please keep these active.)
+     # ====================
+
+   - SpawnAt: [START]  # Marker
+     Radius: 2500
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "0.0, 0.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+   - SpawnAt: [SignalMarker01]  # Marker - Civilisation cluster
+     Radius: 600
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+   - SpawnAt: [CrashedShip]  # Marker - Civilisation cluster
+     Radius: 120
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+
+   - SpawnAt: [PiratesDroneBase, PiratesMain]  # Marker
+     Radius: 500
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "0.0, 0.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+   - SpawnAt: [PiratesDroneBase]  # Marker
+     Radius: 900
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "0.0, 0.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+
+
+     # ====================
+     # TROOP ZONES
+     # ====================
+
+
+
+
+
+   - SpawnAt: [PiratesDroneBase, PiratesMain]    # Troops closest to base. 'Doorstoppers'
+     # BiomesExcluded: [RadiatedFog, Hotspot]
+     Radius: 100
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 1.0
+     Color: "0.4, 1.0, 1.0, 1.0" 
+     Entities:
+       - Names: [PiratesRobotPatrolSmall]  # (x2 creatures)
+         Biomes: [Any]
+         Amount: 200
+         Period: Always
+         DelayMinMax: [-1, -1]  # troops do not respawn
+       - Names: [PiratesMixedPatrol]      # (x2 creatures)
+         Biomes: [Any]
+         Amount: 200
+         Period: Always
+         DelayMinMax: [-1, -1]  # troops do not respawn
+
+
+
+Build: 3344

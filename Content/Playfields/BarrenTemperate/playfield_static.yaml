@@ -1,0 +1,3286 @@
+---
+# Playfield Configuration
+# IMPORTANT: YAML files use spaces as indentation. Please don't use TABs - tab indentation is forbidden: http://yaml.org/faq.html
+
+
+
+Description: | 
+  [c][e0e020]Note:[-][/c][c] Risk of [c][e0e020][b]hostile patrols[/b][-][/c] ![-][/c]
+  
+  [c]Resource scanner reports ERROR:
+  [b]"Cannot pinpoint deposit locations!"[/b]
+  [i]Densities are beyond calibration ranges.
+  Found: [b]Ti[/b], [b]Al[/b], Cu, Au, (Pt) ... ...   [c][808080]-Use visual clues[-][/c][/i]
+  
+  
+  This would be Earth, if it never would have experienced the wonders of self-replicating chemistry.
+  A planet-sized, lonely sandbox, a bachelor of stone.
+
+  Even if planting some seeds here, ... they would have a hard time to gain a foothold.
+  For complex life to flourish, it needs all the simpler stages to prepare the ground beforehand. Bacteria for plants, plants for animals...
+  
+  So for now, geology rules, under a toxic sky.
+
+  But your visit might help to change that.
+  - Your whole body, your suit, your equipment... every surface inside and out... is an ark.
+  
+  Those early microorganisms you carry with you could prepare the soil and air - - for new garden to flourish.
+  
+  Just come back in half a billion years, and check it out!
+
+
+
+
+PlanetType: BarrenTemperate
+PlayfieldType: Planet
+Difficulty: 3
+
+LandClaimZone: Device
+
+
+
+OrbitUsesLightColor: true   # Orbit is blue-ish. (Use with appropiate stars.)
+# Atmosphere and Sky
+AtmosphereEnabled: True 
+AtmosphereColor: "0.70, 0.75, 0.7" # dimly green-ish
+AtmosphereParams: [0.8, 2.0]
+
+SkyColor: "1.4, 0.85, 0.35"
+SkyHorizonColor: "0.1, 0.8, 0.3"  # bright Green
+
+
+# Light
+DayLightIntensity: 0.8
+NightLightIntensity: 0.25
+DayShadowStrength: 0.95
+NightShadowStrength: 0.5
+
+LightZenithColor: "0.9, 0.95, 1.10"
+LightHorizonColor: "0.8, 0.45, 0.10"
+NightLightColor: "0.3, 0.3, 0.7"
+
+# Sun
+SunFlare: EnvironmentalEffects/SunFlareWhite
+
+
+
+
+# Fog
+# AtmosphereFog: 0.5
+FogCloudIntensity: 0.8
+# GroundFogIntensity: 0.07
+# GroundFogHeight: 40
+
+FogColor: "0.85, 0.85, 1.03"
+
+CloudsZenithColor: "0.45, 0.59, 0.75"
+CloudsHorizonColor: "0.72, 0.24, 0.08"
+CloudsNightZenithColor: "0.015, 0.023, 0.029"
+CloudsNightHorizonColor: "0.015, 0.023, 0.029"
+
+
+# Clouds and Wind
+CloudsDensity: 0.3
+CloudsSharpness: 0.2
+CloudsBrightness: 0.6
+
+
+
+WindSpeed: 10
+
+# Special Effects
+SpecialEffectsLocal:
+  # - Name: FireFliesRed
+    # # Biome: [ Plains, PlainsEdge, ColdPlains, Oasis]
+    # Biome: [ Plains, PlainsEdge, ColdPlains, Oasis]
+    # Time: Night
+    # MaxHeight: 15
+
+  - Name: FireFliesOrange
+    Biome: [ Shore, ColdPlains, Oasis]
+    Time: Night
+    MaxHeight: 15
+
+  - Name: FireFliesRed
+    Biome: [ Oasis]
+    Time: Day
+    MaxHeight: 15
+
+  # - Name: FireFliesOrange
+    # Biome: [ Shore, Plains, Oasis]
+    # Time: Day
+    # MaxHeight: 15
+
+  - Name: Grime
+    Biome: [ Rocks_1 ]
+    Time: Day
+    MaxHeight: 15
+
+
+
+SpecialEffectsGlobal: # This planet has very erratic & extreme weather, due to no biosphere to soften it.
+
+
+
+# Quick-cycling standard weather
+
+  - Name: Clear   
+    Type: Weather
+    InitialDelay: 0
+    Delay: 2 # 
+    Lifetime: 100
+
+  - Name: CloudsLight 
+    Type: Weather
+    InitialDelay: 0
+    Delay: 2  # 
+    Lifetime: 100
+
+
+  - Name: Clear   
+    Type: Weather
+    InitialDelay: 2
+    Delay: 2  # 
+    Lifetime: 100 
+
+  - Name: CloudsLight 
+    Type: Weather
+    InitialDelay: 2
+    Delay: 2  # 
+    Lifetime: 100
+
+  - Name: Storm
+    Type: Weather
+    InitialDelay: 24
+    Delay: 20
+    Lifetime: 350 
+
+  - Name: SnowHeavy
+    Type: Weather
+    InitialDelay: 24
+    Delay: 20
+    Lifetime: 350
+
+
+
+# Dangerous weather
+
+  - Name: Hail
+    Type: Weather
+    InitialDelay: 10
+    Delay: 30 # 30
+    Lifetime: 280
+
+  - Name: HeatWave
+    Type: Weather
+    InitialDelay: 10
+    Delay: 20 # 90
+    Lifetime: 200 # 550
+
+  - Name: MeteorFireRain
+    Type: Weather
+    InitialDelay: 10
+    Delay: 40
+    Lifetime: 350 # 400 # 
+
+
+  # - Name: FogRadiationPurple
+    # Type: Weather
+    # InitialDelay: 1
+    # Delay: 10 # 30
+    # Lifetime: 200 # 400 Seems too long... 200 did not appear?
+
+
+
+
+
+# ==============================================================
+
+### Resource Deposits
+
+RandomResources:
+
+    # Special planet: Has several 'deposits' as surface and undergroundlayers! 
+
+          # # 'STEALING OFFER' resource anchor
+          # #  Only by some POI the lone gold resource might spawn. 
+          # #    POIs that are anchored to this are usually mining faction POI. Player can choose to lose rep and dig anyway... Or go in for a fight?
+          # #    The deposit is rather large for a playfield of this type.
+          # #    But there are more resources in the 'hidden deposits'. 
+          ##     In total, this is still less whan can be gained e.g. on a Lava playfield.
+
+
+    # =======  Exceptions:
+    - Name: GoldResource
+      Biome: [ ShouldOnlySpawnBySomePOI ]  # Will use a mining faction POI to spawn. 'Stealing choice' (loss or reputation), or risking a fight
+      CountMinMax: [ 2, 2 ]
+      SizeMinMax: [ 6, 6 ]    #  Ca 350 ore
+      DroneProb: 0.0
+      DepthMinMax: [ 5, 10 ]
+      # DistTypeCylinder:
+        # MaxRadius: 13
+        # YVariance: 10
+
+    - Name: PromethiumResource
+      Biome: [ ShouldOnlySpawnBySomePOI ]  # (As above) Will use a mining faction POI to spawn.
+      CountMinMax: [ 2, 2 ]
+      SizeMinMax: [ 4, 4 ]
+      DroneProb: 1.0
+      DepthMinMax: [ 0, 1 ]
+      # DistTypeCylinder:
+        # MaxRadius: 13
+        # YVariance: 10
+
+
+### Resource Asteroids
+AsteroidResources:
+     # - Name: IronResource
+       # Threshold: 0.2
+       # Amount: 0.2
+
+
+
+
+
+
+
+# ==========================================================================================================================
+# ====  POIs  
+# ==========================================================================================================================
+
+
+POIs:
+    Random:
+
+## === GENERAL INFO ========================================================================================================
+
+##  ! This template is for RANDOM playfields only! 
+##  Sector-placed playfields will ignore the spawn restictions of the Galaxyconfig, likely resulting in too much POI
+
+## ============
+
+## If you are using a 'POI master list': 
+## Search and replace these generic keywords with a list of biomes of the playfield.
+
+#### For Biome exclusions
+##     BM_POLE              PoleEdge, PoleEdge_1, SandDrift, Dunes 
+##     BM_TOO_SMALL              Too small biomes for cluster anchors
+##     BM_FORBIDDEN         Rocks (Prevent spawning too close to large decoration)
+
+#### For Biome spawns
+##     BM_SPAWN_EASY        Biomes that are easy to spawn in
+##     BM_SPAWN_EASY_BIGHT  As above, bright colours
+##     BM_SPAWN_EASY_DARK   As above, for darker dronebases or factions that appear on same planet but different places
+
+##     BM_HOSTILE           Special dangerous biomes, optional spawn. E.g. Radiated biomes / creature infested biomes
+##     BM_VOLCANIC          Volcanic / lava / hot biome, for POI that generate energy there.
+
+##     BM_SPAWN_HARD        Interesting biomes, but harder to spawn (Use IsImportant flag?) E.g. Mountains
+##     BM_SHOREWATER
+
+#### For Creature spawns
+##     BM_NO_TROOPERS_HERE
+##     BM_TROOP_NICE_HERE
+
+
+
+# POI order:                                  # ! This order is important, since it controls POI spawn chances. Most important POI come first.
+                                                  # NEW POI? Plz add it to the fitting section, or the bottom of this list
+
+#     (1) Planet Exclusives                   # POI that may be just alone on a planet, if they spawn.
+#     (2) Helper POI                          # General spawning controls
+#     (3a) Dronebases standard                # Normal faction POI DBs. For Drones, Base Attacks (CommandCenters)
+#     (3b) 'Everywhere faction' Dronebases    # DBs that need playfield spawn restrictions, else they would be too dominant in the galaxy
+#     (4) POI Clusters                        # POI that are tied to the DBs, or to other POIs.
+#     (5) Factioned fillers                   # POIs in amounts scaling with planet size. To make a playfield more 'alive', especially in galactic territory. 
+#     (6) AuxPOI                              # A POI definition that can be re-used at multiple places. -  ! POI used like this may not be spawned by other means in the same playfield.
+#     (7) Lawless / Outposts                  # In galactic 'None'-Territory, or at the edges of faction bubbles. Controlled by 'IsLawless' helper POI.
+#     (8) Complex & hidden POIs               # E.g. buried Pirate treasures, and their "hints"
+#     (9) Nonfactioned fillers                # Abandoned, Ruins, nests, crashed vesels... - ! 'Alien' faction POI need to be placed late, else they might block others.
+
+
+
+## === (1) PLANET EXCLUSIVES ================================================================================
+## ==========================================================================================================
+
+             # POI that should be the only ones on a planet.
+             # The 'IsSettled' control POI will fully avoid these POI here, and all other POIs anchored to IsSettled will then fail to spawn.
+
+
+
+          # # ==== Used for a mission. Please keep this entry unless the mission is changed.
+          # # The Tesch keep this world free of the other aliens.
+
+        # - GroupName: VOIDSoulAnchor # "EXCLUSIVE_POI_TO_AVOID"
+          # BiomesExcluded: [ BM_POLE, BM_FORBIDDEN ]
+          # Faction: Void  
+          # CountMinMax: [ 2, 3 ]
+          # Properties: 
+            # - Key: Music
+              # Value: lava 
+            # - Key: RegenAfter
+              # Value: 720
+
+
+## === (2) CONTROL POI =======================================================================================
+## ==========================================================================================================
+
+            # Affecting spawns of other POI. Acting as a stable and quick reference.
+
+
+
+         # ==== Legacy Infection control ==============
+         # Keep this POI on any playfield. Use as an avoidance target, e.g. for Dronebases
+
+        - GroupName: CNTRL_IsInfected  # (Invisible)
+          CountMinMax: [ 1, 1 ]
+          IsImportant: True
+          Faction: TheLegacy  # Will only spawn if allowed by GalaxyConfig.
+          Territory: False  # This POI will still claim *invisible* planet territory, preventing other spawns. Be careful
+          PlaceAt: Terrain, OnWater
+          SpawnPOINear: [START] # Spawn further away from center, to not block other faction POI spawns.
+          SpawnPOINearRange: [3000, 10000] # For size class 2 moons,this marker will be likely at one of the corners of the map, possibly close to the Poles.
+          Properties:
+            - Key: MapDistance
+              Value: 0
+            - Key: HudDistance
+              Value: 0
+
+
+
+         # ==== Lawless Space control ==============
+         # Keep this POI on any playfield. Anchor other POIs to this with 'SpawnPOINear'. E.g. for Pirates, Colonists, Progenitor... - Warlords spawn last.
+
+        - GroupName: CNTRL_IsLawless  # (Invisible)
+          CountMinMax: [ 1, 1 ]
+          IsImportant: True
+          Faction: Warlord  # Warlord faction's grip increases the closer it gets to 'None' galactic territory
+          Territory: False  # (Still claims invisible territory!)
+          PlaceAt: Terrain, OnWater
+          SpawnPOIAvoid: [CNTRL_IsInfected]  # Lawless POis will not spawn on Lgc worlds.
+          SpawnPOIAvoidDistance: 45000
+          SpawnPOINear: [START]
+          SpawnPOINearRange: [3000, 10000]
+          Properties:
+            - Key: MapDistance
+              Value: 0
+            - Key: HudDistance
+              Value: 0
+
+
+         # # ==== POI master control (Optional) =================
+         # # CNTRL_IsSettled: Anchor all other POIs to this with 'SpawnPOINear'.
+         # # It this control POI fails, all others will do, too, wiping the planet clean
+
+        # - GroupName: CNTRL_IsSettled  # (Invisible)
+          # CountMinMax: [ 1, 1 ]
+          # IsImportant: True
+          # Faction: None
+          # PlaceAt: Terrain, OnWater
+          # SpawnPOINear: [START]
+          # SpawnPOINearRange: [100, 1500]
+          # SpawnPOIAvoid: [EXCLUSIVE_POI_TO_AVOID]
+          # SpawnPOIAvoidDistance: 45000
+          # Properties:
+            # - Key: MapDistance
+              # Value: 0
+            # - Key: HudDistance
+              # Value: 0
+
+
+         # # ==== Conflict Spawn Location ==============
+          # # A control to place POIs of different factions closer together.
+
+        # - GroupName: CNTRL_IsConflict  # (Invisible)
+          # CountMinMax: [ 1, 1 ]
+          # IsImportant: True
+          # Faction: None  # 
+          # PlaceAt: Terrain
+          # SpawnPOINear: [START]
+          # SpawnPOINearRange: [500, 2500]   # (Adjust this to planet scale. Moons have smaller range)
+          # Properties:
+            # - Key: MapDistance
+              # Value: 0
+            # - Key: HudDistance
+              # Value: 0
+
+
+         # ==== Coinflips ==========================
+         # To reduce global spawn chances of some POI.
+
+        - GroupName: CNTRL_Coinflip_01  # (Invisible)
+          CountMinMax: [ 0, 1 ]       # The coinflip: Halving spawnchances of a POI avoiding this POI here fully.
+          IsImportant: True
+          Faction: None
+          PlaceAt: Terrain, OnWater
+          SpawnPOINear: [START]
+          SpawnPOINearRange: [1000, 2500]
+          Properties:
+            - Key: MapDistance
+              Value: 0
+            - Key: HudDistance
+              Value: 0
+
+
+        - GroupName: CNTRL_Coinflip_02  # (Invisible)
+          CountMinMax: [ 0, 1 ]     # Each additional coinflip POIs to be fully avoided will halve the spawn chances.
+          IsImportant: True
+          Faction: None
+          PlaceAt: Terrain, OnWater
+          SpawnPOINear: [START]
+          SpawnPOINearRange: [1000, 2500]
+          Properties:
+            - Key: MapDistance
+              Value: 0
+            - Key: HudDistance
+              Value: 0
+
+
+         # ==== Resource clusters  =================
+
+          # Titanium - Hint marker
+        - GroupName: SignalMarker01  # This 'POI' will not create a visible block. 
+                                     # It should only guide players the idea that resources on this world can be undergroundlayers.
+          IsImportant: True
+          Faction: None
+          PlaceAt: Terrain, UnderWater
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          SpawnPOINear: [START] # START is a fixed placed stamp, at about 0,y,0 position, spawning an undergroundlayer resource.
+          SpawnPOINearRange: [10, 20] 
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral
+            - Key: Discovery   # Can be seen everywhere on the map. 
+              Value: False
+
+
+
+         # ==== OPV markers ========================
+
+
+          # PV SPAWN ANCHORS - A  (Invisible)
+        - GroupName: SignalMarker02
+          IsImportant: True
+          Faction: None
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes ]
+          IsScalingCount: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: True
+          SpawnPOIAvoid: [SignalMarker02] 
+          SpawnPOIAvoidDistance: 5000
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral  
+            - Key: MapDistance
+              Value: 0
+            - Key: HudDistance
+              Value: 0
+
+
+          # PV SPAWN ANCHORS - B  (Invisible)
+        - GroupName: SignalMarker03
+          IsImportant: True
+          Faction: None
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes ]
+          IsScalingCount: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+          TroopTransport: True
+          SpawnPOIAvoid: [SignalMarker03]  
+          SpawnPOIAvoidDistance: 4000
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral  
+            - Key: MapDistance
+              Value: 0
+            - Key: HudDistance
+              Value: 0
+
+
+         # ==== Drone markers  =====================
+
+          # DRONE & PV SPAWN ANCHORS  (Invisible)
+        - GroupName: SignalMarker04
+
+          IsScalingCount: True
+          CountMinMax: [ 20, 20 ]
+          Faction: None
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes ]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 2
+
+          SpawnPOIAvoid: [NullPOI, SignalMarker04]  # to spread them out
+          SpawnPOIAvoidDistance: 800
+
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral  
+            - Key: MapDistance
+              Value: 0
+            - Key: HudDistance
+              Value: 0
+
+
+
+## === (3a) DRONEBASES - Standard ===========================================================================
+## ==========================================================================================================
+
+    # These POI are both Cluster Anchors (by SpawnPOINear) and avoidance targets (by SpawnPOIAvoid)
+    # ! Their group names must not change, else the playfield will behave unexpectedly
+    # DronebaseSetups / DronebaseSetupIDs are defined further down in this document
+
+         # Factions sorted by territory vs. avoidance needs.
+
+         # DB Tesch ============================
+
+        - GroupName: TeschDroneBase 
+          Faction: Tesch
+
+          DroneBaseSetup: DroneBaseSetupTsc
+
+          IsImportant: True
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert] # 'brighter' biomes
+
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+         # DB Zirax ============================
+
+        - GroupName: ZiraxDroneBase
+          Faction: Zirax # (For BA attacks)
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks, Hills  ]  # (To prevent it from spawning at the poles or to prevent decoration overlaps)
+
+
+          DroneBaseSetup: DroneBaseSetup
+          IsCommandCenter: True      # BA attacks
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+         # DB Zirax subfactions ================
+
+
+         # DB Zirax (Xenu) ========
+        - GroupName: DroneBaseT1   # CommandCenter & POI anchor for defense structures & creature spawnzone anchor!)
+          Faction: Xenu   # For drones, using hostile zirax faction. (Zirax is currently set to neutral)
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks  ]  # (To prevent it from spawning at the poles or to prevent decoration overlaps)
+
+          DroneBaseSetup: DroneBaseSetupXen
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: PlanetVesselBase
+          Faction: Xenu
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Rocks]
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          SpawnPOINear: [DroneBaseT1]
+          SpawnPOINearRange: [300,600]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+         # DB Kriel ============================
+
+        - GroupName: KrielDroneBase 
+          Faction: Kriel
+          Biome: [ Permafrost, ColdPlains, Hotspot, BarrenRocks, LavaFolds, LavaField, LavaFieldEdge, DriedLake, Mountains]  # 'darker' Biomes
+
+          DroneBaseSetup: DroneBaseSetupKrl
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          SpawnPOIAvoid: [ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, ARCDronebase]
+          SpawnPOIAvoidDistance: 2000
+          Properties: 
+            - Key: Music
+              Value: AlteredPhase
+            - Key: RegenAfter
+              Value: 720 
+
+         # DB ArkenianRepublic =================
+
+ 
+        - GroupName: PolarisDroneBase 
+          Faction: ArkenianRepublic
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert] # 'brighter' biomes
+
+          DroneBaseSetup: DroneBaseSetupPol
+          IsCommandCenter: True      # BA attacks
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          SpawnPOIAvoid: [CNTRL_IsInfected]
+          SpawnPOIAvoidDistance: 45000
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+         # DB Prenn ============================
+
+              # (Avoid IsInfected)
+
+         # DB Farr =============================
+
+        - GroupName: FarrDroneBase
+          Faction: Farr 
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks, Hills  ]
+
+          DroneBaseSetup: DroneBaseSetupFarr
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True 
+          SpawnPOIAvoid: [ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, KrielDroneBase, ARCDronebase]
+          SpawnPOIAvoidDistance: 2000
+          Properties:  
+            - Key: RegenAfter
+              Value: 720 
+
+
+         # DB (Other mini-factions)=============
+
+        - GroupName: ARCDronebase
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert, Dunes ] # 'brighter' biomes
+          Faction: ARC 
+
+          DroneBaseSetup: DroneBaseSetup
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True 
+          SpawnPOIAvoid: [ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, KrielDroneBase]
+          SpawnPOIAvoidDistance: 2000
+          Properties:  
+            - Key: RegenAfter
+              Value: 720 
+
+
+         # DB Talon ============================
+
+              # (Avoid IsInfected)
+
+         # DB TheLegacy (Infected Planets) =====
+
+
+
+## === (3b) DRONEBASES ('Everywhere' factions) ==============================================================
+## ==========================================================================================================
+
+             # DBs that need playfield spawn restrictions, else they would be too dominant due to galaxyconfig spawn chances.
+
+
+         # DB Polaris ==========================
+
+            #  ( Rich PFs only. 25% spawn, Avoid IsInfected)
+
+         # DB Pirates ==========================
+
+
+        - GroupName: PiratesDroneBase
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert, Dunes ] # 'brighter' biomes
+          Faction: Pirates
+
+          DroneBaseSetup: DroneBaseSetupPir
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          SpawnPOIAvoid: [ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, KrielDroneBase, ARCDronebase, FarrDroneBase]
+          SpawnPOIAvoidDistance: 2000
+          SpawnPOINear: [CNTRL_IsLawless]
+          SpawnPOINearRange: [500, 45000]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: PlanetVesselBase
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks ] 
+          Faction: Pirates
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 5
+          TroopTransport: True
+          NoShieldReload: True
+          SpawnPOINear: [PiratesDroneBase]
+          SpawnPOINearRange: [200, 400]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+         # DB Epsilon (In-territory) ===========
+
+            #  ( Only at living & dry PFs. Avoid IsInfected & Avoid IsLawless )
+
+         # DB Warlord ==========================
+
+
+
+
+        - GroupName: WarlordNestineDroneBase
+          Faction: Warlord
+          FactionTerritory: [All]   # Fallback drone spawn
+
+          DroneBaseSetup: DroneBaseSetupWar
+
+          IsImportant: True
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks, Hills ]
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          SpawnPOIAvoid: [ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, KrielDroneBase, ARCDronebase, FarrDroneBase]
+          SpawnPOIAvoidDistance: 2000
+          SpawnPOINear: [CNTRL_IsLawless]
+          SpawnPOINearRange: [500, 45000]
+          Properties:  
+            # - Key: Music        # Open POI, with terrain
+              # Value: moonstone 
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+## === (4) POI CLUSTERS =====================================================================================
+## ==========================================================================================================
+
+
+
+# Tesch ==========================
+
+# (Conflict Zone Zrx-Krl) ========
+
+# Zirax ==========================
+
+         # Zirax =================
+
+          # At Zirax Dronebase
+        - GroupName: XenuComArray
+          Faction: Zirax  
+          CountMinMax: [ 1, 1 ]
+          SpawnPOINear: [ZiraxDroneBase]
+          SpawnPOINearRange: [100, 150]
+          TroopTransport: True
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: XenuDefenceT1
+          Faction: Zirax  
+          CountMinMax: [ 4, 5 ]
+          SpawnPOINear: [ZiraxDroneBase]
+          SpawnPOINearRange: [100, 150]
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: Ruins
+          Faction: None  
+          CountMinMax: [ 3, 4 ]
+          SpawnPOINear: [ZiraxDroneBase]
+          SpawnPOINearRange: [400, 400]
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral   
+            - Key: RegenAfter
+              Value: 720
+
+
+
+         # Xenu ==================
+
+          # Around Xenu Dronebase
+        - GroupName: XenuDefenceT1
+          Faction: Xenu  
+          CountMinMax: [ 4, 5 ]
+          SpawnPOINear: [DroneBaseT1]
+          SpawnPOINearRange: [120, 250]
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: JunkT1
+          Faction: None  
+          CountMinMax: [ 2, 4 ]
+          SpawnPOINear: [DroneBaseT1]
+          SpawnPOINearRange: [100, 300]
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral   
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: CrashedShip
+          Faction: None  
+          CountMinMax: [ 1, 1 ]
+          SpawnPOINear: [DroneBaseT1]
+          SpawnPOINearRange: [100, 300]
+          InitPower: False
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+         # Ghyst =================
+
+         # Rados =================
+
+          # Rados power station / refinery cluster
+        - GroupName: RadosMain
+          Faction: Rados
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert ] # 'brighter' biomes
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 3 ]
+          ReserveCount: 2
+          TroopTransport: True
+          NoShieldReload: True
+          SpawnResource: ["GoldResource:1-1", "PromethiumResource:0-1"]  # Forces a resorce spawn here. 'Tempting the Miners to steal'
+          SpawnResourceRange: [80, 140]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+          # # Rados Spaceport 
+        - GroupName: PlanetVesselBase 
+          Faction: Rados
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          CountMinMax: [ 1, 1 ]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 4, 6 ]
+          ReserveCount: 3
+          TroopTransport: True
+          NoShieldReload: True
+          SpawnPOINear: [RadosMain]
+          SpawnPOINearRange: [150, 250]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+          # Rados bunker
+        - GroupName: RadosBunker 
+          Faction: Rados  
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Rocks ]
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 4 ]
+          ReserveCount: 5
+          TroopTransport: True
+          NoShieldReload: True
+          SpawnPOINear: [RadosMain]
+          SpawnPOINearRange: [200, 600] 
+          Properties: 
+            - Key: Music
+              Value: Encryptor
+            - Key: RegenAfter
+              Value: 720 
+
+
+        - GroupName: RadosAuxT1 
+          Faction: Rados  
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Rocks ]
+          CountMinMax: [ 3, 3 ]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 4 ]
+          ReserveCount: 5
+          TroopTransport: True
+          NoShieldReload: True
+          SpawnPOINear: [RadosMain]
+          SpawnPOINearRange: [200, 300] 
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+          # At Rados cluster 
+        - GroupName: JunkT1
+          Faction: None  
+          CountMinMax: [ 3, 4 ]
+          SpawnPOINear: [RadosMain]
+          SpawnPOINearRange: [400, 400]
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral   
+            - Key: RegenAfter
+              Value: 720
+
+
+          # At Rados cluster 
+        - GroupName: Ruins
+          Faction: None  
+          CountMinMax: [ 1, 2 ]
+          SpawnPOINear: [RadosMain]
+          SpawnPOINearRange: [400, 400]
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral   
+            - Key: RegenAfter
+              Value: 720
+
+          # At Rados cluster, far away
+        - GroupName: RadosSurvey
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Rocks ]
+          Faction: Rados
+
+          CountMinMax: [ 8, 10 ]
+          SpawnPOIAvoid: [RadosSurvey]
+          SpawnPOIAvoidDistance: 500
+          SpawnPOINear: [RadosMain]
+          SpawnPOINearRange: [1000, 2000]
+
+          TroopTransport: True
+
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+
+
+         # Serdu =================
+
+         # Abyssal ===============
+
+         # Epsilon (In-Territory)
+
+# Kriel ==========================
+
+
+          # Kriel mini cluster
+        - GroupName: KrielMain
+          Faction: Kriel
+          CountMinMax: [ 2, 2 ]
+          SpawnPOINear: [KrielDroneBase]
+          SpawnPOINearRange: [300, 500]
+
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 4, 4 ]
+          ReserveCount: 3
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+          # Defenses (Dronebase)
+        - GroupName: KrielDefenseT1
+          Faction: Kriel
+          CountMinMax: [ 3, 4 ]
+          SpawnPOINear: [KrielDroneBase]
+          SpawnPOINearRange: [200, 400]
+
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 3 ]
+          ReserveCount: 5
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+# Arkenian =======================
+
+
+
+          # Mining cluster ================
+   
+        - GroupName: TS_Metal_Waypoint    # POI anchor
+          Faction: ArkenianRepublic 
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert] # 'brighter' biomes
+
+          # IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1
+          DronesMinMax: [ 1, 2 ]
+          NoShieldReload: True 
+          SpawnResource: ["GoldResource:1-1", "PromethiumResource:0-1"]  # Forces a resorce spawn here. 'Tempting the Miners to steal'
+          SpawnResourceRange: [80, 140]
+          SpawnPOINear: [PolarisDroneBase]
+          SpawnPOINearRange: [200, 600] 
+          Properties: 
+            - Key: Music
+              Value: SunnySkies
+            - Key: RegenAfter
+              Value: 720
+            - Key: StationInterface
+              Value: "Fuel:1.5,O2:1.2,Warp:1,Ammo:0.7,Repair:8,Shield:1,IfNeutral:0.2,IfHonored:-0.20"
+
+
+        - GroupName: PolarisLogisticsMain
+          Faction: ArkenianRepublic  
+          NoShieldReload: True
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert] # 'brighter' biomes
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1
+          DronesMinMax: [ 2, 2 ]
+
+          AuxiliaryPOIs: [DepositMarker]
+
+          SpawnPOIAvoid: [DroneBaseT1]  
+          POIDistance: 3000
+          Properties:  
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: PolarisLogisticsAux
+          Faction: ArkenianRepublic  
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Rocks ]
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 0.8
+          DronesMinMax: [ 1, 1 ]
+          NoShieldReload: True
+          SpawnPOINear: [PolarisLogisticsMain]
+          SpawnPOINearRange: [100, 250] 
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+         
+        - GroupName: PolarisMiningAux
+          Faction: ArkenianRepublic  
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Rocks ]
+          CountMinMax: [ 2, 3 ]
+          DroneProb: 1
+          DronesMinMax: [ 1, 1 ]
+          NoShieldReload: True
+          SpawnPOINear: [PolarisLogisticsMain]
+          SpawnPOINearRange: [100, 250] 
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: PolarisIndustrialAux
+          Faction: ArkenianRepublic  
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Rocks ]
+          CountMinMax: [ 2, 3 ]
+          SpawnPOINear: [PolarisLogisticsMain]
+          SpawnPOINearRange: [100, 250]
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: PolarisDefence
+          Faction: ArkenianRepublic
+          NoShieldReload: True
+          CountMinMax: [ 3, 3 ]
+          SpawnPOINear: [PolarisLogisticsMain]
+          SpawnPOINearRange: [200, 300] 
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+              
+        - GroupName: Wreckage
+          Faction: None  
+          CountMinMax: [ 1, 1 ]
+          SpawnPOINear: [PolarisLogisticsMain]
+          SpawnPOINearRange: [200, 500]
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: JunkT1
+          Faction: None  
+          CountMinMax: [ 2, 3 ]
+          SpawnPOINear: [PolarisLogisticsMain]
+          SpawnPOINearRange: [200, 500]
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+         # At Dronebase
+        - GroupName: PolarisDefence
+          Faction: ArkenianRepublic         
+          NoShieldReload: True
+          CountMinMax: [ 3, 3 ]
+          SpawnPOINear: [PolarisDroneBase]
+          SpawnPOINearRange: [180, 200] 
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+          # Polaris lava mining
+        - GroupName: PolarisMiningLava
+          Faction: ArkenianRepublic  
+
+          Biome: [Hills, Rocks_1, Hotspot, LavaFolds, LavaField, BarrenRocks]  # 'lava' Biomes
+          CountMinMax: [ 1, 2 ]
+          SpawnPOINear: [TS_Metal_Waypoint]
+          SpawnPOINearRange: [500, 4000]
+
+          DroneProb: 0.2
+          DronesMinMax: [ 0, 1 ]
+          ReserveCount: 3
+          TroopTransport: True
+          NoShieldReload: True
+
+          AuxiliaryPOIs: [DepositMarker, OreMinerT2]
+
+          Properties: 
+            - Key: Music
+              Value: lava 
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: PolarisMiningLava
+          Faction: ArkenianRepublic  
+          CountMinMax: [ 1, 2 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Rocks ]
+          SpawnPOINear: [PolarisMiningLava]
+          SpawnPOINearRange: [300, 500]
+          DroneProb: 0.2
+          DronesMinMax: [ 0, 1 ]
+          ReserveCount: 3
+          TroopTransport: True
+          NoShieldReload: True
+          Properties: 
+            - Key: Music
+              Value: lava 
+            - Key: RegenAfter
+              Value: 720
+
+
+         # Polaris (In-Territory)
+
+# Prenn ==========================
+
+
+        - GroupName: TraderSettlement   # Single settlement as PV spawn anchor, see further below.
+          Faction: PrennFederation
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert] # 'brighter' biomes
+          CountMinMax: [ 1, 1 ]
+          IsImportant: True
+
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 3 ]
+          ReserveCount: 5
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: TraderSettlement
+          Faction: PrennFederation
+          CountMinMax: [ 1, 2 ]
+
+          SpawnPOINear: [TraderSettlement]
+          SpawnPOINearRange: [100, 200]
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 3 ]
+          ReserveCount: 5
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+ 
+          # Defenses
+        - GroupName: TraderDefenseA
+          Faction: PrennFederation
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOINear: [TraderSettlement]
+          SpawnPOINearRange: [100, 200]
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 2, 3 ]
+          ReserveCount: 5
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+
+# Farr ===========================
+
+          # Trading Hub
+        - GroupName: FarrTradingT2  # Main cluster anchor POI
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks, Rocks_1, Hills ]
+          Faction: Farr
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOINear: [FarrDroneBase]
+          SpawnPOINearRange: [700, 1200]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 0, 2 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          TroopTransport: True
+          Properties: 
+            - Key: Music
+              Value: moonstone
+            - Key: RegenAfter
+              Value: 720 
+
+
+         # Newly constructed trading (further outside)
+        - GroupName: FarrTradingT3
+          Faction: Farr 
+
+          # IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert] # 'brighter' biomes
+
+          SpawnPOINear: [FarrTradingT2]
+          SpawnPOINearRange: [200, 800]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True 
+          TroopTransport: True
+          Properties:  
+            - Key: RegenAfter
+              Value: 720 
+
+
+         # Aux
+        - GroupName: FarrAuxT2
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks, Rocks_1, Hills ]
+          Faction: Farr
+          CountMinMax: [ 3, 4 ]
+          SpawnPOINear: [FarrTradingT2]
+          SpawnPOINearRange: [300, 800]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 0, 2 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          TroopTransport: True
+          Properties:
+            - Key: RegenAfter
+              Value: 720 
+
+
+         # Aux
+        - GroupName: FarrAuxT1
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks, Rocks_1, Hills ]
+          Faction: Farr
+          CountMinMax: [ 3, 5 ]
+          SpawnPOINear: [FarrTradingT2]
+          SpawnPOINearRange: [200, 800]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          TroopTransport: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+          # Defenses (Older Trading Hub)
+        - GroupName: FarrDefenseT1
+          Faction: Farr
+          CountMinMax: [ 5, 6 ]
+          SpawnPOIAvoid: [FarrDefenseT1]
+          SpawnPOIAvoidDistance: 100
+          SpawnPOINear: [FarrTradingT2]
+          SpawnPOINearRange: [150, 800]
+
+
+          DroneProb: 1.0
+          DronesMinMax: [ 0, 1 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+          # Defenses (Newer trading cluster)
+        - GroupName: FarrDefenseT1
+          Faction: None
+          CountMinMax: [ 3, 3 ]
+          SpawnPOINear: [FarrTradingT3]
+          SpawnPOINearRange: [700, 900]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 0, 1 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+          # Defenses (Dronebase)
+        - GroupName: FarrDefenseT1
+          Faction: Farr
+          CountMinMax: [ 5, 6 ]
+          SpawnPOIAvoid: [FarrDefenseT1]
+          SpawnPOIAvoidDistance: 100
+          SpawnPOINear: [FarrDroneBase]
+          SpawnPOINearRange: [200, 300]
+
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 0, 1 ]
+          ReserveCount: 5
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+           # Other
+        - GroupName: FarrRuinT1
+          Faction: None
+          CountMinMax: [ 4, 6 ]
+          SpawnPOINear: [FarrTradingT2]
+          SpawnPOINearRange: [700, 900]
+          DroneProb: 1.0
+          DronesMinMax: [ 0, 1 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+         # Abandoned sites. (Place last in Farr stack, else it hinders POI spawning.)
+
+        - GroupName: FarrAbandoned
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks, Rocks_1, Hills ]
+          Faction: TheLegacy
+          FactionTerritory: [All]
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOIAvoid: [FarrTradingT2]
+          SpawnPOIAvoidDistance: 1200
+          SpawnPOINear: [FarrTradingT2]
+          SpawnPOINearRange: [1000, 2000]
+
+          Territory: False
+          DroneProb: 0
+          DronesMinMax: [ 0, 1 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          Properties: 
+            - Key: Music
+              Value: EvilWhispering
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+
+# (Other) ========================
+
+
+
+          # ================ Colonists ================
+          # ================ 
+          # Spawns further away from other factions, espeically the more hostile ones
+
+
+         # Col -  Cluster center Anochor - Main settlement
+        - GroupName: CivilMain
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert, Mountains] # 'brighter' biomes
+          Faction: Colonists
+
+          IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1
+          DronesMinMax: [ 1, 2 ]
+          NoShieldReload: True
+          SpawnPOINear: [CNTRL_IsLawless]   # Avoids IsInfected
+          SpawnPOINearRange: [0, 45000]
+          SpawnPOIAvoid: [ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, KrielDroneBase, ARCDronebase, FarrDroneBase, PiratesDroneBase, WarlordDroneBase]
+          SpawnPOIAvoidDistance: 2000
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+        - GroupName: TS_Metal_Waypoint
+          Biome: [ DriedLake, Plains, PlainsEdge, DesertEdge, Desert] 
+          Faction: Colonists 
+
+          # IsImportant: True
+          CountMinMax: [ 1, 1 ]
+          DroneProb: 1
+          DronesMinMax: [ 1, 2 ]
+          NoShieldReload: True 
+          SpawnPOINear: [CivilMain]
+          SpawnPOINearRange: [200, 300]
+          Properties: 
+            - Key: Music
+              Value: SunnySkies
+            - Key: RegenAfter
+              Value: 720
+            - Key: StationInterface
+              Value: "Fuel:1.5,O2:1.2,Warp:1,Ammo:0.7,Repair:8,Shield:1,IfNeutral:0.2,IfHonored:-0.20"
+
+          # Transport hub
+        - GroupName: PlanetVesselBase
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks ] 
+          Faction: Colonists
+
+          CountMinMax: [ 1, 1 ]
+
+          AuxiliaryPOIs: [OreMinerT1, BAW_BaseT2]
+
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 2 ]
+          ReserveCount: 5
+          NoShieldReload: True
+          SpawnPOINear: [CivilMain]
+          SpawnPOINearRange: [150, 250]
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+          # Main settlement
+        - GroupName: CivilSettlement
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Sand, Rocks, Hills ]
+          Faction: Colonists
+
+          CountMinMax: [ 3, 3 ]
+          DroneProb: 1
+          DronesMinMax: [ 1, 1 ]
+          ReserveCount: 3
+          NoShieldReload: True
+          SpawnPOINear: [CivilMain]
+          SpawnPOINearRange: [200, 300]
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+          # Defenses
+        - GroupName: TraderDefenseA
+          Faction: Colonists
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOINear: [CivilSettlement]
+          SpawnPOINearRange: [100, 200]
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+        - GroupName: TraderDefenseA
+          Faction: Colonists
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOINear: [CivilMain]
+          SpawnPOINearRange: [100, 200]
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+
+         # Deco
+        - GroupName: LavaNascentRandom
+          Faction: Colonists
+          Territory: False
+
+          CountMinMax: [ 7, 8 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+
+          # SpawnPOIAvoid: [LavaNascentRandom]
+          # SpawnPOIAvoidDistance: 150
+          SpawnPOINear: [CivilMain]
+          SpawnPOINearRange: [300, 400]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+         # Clutter
+        - GroupName: JunkT1
+          Faction: None
+          CountMinMax: [ 3, 4 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          SpawnPOIAvoid: [JunkT1]
+          SpawnPOIAvoidDistance: 150
+          SpawnPOINear: [CivilMain]
+          SpawnPOINearRange: [100, 500]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+# Talon ==========================
+
+# Pirates (DB Cluster & extra) ===
+
+
+# Warlord =======================
+
+
+          # Warlord mining operation
+        - GroupName: Mining
+          Faction: Warlord
+          CountMinMax: [ 1, 1 ]
+          SpawnPOINear: [WarlordNestineDroneBase]
+          SpawnPOINearRange: [400, 500]
+
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 1 ]
+          ReserveCount: 3
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+          # Defenses (Dronebase)
+        - GroupName: WarlordFortNestDef
+          Faction: Warlord
+          CountMinMax: [ 3, 4 ]
+          SpawnPOINear: [WarlordNestineDroneBase]
+          SpawnPOINearRange: [200, 400]
+
+          NoShieldReload: True
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 1 ]
+          ReserveCount: 5
+          Properties: 
+            - Key: RegenAfter
+              Value: 720 
+
+
+         # Warlord junk and stuff ====== 
+         
+          # (Possibly partially submerged) ruins
+        - GroupName: Ruins
+          Faction: None
+          CountMinMax: [ 2, 3 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          PlaceAt: UnderWater, Terrain
+          SpawnPOIAvoid: [JunkT1]
+          SpawnPOIAvoidDistance: 150
+          SpawnPOINear: [WarlordNestineDroneBase]
+          SpawnPOINearRange: [200, 700]
+          InitPower: False
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: ScraperPile
+          Faction: None
+          CountMinMax: [ 3, 4 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          SpawnPOINear: [Mining]
+          SpawnPOINearRange: [150, 350]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+          # Extra crashed
+        - GroupName: CrashedShip
+          Faction: None
+          CountMinMax: [ 1, 2 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          PlaceAt: UnderWater, Terrain
+          SpawnPOINear: [WarlordNestineDroneBase]
+          SpawnPOINearRange: [200, 700]
+          InitPower: False
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+        - GroupName: JunkT1
+          Faction: None
+          CountMinMax: [ 3, 4 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          SpawnPOINear: [Mining]
+          SpawnPOINearRange: [150, 350]
+          Properties: 
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+# TheLegacy (Infected Planets) ===
+
+
+
+
+## === (5) FACTION FILLERS ==================================================================================
+## ==========================================================================================================
+
+     # Minor POIs to fill up a planet of different sizes, usually in galactic faction territory. 
+
+
+
+# Fill: Tesch ====================
+
+# Fill: (Conflict Zone Zrx-Krl) ==
+
+# Fill: Zirax ====================
+
+         # Zirax =================
+
+         # Xenu ==================
+
+         # Ghyst =================
+
+         # Rados =================
+
+         # Serdu =================
+
+         # Abyssal ===============
+
+         # Epsilon (In-Territory) # (AVOIDS LAWLESS)
+
+# Fill: Kriel ====================
+
+# Fill: Arkenian =================
+
+         # Polaris (In-Territory)
+
+# Fill: Prenn ====================
+
+# Fill: Farr =====================
+
+# Fill: (Other) ==================
+
+
+
+          # =====  Col Clusters  =======
+
+          # Col - Small settlements scattered over the planet.
+          # These carry AUX POI.
+        - GroupName: CivilSettlement
+          Faction: Colonists
+          
+          IsScalingCount: True
+          CountMinMax: [ 1, 2 ]
+
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Sand, Rocks, Hills, Dunes ]
+          SpawnPOIAvoid: [CivilSettlement]
+          SpawnPOIAvoidDistance: 1000
+          SpawnPOINear: [CivilMain]
+          SpawnPOINearRange: [1000, 6000]
+
+          AuxiliaryPOIs: [OreMinerT1, OreMinerT2, BAW_BaseT2]
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+         # Col - One Alien POI
+        - GroupName: AbandonedMine
+          Faction: Alien
+          FactionTerritory: [Zirax, ArkenianRepublic, PrennFederation, Farr, Colonists, Pirates]
+          CountMinMax: [ 1, 1 ]
+
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Sand, Rocks, Hills ]
+          SpawnPOINear: [CivilSettlement]
+          SpawnPOINearRange: [500, 800]
+
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+# Fill: Talon ====================
+
+# Fill: Pirates (DB Cluster & extra)
+
+# Fill: TheLegacy (Infected Planets)
+
+
+          # Will try to avoid all other factions (Since they otherwise would have raided this POI already)
+          # Since this is a very barren playfield, there is not much for the Legacy to feed on.
+
+        - GroupName: LegacyInfector
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Dunes, Rocks, Hills ]
+          Faction: TheLegacy
+
+          IsScalingCount: True
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOIAvoid: [LegacyInfector, ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, KrielDroneBase, ARCDronebase, FarrDroneBase, PiratesDroneBase, WarlordDroneBase, CivilMain, TS_Metal_Waypoint ]
+          SpawnPOIAvoidDistance: 3000
+          NoShieldReload: True
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+## === (6) AUXPOI ===========================================================================================
+## ==========================================================================================================
+
+     # Note: AuxPOI have to be playfield-unique spawngroups, else they won't spawn
+
+
+         # == Polaris (& Warlord) AUX POI =============
+         # ! Do not use for NearPOI in the same playfield !
+
+         # (Aux)  # Broken down & destroyed mining sites
+        - GroupName: DepositMarker
+
+          IsAuxPOI: True #######
+
+          Faction: None
+          CountMinMax: [ 0, 2 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          Territory: False
+
+          # SpawnPOINear: [CivilSettlement]  # ( AuxPOI don't need this, since they are not anchored to a specific POI)
+          SpawnPOINearRange: [300, 400]
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+         # == Col AUX POI =============
+         # ! Do not use for NearPOI in the same playfield !
+
+         # (Aux) Mining structures around the settlements 
+        - GroupName: OreMinerT1
+
+          IsAuxPOI: True #######
+
+          # UseEachGroupPoiOnlyOnce: True  # Will try to avoid double-spawning the same POI in this bunch
+
+          Faction: Colonists
+          CountMinMax: [ 0, 1 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          Territory: False
+
+          # SpawnPOINear: [CivilSettlement]  # ( AuxPOI don't need this)
+          SpawnPOINearRange: [100, 300]
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+         # (Aux) Mining structures closer to the settlements 
+        - GroupName: OreMinerT2
+
+          IsAuxPOI: True #######
+
+          Faction: Colonists
+          CountMinMax: [ 1, 2 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          Territory: False
+          # SpawnPOINear: [CivilSettlement]  # ( AuxPOI don't need this, since they are not anchored to a specific POI=
+          SpawnPOINearRange: [80, 200]
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+         # (Aux) Some shelters
+        - GroupName: BAW_BaseT2
+          Faction: None
+
+          IsAuxPOI: True #######
+
+          CountMinMax: [ 0, 1 ]
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift ]
+          # SpawnPOINear: [CivilSettlement]
+          SpawnPOINearRange: [600, 1000]
+          Properties: 
+            - Key: PersonalContainer
+              Value: "Core:1, ConstructorSurvival:1, NutrientSolution:2, Coolant:1, PowerBar:2, Beer:1, Fiber:50, 8.3mmBullet: 100"
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+
+## === (7) LAWLESS / OUTPOSTS ===============================================================================
+## ==========================================================================================================
+
+     # Set SpawnPOINear to 'CNTRL_IsLawless'. These are faction POI clusters outside of galactic territories. 
+
+# Polaris - Outposts =============
+
+# Colonists - Vanguard ===========
+
+# Epsilon - Listening Posts ======
+
+# Pirates - Hideouts =============
+
+# Warlord - Claims ===============
+
+# Progenitor Structures ==========
+
+# Other ==========================
+
+
+## === (8) COMPLEX & HIDDEN POIS ============================================================================
+## ==========================================================================================================
+
+     # In this category: Alien or None faction, more complex to set up / combination spawns
+
+
+# Exotics (Cluster) ==============
+
+# Debris fields & Salvage ========
+
+# Pirate treasures ===============
+
+# Smugglers / Criminals ==========
+
+# Lost Cargo =====================
+
+# Other ==========================
+
+
+## === (9) NONFACTIONED FILLERS ============================================================================
+## ==========================================================================================================
+
+     # In this category: Alien or None: Single or isolated POIs
+
+
+# Exotics (Single) ===============
+
+# Legacy POI (Alien) =============
+
+
+        - GroupName: Artifacts
+          Faction: Alien
+          Biome: [ Permafrost, Hotspot, LavaField, LavaFolds, Hills, BarrenRocks, Rocks_1, Oasis]
+          AvoidFactionTerritory: True
+
+          IsScalingCount: True
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOIAvoid: [LegacyInfector, ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, KrielDroneBase, ARCDronebase, FarrDroneBase, PiratesDroneBase, WarlordDroneBase, CivilMain, TS_Metal_Waypoint ]
+          SpawnPOIAvoidDistance: 2000
+          Properties: 
+            - Key: RegenAfter
+              Value: 720
+
+
+# Abandoned POI ==================
+
+
+         # Abandoned POI. Will try to spawn near a civilisation cluster. Will fail if no cluster is available.
+        - GroupName: AbandonedPOI
+          Faction: Alien
+
+          Biome: [ Shore, Permafrost, PermafrostEdge, ColdPlains, Plains, PlainsEdge, DesertEdge, Desert, LavaFolds, Rocks, Hills, Rocks_1, LowMountains, Mountains, Mountains_1, HighMountains, HighMountains_1 ]
+          AvoidFactionTerritory: True
+          FactionTerritory: [All]
+
+          # IsScalingCount: True
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOINear: [ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, KrielDroneBase, ARCDronebase, FarrDroneBase, PiratesDroneBase, WarlordDroneBase, CivilMain, TS_Metal_Waypoint ]
+          SpawnPOINearRange: [1200, 2000]
+          InitPower: False
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+        - GroupName: AbandonedPOI  # As above. ( Another definition to have a try at a different anchor POI)
+          Faction: Alien
+
+          Biome: [ Shore, Permafrost, PermafrostEdge, ColdPlains, Plains, PlainsEdge, DesertEdge, Desert, LavaFolds, Rocks, Hills, Rocks_1, LowMountains, Mountains, Mountains_1, HighMountains, HighMountains_1 ]
+          AvoidFactionTerritory: True
+          FactionTerritory: [All]
+
+          # IsScalingCount: True
+          CountMinMax: [ 1, 1 ]
+
+          SpawnPOIAvoid: [AbandonedPOI]
+          SpawnPOIAvoidDistance: 2000
+          SpawnPOINear: [ZiraxDroneBase, DroneBaseT1, PolarisDroneBase, KrielDroneBase, ARCDronebase, FarrDroneBase, PiratesDroneBase, WarlordDroneBase, CivilMain, TS_Metal_Waypoint ]
+          SpawnPOINearRange: [1200, 2000]
+          InitPower: False
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+
+# Smugglers ======================
+
+# Nests / Caves ==================
+
+# Survival BAs ===================
+
+
+        - GroupName: JunkT2
+          Faction: None
+          Biome: [ DriedLake, LowMountains, LowMountains_1, Mountains, PlainsEdge, DesertEdge, Rocks_1, Shore, Oasis ]
+
+          AvoidFactionTerritory: True  
+
+          SpawnPOIAvoid: [TJunkT2]
+          SpawnPOIAvoidDistance: 3000
+
+          IsScalingCount: True
+          CountMinMax: [ 2, 2 ]
+
+          Properties: 
+            - Key: PersonalContainer
+              Value: "Core:1, Fiber:25, PowerBar:1, PumpkinStage1:2, OxygenBottleSmall:5, NutrientSolution:3, MetalPieces:1, Coolant:1, Beer:1, 12.7mmBullet: 70"
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+        - GroupName: BAW_Base
+          Faction: None
+          BiomesExcluded: [ PoleEdge, PoleEdge_1, SandDrift, Sand, Desert, Rocks, Hills ]
+
+          IsScalingCount: True
+          CountMinMax: [ 2, 2 ]
+
+          AvoidFactionTerritory: True   
+
+          SpawnPOIAvoid: [BAW_Base]
+          SpawnPOIAvoidDistance: 3000
+          Properties: 
+            - Key: PersonalContainer
+              Value: "Core:1, MetalPieces:1, OxygenBottleSmall:7, NutrientSolution:2, Coolant:1, PowerBar:2, Beer:1, TomatoStage1:3, Fiber:50, 12.7mmBullet: 80"
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+        - GroupName: DamagedHV
+          Faction: None  
+          NoShieldReload: True
+          Type: HV_Player  
+          CountMinMax: [ 1, 1 ]
+          # IsImportant: True  
+          InitPower: False
+          SpawnPOINear: [BAW_Base]
+          SpawnPOINearRange: [50, 100]
+          Properties:
+            - Key: MapMarker 
+              Value: Neutral  
+            - Key: MapDistance
+              Value: 500
+
+
+# Crashed Vessels ================
+
+
+        - GroupName: CrashedShip
+          Faction: None
+          
+          IsScalingCount: True
+          CountMinMax: [ 1, 1 ]
+          Biome: [ ShallowWater, Water, HotSprings, Shore]
+          PlaceAt: UnderWater               # (Very small biome on this planet)
+
+          SpawnPOIAvoid: [START]
+          SpawnPOIAvoidDistance: 1500
+          SpawnPOINear: [START]
+          SpawnPOINearRange: [1500, 16000]   # (To improve spawning chances)
+          InitPower: False
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+         # Another crashed ship, since this planet has not much water
+        - GroupName: CrashedShip
+          Faction: None
+
+          Biome: [ Shore, Permafrost, PermafrostEdge, ColdPlains, Plains, PlainsEdge, DesertEdge, Desert, LavaFolds, Rocks, Hills, Rocks_1, LowMountains, Mountains, Mountains_1, HighMountains, HighMountains_1 ]
+          IsScalingCount: True
+          CountMinMax: [ 1, 1 ]
+          PlaceAt: UnderWater, Terrain
+
+          DroneProb: 1.0
+          DronesMinMax: [ 1, 1 ]
+          ReserveCount: 4
+          SpawnPOIAvoid: [CrashedShip, START]
+          SpawnPOIAvoidDistance: 1500
+          SpawnPOINear: [START]
+          SpawnPOINearRange: [2000, 16000]   # (To improve spawning chances)
+          InitPower: False
+          Properties:
+            - Key: MapMarker
+              Value: Neutral
+            - Key: RegenAfter
+              Value: 720
+
+
+
+# Junk / Deco ====================
+
+
+## === STARTING LOCATIONS & GEAR ============================================================================
+## ==========================================================================================================
+
+
+    FixedPlayerStart:
+        - Mode: Debug
+          Pos: [ 200, 80, 0 ]
+          RotY: 125
+          Armor: ArmorMedium
+
+
+        - Mode: Survival
+          Pos: [ 200, 80, 0 ]
+          RotY: 125
+          Armor: ArmorMedium
+
+
+          PlayerArmor: ["ArmorLight, ArmorLight, None, #FreshStart:ArmorLight"]     
+          Status: [ 
+          "Food: 400, Health: 400", 
+          "Food: 250, Health: 250", 
+          "Food: 150, Health: 150", 
+          "#FreshStart:Food: 250, Health: 250" ]
+
+          Items: [ 
+          "Pistol:1, 50Caliber: 70, MobileAirCon:1, ConstructorSurvival:1, PlayerBike:1, Bandages:3, AntibioticOintment:2, AntiToxicOintment:1, AntiRadiationOintment:1, SurvivalTool:1, Medikit04:3, IronIngot:50, SiliconIngot:40, TomatoStage1:1, Core:1, Flashlight:1", 
+          "Pistol:1, 50Caliber: 50, MobileAirCon:1, ConstructorSurvival:1, PlayerBikeKit:1, Bandages:3, AntibioticOintment:2, AntiToxicOintment:1, AntiRadiationOintment:1, SurvivalTool:1, Medikit04:2, Core:1, Flashlight:1", 
+          "Pistol:1, 50Caliber: 40, MobileAirCon:1, Bandages:2, AntibioticOintment:2, SurvivalTool:1, Medikit04:1, Flashlight:1", 
+          "#FreshStart: Pistol:1, 50Caliber: 50, MobileAirCon:1, ConstructorSurvival, PlayerBike:1, Bandages:3, AntibioticOintment:2, AntiToxicOintment:1, AntiRadiationOintment:1, SurvivalTool:1, Medikit04:2, Core:1, Flashlight:1" ]
+
+
+
+# ==========================================================================================================================
+# ====  DRONE & VESSEL DEFINITIONS  
+# ==========================================================================================================================
+
+## This planet has no breatable atmosphere. Troopers are mostly robots (with the Zirax wearing masks)
+
+
+
+
+DroneBaseSetup:
+  Random:
+        - GroupName: DroneBaseSetup
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallFast01Minigun
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneSmallFast01Rocket  
+                Amount: 100
+                Extra: 0  
+
+              - Name: DroneSmallFast01Minigun    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: ZiraxMale
+                Amount: 500
+                Extra: 3
+
+              - Name: ZiraxRocket
+                Amount: 500
+                Extra: 3
+
+              - Name: RipperDog
+                Amount: 150
+                Extra: 3
+
+              - Name: Mechanoid
+                Amount: 300
+                Extra: 3
+
+
+
+        - GroupName: DroneBaseSetupXen
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallFast01Minigun
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneSmallFast01Rocket  
+                Amount: 100
+                Extra: 0  
+
+              - Name: DroneSmallFast01Minigun    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: ZiraxMale
+                Amount: 500
+                Extra: 3
+
+              - Name: ZiraxRocket
+                Amount: 500
+                Extra: 3
+
+              # - Name: RipperDog
+                # Amount: 150
+                # Extra: 3
+
+              - Name: Mechanoid
+                Amount: 300
+                Extra: 3
+
+
+
+        - GroupName: DroneBaseSetupPir
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallPiratesCannon
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneLargePiratesMortar  
+                Amount: 100
+                Extra: 0  
+
+              - Name: DroneSmallFast01Minigun    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: AssaultCyborg
+                Amount: 500
+                Extra: 3
+
+
+
+        - GroupName: DroneBaseSetupTsc
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallFast01Rocket
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneLargeAttackBase  
+                Amount: 100
+                Extra: 0  
+
+              - Name: DroneSmallFast01Minigun    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: AssaultCyborg
+                Amount: 500
+                Extra: 3
+
+
+        - GroupName: DroneBaseSetupFarr
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallPiratesCannon
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneLargePiratesMortar  
+                Amount: 100
+                Extra: 0  
+
+              - Name: DroneSmallFast01Minigun    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: AssaultCyborg
+                Amount: 500
+                Extra: 3
+
+
+        - GroupName: DroneBaseSetupPol
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallPolarisLaser
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneSmallFast01Minigun
+                Amount: 100
+                Extra: 0  
+
+              - Name: DroneSmallPolarisLaser    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: AssaultCyborg
+                Amount: 500
+                Extra: 3
+
+              - Name: AssaultCyborgCommando
+                Amount: 100
+                Extra: 3
+
+
+        - GroupName: DroneBaseSetupKrl
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallFast01Rocket
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneSmallFast01Rocket    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: AlienAssassinRed
+                Amount: 500
+                Extra: 3
+
+              - Name: Hexapod
+                Amount: 100
+                Extra: 3
+
+
+
+
+
+
+        - GroupName: DroneBaseSetupWar
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+          DroneProb: 1.0
+          Difficulty: 5
+          PresetStyle: 2
+
+          Stock:
+              - Name: DroneSmallFast01Minigun
+                Amount: 300
+                Extra: 0
+
+              - Name: DroneSmallPiratesCannon
+                Amount: 100
+                Extra: 0  
+
+              - Name: DroneSmallFast01Minigun    # Base attack drones  
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneSmallAttackBase
+                Amount: Infinite
+                Extra: 1
+
+              - Name: DroneTroopsTransport
+                Amount: Infinite
+                Extra: 2
+
+              - Name: AssaultCyborg
+                Amount: 500
+                Extra: 3
+
+
+
+  DroneBases:
+
+
+
+
+## === PATROL VESSELS =======================================================================================
+## ==========================================================================================================
+
+    # Note: Patrol vessels will follow the spawn rules set in the Galaxyconfig.
+
+
+## ====================== PATROL VESSEL BASES =========================== ( Here a PV can get repairs and will respawn)
+
+  PlanetVesselBases:
+
+
+## ====================== FREE ROAMING PATROL VESSELS ===========================
+
+
+  PlanetVessels:
+
+
+    # ============= Zirax =============
+
+
+    # === XENU === 
+    - Name: OPVZiraxT1
+      Faction: Xenu   # Aggressive 
+      CountMinMax: [1, 1]
+#      LevelMod: 2
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [ZiraxDroneBase] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+    - Name: OPVZiraxT1
+      Faction: Xenu
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [DronebaseT1] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+    - Name: OPVZiraxT1
+      Faction: Xenu
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+
+    # ==== RADOS ====
+    # Flavour PV. Planning to teleport a new Base on this playfield.
+
+    - Name: PV_RadosTeleportLens
+      Faction: Rados   # Likely non-aggressive 
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask:
+        POINameAsPositionRef: [RadosMain]
+        Radius: 2000           # Patrol radius- Is inside of planetary faction territory
+        DistToGround: 200
+      # Stock:
+        # - Name: DroneSmallFast01Minigun
+          # Amount: Infinite
+          # Type: FighterDrone
+
+
+      # === ARKENIAN / POLARIS === 
+  
+    - Name: OPVArkenianT2
+      Faction: ArkenianRepublic
+      CountMinMax: [1, 1]
+#      LevelMod: 2
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask:
+        POINameAsPositionRef: [PolarisDroneBase]
+        Radius: 1000           # Patrol radius- Is inside of planetary faction territory
+        DistToGround: 300
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+    - Name: OPVArkenianT0
+      Faction: ArkenianRepublic
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+    - Name: OPVArkenianT0
+      Faction: ArkenianRepublic
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 16
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+
+
+
+
+       # === WARLORD === 
+       # Smaller but faster PVs
+    - Name: OPVWarlordT1
+      Faction: Warlord
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 16
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [WarlordNestineDroneBase] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      # Stock:
+        # - Name: DroneSmallFast01Minigun
+          # Amount: Infinite
+          # Type: FighterDrone
+
+
+    - Name: OPVWarlordT1
+      Faction: Warlord
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 16
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      # Stock:
+        # - Name: DroneSmallFast01Minigun
+          # Amount: Infinite
+          # Type: FighterDrone
+
+    - Name: OPVWarlordT1
+      Faction: Warlord
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 16
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      # Stock:
+        # - Name: DroneSmallFast01Minigun
+          # Amount: Infinite
+          # Type: FighterDrone
+
+
+
+       # === KRIEL === 
+       # More PVs, but some of them are rater harmless (but much faster)
+
+
+    - Name: OPVKrielT2
+      Faction: Kriel
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 8
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask:
+        POINameAsPositionRef: [KrielDroneBase]
+        Radius: 1000           # Patrol radius- Is inside of planetary faction territory
+        DistToGround: 320
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+
+    - Name: OPVKrielT2
+      Faction: Kriel
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 8
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+
+      # The OPV0  are mostly harmless
+    - Name: OPVKrielT0
+      Faction: Kriel
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 18
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+
+    - Name: OPVKrielT0
+      Faction: Kriel
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 18
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+
+    - Name: OPVKrielT0
+      Faction: Kriel   # Aggressive
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 18
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+
+
+
+       # === PRENN / Trader ===
+
+    - Name: OPVPrennT3     # (Just a single vessel to remind the colonists who owns this planet)
+      Faction: PrennFederation
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [TraderSettlement] 
+        DistToGround: 250
+        ## (Default patrol area is planet-size)
+
+
+       # === TESCH ===
+
+    - Name: OPVTeschT3     #
+      Faction: Tesch
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [TeschDroneBase] 
+        DistToGround: 300
+        ## (Default patrol area is planet-size)
+
+
+
+
+       # === FARR ===
+
+    - Name: OPVFarrT1
+      Faction: Farr
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [FarrDroneBase] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      # Stock:
+        # - Name: DroneSmallFast01Minigun
+          # Amount: Infinite
+          # Type: FighterDrone
+
+    - Name: OPVFarrT1
+      Faction: Farr 
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 12
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      # Stock:
+        # - Name: DroneSmallFast01Minigun
+          # Amount: Infinite
+          # Type: FighterDrone
+
+    - Name: FreighterFarr  # These one might be bigger.
+      Faction: Farr 
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 6
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 400
+        ## (Default patrol area is planet-size)
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+
+
+
+       # === ARC === 
+
+
+
+
+       # === Pirates === 
+
+
+    - Name: OPVPiratesT1
+      Faction: Pirates
+
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 14
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [PiratesDroneBase] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      # Stock:
+        # - Name: DroneSmallFast01Minigun
+          # Amount: Infinite
+          # Type: FighterDrone
+
+    - Name: OPVPiratesT1
+      Faction: Pirates 
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 14
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      # Stock:
+        # - Name: DroneSmallFast01Minigun
+          # Amount: Infinite
+          # Type: FighterDrone
+
+    - Name: OPVPiratesT1
+      Faction: Pirates
+      CountMinMax: [1, 1]
+      FixedMaxSpeed: 14
+      DelayBetweenRespawn: 1200
+      DelayBeforeSelfDestruction: 1200
+      IsRespawnAfterDestruction: False
+      RangePatrolTask: 
+        POINameAsPositionRef: [SignalMarker04] 
+        DistToGround: 200
+        ## (Default patrol area is planet-size)
+      Stock:
+        - Name: DroneSmallFast01Minigun
+          Amount: Infinite
+          Type: FighterDrone
+
+
+
+## === FREE DRONES ==========================================================================================
+## ==========================================================================================================
+
+    # Note: These will roam the planet. (POI will spawn their faction-fitting Drones as protectors.)
+
+
+DroneSpawning:
+
+    Random:
+
+       # === XENU === 
+      - Name: DroneSmallFast01Rocket
+        DronesMinMax: [ 5, 7 ]
+        Faction: Xenu
+       # CenterX: 5
+        POINameAsPositionRef: ZiraxDroneBase
+        Radius: 6000
+
+
+       # === ARKENIAN / POLARIS === 
+
+
+      - Name: DroneSmallPolarisLaser
+        DronesMinMax: [ 5, 7 ]
+        Faction: ArkenianRepublic
+       # CenterX: 5
+        POINameAsPositionRef: PolarisDroneBase
+        Radius: 6000
+
+      - Name: DroneSmallPolarisLaser
+        DronesMinMax: [ 5, 7 ]
+        Faction: ArkenianRepublic
+        CenterX: 0
+        Radius: 3000
+
+
+
+
+       # === WARLORD === 
+
+      - Name: DroneSmallFast01Minigun
+        DronesMinMax: [ 5, 7 ]
+        Faction: Warlord
+       # CenterX: 5
+        POINameAsPositionRef: WarlordDroneBase
+        Radius: 6000
+
+      - Name: DroneSmallFast01Minigun
+        DronesMinMax: [ 5, 7 ]
+        Faction: Warlord
+        CenterX: 0
+        Radius: 3000
+
+
+
+       # === KRIEL === 
+
+      - Name: DroneSmallFast01Rocket
+        DronesMinMax: [ 5, 7 ]
+        Faction: Kriel
+       # CenterX: 5
+        POINameAsPositionRef: KrielDroneBase
+        Radius: 6000
+
+      - Name: DroneSmallFast01Minigun
+        DronesMinMax: [ 5, 7 ]
+        Faction: Kriel
+        CenterX: 0
+        Radius: 3000
+
+
+          # Farr
+
+          # ARC
+
+
+       # === Pirates === 
+
+
+      - Name: DroneSmallPiratesCannon
+        DronesMinMax: [ 5, 7 ]
+        Faction: Pirates
+       # CenterX: 5
+        POINameAsPositionRef: PiratesDroneBase
+        Radius: 6000
+
+      - Name: DroneSmallFast01Minigun
+        DronesMinMax: [ 5, 7 ]
+        Faction: Pirates
+        CenterX: 0
+        Radius: 3000
+
+
+
+# ==========================================================================================================================
+# ====  CREATURE DEFINITIONS
+# ==========================================================================================================================
+
+
+
+## === SAFE ZONES ===========================================================================================
+## ==========================================================================================================
+
+SpawnRateZones:
+
+
+   - SpawnAt: [START]  # (Just a marker here )
+     Radius: 1000
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0.0
+     RateMultiplyerEdge: 1.0
+     AffectEnemies: true
+     Color: "0.0, 1.0, 0.0, 0.7" 
+
+
+
+## === ( Markers ) ==========================================================================================
+## ==========================================================================================================
+
+SpawnZones:
+
+
+     # ====================
+     # MARKER ZONES
+     # (To easily find important POI in the SSG  - - has no other function. 
+     # Please keep these active.)
+     # ====================
+
+   - SpawnAt: [SignalMarker01]  # Marker - Red
+     Radius: 530   # ((Set this to the range of the rocket turrets))
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 0.0, 0.3"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+   - SpawnAt: [SignalMarker01]  # Marker - Red
+     Radius: 50   # (Smaller area to see POI better in SSG)
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+   - SpawnAt: [SignalMarker01, SignalMarker02, SignalMarker03, SignalMarker04]  # Marker - White (small)
+     Radius: 110
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 1.0, 0.8"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+   - SpawnAt: [TS_Metal_Waypoint]  # Marker
+     Radius: 900   # (Set this range to the extent of the 'safe zone')
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 0.0, 0.0, 0.3"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+   - SpawnAt: [DroneBaseT3, TS_Metal_Waypoint]  # Marker - Yellow
+     Radius: 500
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+   - SpawnAt: [DroneBaseT3,TS_Metal_Waypoint]  # Marker
+     Radius: 900
+     RadiusRandom: 0
+     RateMultiplyerCenter: 0
+     RateMultiplyerEdge: 0
+     Color: "1.0, 1.0, 0.0, 1.0"
+     Entities:
+       - Names: [CyborgsDamagedHerd]
+         Biomes: [Any]
+         Amount: 0
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+   # ========== End of markers ==========
+
+
+## === RESOURCE-BOUND CREATURES =============================================================================
+## ==========================================================================================================
+
+
+     # ===== Resource spawns 
+
+     # 'Guardians' =========
+   - SpawnAt: [Artifacts]
+     Radius: 150
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.6
+     Color: "1.0, 0, 1.0, 1.0"
+     Entities:
+       - Names: [AlienBugs02]
+         Biomes: [Any]
+         Amount: 400
+         Period: Always
+         DelayMinMax: [15, 25]
+       - Names: [AlienAssassinGreysInfected]
+         Biomes: [Any]
+         Amount: 200
+         Period: Always
+         DelayMinMax: [15, 25]
+
+
+   - SpawnAt: [ DamagedHV]
+     # BiomesExcluded: [ LowMountains, Mountains ]
+     Radius: 120
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 1.0
+     Color: "0.7, 0.0, 0.0, 0.7"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [AlienAssassinGreysInfected]
+         Biomes: [Any]
+         Amount: 2000
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+   - SpawnAt: [ AbandonedPOI]
+     BiomesExcluded: [ LowMountains, Mountains ]
+     Radius: 200
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.5
+     Color: "0.7, 0.0, 0.0, 0.7"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [AlienBugs02]
+         Biomes: [Any]
+         Amount: 200
+         Period: Always
+         DelayMinMax: [15, 25]
+       - Names: [AlienAssassinGreysInfected]
+         Biomes: [Any]
+         Amount: 200
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+   - SpawnAt: [ CrashedShip, Ruins]
+     BiomesExcluded: [ LowMountains, Mountains ]
+     Radius: 200
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.5
+     Color: "0.7, 0.0, 0.0, 0.7"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [AlienBugs02]
+         Biomes: [Any]
+         Amount: 50
+         Period: Always
+         DelayMinMax: [15, 25]
+       - Names: [AlienAssassinGreysInfected]
+         Biomes: [Any]
+         Amount: 50
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+
+## === POI-BOUND CREATURES ==================================================================================
+## ==========================================================================================================
+
+
+    # Polaris ===========
+   - SpawnAt: [PolarisIndustrialMain, CivilSettlementSnow, PolarisLogisticsAux, PolarisLogisticsMain, PolarisMiningMain, PolarisIndustrialAux, TS_Planet, CivilMain, FarrTradingT2]
+     BiomesExcluded: [ Pole, PoleEdge, PoleEdge_1, Mountains, Mountains_1, HighMountains, HighMountains_1, GlacierSnow, SnowCap]
+     Radius: 100 
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.4
+     Color: "0.0, 0.0, 1.0, 1.0"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [AssaultCyborgs]
+         Biomes: [Any]
+         Amount: 400
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+       # - Names: [AlienCivilians1]
+         # Biomes: [Any]
+         # Amount: 50
+         # Period: Always
+         # DelayMinMax: [-1, -1]
+
+
+   - SpawnAt: [PolarisIndustrialMain, CivilMain, FarrTradingT2]
+     BiomesExcluded: [ Pole, PoleEdge, PoleEdge_1, Mountains, Mountains_1, HighMountains, HighMountains_1, GlacierSnow, SnowCap]
+     Radius: 500  # Scouts
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.4
+     Color: "0.0, 0.0, 1.0, 1.0"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [AssaultCyborgs]
+         Biomes: [Any]
+         Amount: 100
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+
+    # Zirax ===========
+
+     # ... Checking the perimeter
+   - SpawnAt: [DroneBaseT1, ZiraxDroneBase, RadosMain, RadosAuxT1, RadosBunker]
+     BiomesExcluded: [ Pole, PoleEdge, PoleEdge_1, Mountains, Mountains_1, HighMountains, HighMountains_1, GlacierSnow, SnowCap]
+     Radius: 300
+     RadiusRandom: 100
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.6
+     Color: "1.0, 0.0, 0.0, 1.0"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+       - Names: [ZiraxRocketPatrol, ZiraxMechanoidPatrol, ZiraxMechanoidPatrol, ZiraxMechanoidPatrol, ZiraxMechanoidPatrol]
+         Biomes: [Any]
+         Amount: 80
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+
+
+     # .... Scouting the territory
+   - SpawnAt: [DroneBaseT1, ZiraxDroneBase, RadosMain]
+     BiomesExcluded: [ Pole, PoleEdge, PoleEdge_1, Mountains, Mountains_1, HighMountains, HighMountains_1, GlacierSnow, SnowCap]
+     Radius: 1500
+     RadiusRandom: 0
+     RateMultiplyerCenter: 1.0
+     RateMultiplyerEdge: 0.8
+     Color: "1.0, 0.0, 0.0, 1.0"
+     SpawnOnlyIfPoiIsAlien: true
+     Entities:
+         # Everywhere
+       - Names: [ZiraxMinigunPatrol, ZiraxMechanoidPatrol, ZiraxMechanoidPatrol, ZiraxMechanoidPatrol, ZiraxMechanoidPatrol]
+         Biomes: [Any]
+         Amount: 40
+         Period: Always
+         DelayMinMax: [-1, -1]
+
+
+
+## === FREE CREATURES =======================================================================================
+## ==========================================================================================================
+
+
+CreatureSpawning:
+
+    # 'Food poor' world: No real terrain spawns (Except for some infected maybe)
+
+
+    # (Keeping one empty entry for legacy compatibility reasons)
+    - Biomes: [Shore]
+      Entities:
+        - Name: SlimesWhite
+          Period: Always
+          Amount: 0
+          Color: "1, 1, 1"
+          DelayMinMax: [70, 90]
+

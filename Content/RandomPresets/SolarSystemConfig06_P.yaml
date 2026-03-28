@@ -1,0 +1,176 @@
+---
+
+
+# SYSTEM SUMMARY: P Protostar system - 'Infant star'
+# Uncommon at the bulk of the galaxy, spawns usually in clusters.
+
+# Low light, lots small molten playfields, lots of asteroid fields placed as a ring
+# Resource rich. One of the places where to find the old Lava playfields.
+
+# Not good place to live, but a great place to become rich and/or powerful.
+# Sought-after (and fought-over) by standard factions.
+
+
+
+
+
+GenerationParams:
+
+  MapScale: 1.0
+  SolarSystemSqueezeMinMax: [0.005, 0.01]
+  OneWayWarpProb: 0
+  UniqueStarterPlanet: false
+
+
+
+
+  PlanetCountProbs:
+# ======================================================================================================================================================== PlanetCounts
+
+
+      # (Careful, gas giants may have a lot of playfields, adding to generation times! 0-5 pf each)
+# ------------------------------- Gas Giants ----------------------------------------------------------------- Count ---------------------------------------- Gas 
+     - '0 : 0.3,   1 : 0.5,  2 : 0.2,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'            #  1 - Gas Young
+
+
+# ------------------------------- Planet Playfields ---------------------------------------------------------- Count ---------------------------------------- Planet
+
+                                                                                                             # -- Inner fully molten -------------------------
+     - '0 : 0.05,   1 : 0.70,  2 : 0.2,  3 : 0.05,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  1 - LavaOcean
+                                                                                                                  # (HabHot is used for asteroid ring)
+
+                                                                                                             # -- Half molten & asteroid ring ---------------- ('Habitable' zones)
+     - '0 : 0.5,   1 : 0.4,  2 : 0.1,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  3 - Lava
+
+                                                                                                             # -- Solidified outer worlds --------------------
+     - '0 : 0.35,  1 : 0.6,  2 : 0.05, 3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                 #  7 - BarrenCooled
+
+
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------
+# ------------------------------- Sector POIs ----------------------------------------------------------------- Count --------------------------------------  POI
+
+
+# -------------------------------- Asteroids ------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Main
+     - '0 : 0.05,  1 : 0.1,  2 : 0.1,  3 : 0.1,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.00,  8 : 0.0'                             # 1 - Asteroid Fields - Spawn everywhere except Silent Quarter
+     - '0 : 0.00,  1 : 0.0,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.1,  7 : 0.2,  8 : 0.7'                              # 1 - Ring Asteroids - Spawn everywhere except Silent Quarter
+
+
+# ------------------------------------------------------------------------------------------------- LGC
+     - '0 : 0.6,    1 : 0.1,  2 : 0.1,  3 : 0.2,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.00,  8 : 0.0'                            # 1 - Extra Asteroid Fields - Uninfected (Silent Quarter).
+     - '0 : 0.35,   1 : 0.2,  2 : 0.3,  3 : 0.1,  4 : 0.05, 5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                             # 2 - Asteroid Fields - Legacy infected (Silent Quarter)
+
+
+
+# -------------------------------- Stations -------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Unaffiliated
+     - '0 : 0.65,   1 : 0.35,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                            # 1 - Trading Stations (very few)
+# ------------------------------------------------------------------------------------------------- Prenn
+     - '0 : 0.1,   1 : 0.8,  2 : 0.1,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 2 - Trading Stations (lots)
+# ------------------------------------------------------------------------------------------------- Polaris / Arkenian
+     - '0 : 0.3,   1 : 0.6,  2 : 0.1,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 3 - Trading Stations (many) - Also in smaller factions
+# ------------------------------------------------------------------------------------------------- Zirax
+     - '0 : 0.5,   1 : 0.5,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 4 - Trading Stations (few)
+# ------------------------------------------------------------------------------------------------- Kriel
+     - '0 : 0.6,   1 : 0.4,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 5 - Trading Stations (very few)
+# ------------------------------------------------------------------------------------------------- Pirate outpost
+     - '0 : 0.8,   1 : 0.2,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 6 - Trading Stations (minimal) - Unclaimed space & Zrx-Krl battlefield.
+# ------------------------------------------------------------------------------------------------- Pirate exploration
+     - '0 : 0.9,   1 : 0.1,  2 : 0.0,  3 : 0.0,  4 : 0.0,  5 : 0.0,  6 : 0.0,  7 : 0.0,  8 : 0.0'                              # 7 - Trading Stations (minimal) - Silent Quarter
+
+
+
+  PlanetLists:           # Each name entry here represents a group of playfields and their group spawn chances. 
+                         # (For the definitions of individual playfields and their spawn chancee: See below, or in SolarSystemConfig_Defines)
+# ======================================================================================================================================================== PlanetLists
+
+
+
+### (( ADD HERE variant playfield with different star colours? ))
+
+# ------------------------------- Gas Giants ----------------------------------------------------------------- List ----------------------------------------
+    - 'JupiterProto:0.55, SaturnProto:0.35, NeptuneProto:0.1'                                                #  1 - Gas Warm/Temp
+
+
+
+# ------------------------------- Planet Playfields ---------------------------------------------------------- List ----------------------------------------
+
+                                                                                                             # -- Inner fully molten -----------------------
+    - 'LavaOcean:1.0'                                                                                                         #  1 - LavaOcean
+                                                                                                                              # (HabHot is used for asteroid ring)
+                                                                                                             # -- Half molten & asteroid ring --------------('Habitable' zones)
+    - 'LavaBombarded:1.0'                                                                                                     #  3 - Lava
+
+                                                                                                             # -- Solidified outer worlds ------------------
+    - 'BarrenCooled:1'                                                                                                        #  7 - Scorched
+                                                                                                                              # (OuterSystem is used for more asteroids)
+
+
+
+
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------
+# ------------------------------- Sector POIs ----------------------------------------------------------------------- List ---------------------------------
+
+
+
+# -------------------------------- Asteroids ------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- 1a General Asteroids
+    - 'SpaceEmptyField_H_O:0.45, AsteroidFieldFew_H_O:0.2, AsteroidField_H-O:0.1, AsteroidFieldRich_H_O:0.1, AsteroidFieldJunkyard_H_O:0.05, AsteroidFieldPirates_H_O:0.1'
+
+# ------------------------------------------------------------------------------------------------- 1b System Ring Asteroids
+    - 'AsteroidFieldFew_Hot:0.7, AsteroidField_Hot:0.15, AsteroidFieldPirates_Hot:0.08, AsteroidFieldRich_Hot:0.02'
+
+
+# ------------------------------------------------------------------------------------------------- 2a Legacy Special
+    - 'SpaceEmptyField_H_O:0.45, AsteroidFieldFew_H_O:0.2, AsteroidField_H-O:0.1, AsteroidFieldRich_H_O:0.075, AsteroidFieldPirates_H_O:0.15'  # Uninfected
+    - 'AsteroidFieldLGCFaction: 1:0'                                                                                       # Infected
+
+# ------------------------------------------------------------------------------------------------- 2b Legacy System Ring Asteroids
+
+
+
+# -------------------------------- Stations -------------------------------------------------------
+# ------------------------------------------------------------------------------------------------- Trading (Farr, None )
+    - 'SpaceTradingStationGeneral:1.0'                                       # 1 Unaffiliated 
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationPrenn:1.0'                                          # 2 Prenn Trading
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationArkenian:1.0'                                      # 3 Polaris / Arkenian
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationZirax:1.0'                                         # 3 Zirax
+# ------------------------------------------------------------------------------------------------- Trading
+    - 'SpaceTradingStationPrenn:1.0'                                         # 5 Kriel Trading
+# ------------------------------------------------------------------------------------------------- Trading (None, Zrx-Krl battlefield)
+    - 'SpaceTradingStationPirates:1.0'                                       # 6 Pirate 'Trading' 
+# ------------------------------------------------------------------------------------------------- Trading (Silent Quarter)
+    - 'SpaceTradingStationPiratesExplore:1.0'                                # 7 Pirate Exploration 
+
+
+
+# ======================================================================================================================================================== "Space POIs" (playfields)
+
+  # (POICountProbs are less flexible. Using PlanetCountProbs instead. See above.)
+  POICountProbs: '0 : 1.00,  1 : 0.00,  2 : 0.00,  3 : 0.00,  4 : 0.00,  5 : 0.00,  6 : 0.00,  7 : 0.00,  8: 0.00'
+  POIs: 'SpaceEmpty: 1'
+
+
+
+# ======================================================================================================================================================== Star arrival playfield
+
+  WarpTargetOrbitTypes:
+
+      - Name: WarpTargetG
+        Color: [0.3, 0.3, 0.3]
+        Distance: [270, 870]
+        HasOrbit: false
+        HasTerrain: false
+        PlayfieldLevel: [1,4]
+        Playfields:
+            - SpaceWarpTarget_G
+
+
+
+
+

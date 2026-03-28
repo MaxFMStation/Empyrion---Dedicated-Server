@@ -1,0 +1,351 @@
+# Description:   
+PlanetType: Nemorta
+PlayfieldType: Planet
+AtmosphereEnabled: True
+Difficulty: 3
+LandClaimZone: Device
+Seed: 259875    
+SpecialEffectsLocal:
+
+-  Name: FireFliesRed
+   Biome: [Water, ShallowWater, Shore]
+   Time: Night
+   MaxHeight: 40
+
+
+-  Name: Grime
+   Biome: [LavaPlains,LavaFolds]
+   Time: Always
+   MaxHeight: 40
+
+-  Name: FireFliesGreenFew
+   Biome: [Plains, Flowers, FlowersEdge, Wadi, DustBowl]
+   Time: Night
+   MaxHeight: 150
+   
+-  Name: Pollen
+   Biome: [Plains, DustBowl, Plantation, Flowers, FlowersEdge, Oasis]
+   Time: Day
+   MaxHeight: 150
+-  Name: FireFliesGreen
+   Biome: [Oasis, Plantation]
+   Time: Night
+   MaxHeight: 150
+
+
+SpecialEffectsGlobal:
+-  Name: Clear
+   Type: Weather
+   Delay: 2
+   Lifetime: 1200
+-  Name: HeatWave
+   Type: Weather
+   InitialDelay: 48
+   Delay: 12
+   Lifetime: 1200
+-  Name: Wind
+   Type: Weather
+   InitialDelay: 20
+   Delay: 8
+   Lifetime: 500
+
+AtmosphereColor: 0.77, 0.57, 0.44
+SkyColor: 0.90, 0.3, 0.3
+SkyHorizonColor: 1, 0.2, 0
+
+AtmosphereParams: [5, 1.5]
+
+LightZenithColor: 0.5,0,0
+LightHorizonColor: 1, 0.5, 0
+NightLightColor: 0.78, 0.78, 1
+
+DayLightIntensity: 1.2  #1.4
+NightLightIntensity: 0.3
+
+
+SunFlare: EnvironmentalEffects/SunFlareRed
+
+AtmosphereFog: 0.35
+FogColor: 0.46, 0.2, 0.19
+FogCloudIntensity: 0.8
+
+GroundFogIntensity: 0.05
+GroundFogHeight: 60
+CloudsDensity: 0.1
+
+CloudsSharpness: 0.05
+CloudsBrightness: 0.7
+CloudsOpacity: 0.3
+
+CloudsZenithColor: 0.85, 0.36, 0.20
+CloudsHorizonColor: 0.2, 0.04, 0.03
+CloudsNightZenithColor: 0.03, 0.012, 0.012
+CloudsNightHorizonColor: 0.03, 0.012, 0.012
+
+WindSpeed: 3
+
+PvP: True
+
+RandomResources:
+#T0
+#Carbon: Poor/Medium
+-  Name: CarbonResource
+ #  Biome: [LavaPlains, Dunes]
+   IsScalingCount: True
+   CountMinMax: [3, 4]
+   SizeMinMax: [2, 6]
+   DepthMinMax: [5, 15]
+   DroneProb: 0.2
+#T1:
+-  Name: IronResource
+   Biome: [LavaPlains, Dunes]
+   IsScalingCount: True
+   CountMinMax: [2, 3]
+   SizeMinMax: [5, 7]
+   DepthMinMax: [5, 15]
+   DroneProb: 0.2
+-  Name: SiliconResource
+   Biome: [Dunes]
+   IsScalingCount: True
+   CountMinMax: [2, 3]
+   SizeMinMax: [4, 9]
+   DepthMinMax: [0, 1]
+   DroneProb: 0.1
+   MaxDroneCount: 1
+#T2:
+-  Name: NeodymiumResource
+   Biome: [Mountains, LowMountains, LowMountains_1]
+   IsScalingCount: True
+   CountMinMax: [4, 6]
+   SizeMinMax: [7, 9]
+   DepthMinMax: [10, 15]
+   DroneProb: 0.8
+   MaxDroneCount: 4
+#T3
+-  Name: SathiumResource
+   Biome: [CausticPlateau, CausticPlateau]
+   IsScalingCount: True
+   CountMinMax: [3, 6]
+   SizeMinMax: [3, 6]
+   DepthMinMax: [15, 20]
+   DroneProb: 0.8
+   MaxDroneCount: 4
+-  Name: ErestrumResource
+   Biome: [Volcano]
+   IsScalingCount: True
+   IsImportant: False
+   CountMinMax: [0, 2]
+   SizeMinMax: [4, 7]
+   DepthMinMax: [7, 12]
+   DroneProb: 0.6
+   MaxDroneCount: 5
+AsteroidResources:
+-  Name: IronResource
+   Threshold: 0.2
+   Amount: 0.2
+-  Name: CobaltResource
+   Threshold: 0.2
+   Amount: 0.2
+-  Name: SathiumResource
+   Threshold: 0.2
+   Amount: 0.2
+-  Name: NeodymiumResource
+   Threshold: 0.2
+   Amount: 0.2
+-  Name: PentaxidResource
+   Threshold: 0.2
+   Amount: 0.2
+   
+POIs:
+    Random:
+        - GroupName: TNVOIDAnchor                   
+          Faction: Alien  
+          NoShieldReload: True
+       #   IsCommandCenter: True
+       #   DroneBaseSetup: DroneBaseSetup
+     #     Biome: [ Plateau, LowMountains, LowMountains_1, Mountains, LavaField ]
+          IsImportant: True
+          CountMinMax: [ 1 ]
+          DroneProb: 1.0
+          DronesMinMax: [ 3, 5 ]
+          ReserveCount: 5
+        #  SpawnResource: ["IronResource:0-1"]
+       #   SpawnResourceRange: [150,400]
+          Properties:
+            - Key: RegenAfter
+              Value: 720
+ 
+
+        - GroupName: ProgenitorArtifacts
+          Faction: Progenitor  
+      #    BiomesExcluded: [ Plains]
+          CountMinMax: [ 10, 16 ]
+          IsScalingCount: True
+          Properties:  
+            - Key: Music
+              Value: Encryptor  
+            - Key: RegenAfter
+              Value: 720 
+
+    FixedPlayerStart:
+        - Mode: Debug
+          Armor: ArmorLight
+          Pos: [ -596, 104, -1063 ]
+          RotY: 125
+
+### Drones
+DroneBaseSetup:  
+
+DroneSpawning: 
+
+SpawnZones:
+-  SpawnAt: [ErestrumResource, PentaxidResource]
+   Radius: 500
+   RadiusRandom: 50
+   RateMultiplyerCenter: 1
+   RateMultiplyerEdge: 1
+   Entities:
+   -  Names: [AlienAssassinGreysInfected]
+      Biomes: [CausticPlateau]
+      Amount: 300
+      Period: Day
+      DelayMinMax: [20, 24]
+   -  Names: [AlienBugs03]
+      Biomes: [CausticPlateau, CausticMountains, Volcano]
+      Amount: 300
+      Period: Day
+      DelayMinMax: [20, 25]
+
+
+-  SpawnAt: [TNVOIDAnchor]
+   Radius: 10000
+   RadiusRandom: 50
+   RateMultiplyerCenter: 1
+   RateMultiplyerEdge: 1
+   Entities:
+   -  Names: [Ntys]
+      Biomes: [Mountains]
+      Amount: 10
+      Period: Always
+      DelayMinMax: [20, 24]
+   -  Names: [ZiraxRipperDogPatrol]
+      Biomes: [LowMountains_2, Mountains]
+      Amount: 8
+      Period: Always
+      DelayMinMax: [20, 24]
+
+   -  Names: [Ntys]
+      Biomes: [LowMountains_2]
+      Amount: 10
+      Period: Night
+      DelayMinMax: [20, 24]
+
+
+
+
+
+CreatureSpawning:
+-  Biomes: [CausticMountains, Volcano, CausticPlateau]
+   Entities:
+   -  Name: Overseers
+      Period: Night
+      Amount: 20
+      DelayMinMax: [20, 24]
+   -  Name: AlienBugs03
+      Period: Always
+      Amount: 20
+      DelayMinMax: [20, 24]
+   -  Name: GolemsDesert
+      Period: Night
+      Amount: 10
+      DelayMinMax: [20, 24]
+   -  Name: Otyughs
+      Period: Always
+      Amount: 12
+      DelayMinMax: [20, 24]
+-  Biomes: [Dunes, LavaPlains, Plains, Plateau, DustBowl]
+   Entities:
+   -  Name: Otyughs
+      Period: Night
+      Amount: 6
+      DelayMinMax: [20, 24]
+   -  Name: WormsDesertLarge
+      Period: Always
+      Amount: 5
+      DelayMinMax: [20, 24]
+   -  Name: RaptorHerd
+      Period: Day
+      Amount: 30
+      DelayMinMax: [20, 24]
+   -  Name: Spinosauruses
+      Period: Night
+      Amount: 6
+      DelayMinMax: [20, 24]
+   -  Name: AlienBugs03
+      Period: Always
+      Amount: 10
+      DelayMinMax: [20, 24]
+   -  Name: WormDesertHerd
+      Period: Always
+      Amount: 10
+      DelayMinMax: [20, 24]
+-  Biomes: [Plantation, FlowersEdge, Flowers]
+   Entities:
+   -  Name: MegalonopsesBrown
+      Period: Day
+      Amount: 10
+      DelayMinMax: [20, 24]
+   -  Name: AlienBugs01
+      Period: Day
+      Amount: 10
+      DelayMinMax: [20, 24]
+   -  Name: Creepys
+      Period: Night
+      Amount: 10
+      DelayMinMax: [20, 24]
+-  Biomes: [Shore, Oasis]
+   Entities:
+   -  Name: AlienBugs01
+      Period: Day
+      Amount: 10
+      DelayMinMax: [20, 24]
+   -  Name: MegalonopsesBrown
+      Period: Night
+      Amount: 10
+      DelayMinMax: [20, 24]
+   -  Name: Creepys
+      Period: Night
+      Amount: 10
+      DelayMinMax: [20, 24]
+-  Biomes: [LowMountains_2]
+   Entities:
+   # -  Name: RipperDogs
+      # Period: Always
+      # Amount: 8
+      # DelayMinMax: [20, 24]
+   -  Name: AlienAssassinsInfectedHerd
+      Period: Night
+      Amount: 10
+      DelayMinMax: [20, 24]
+-  Biomes: [Wadi]
+   Entities:
+   -  Name: AlienBugs02
+      Period: Always
+      Amount: 10
+      DelayMinMax: [20, 24]
+-  Biomes: [LargeCrater]
+   Entities:
+   -  Name: Otyughs
+      Period: Night
+      Amount: 12
+      DelayMinMax: [20, 24]
+   -  Name: AlienBugs01
+      Period: Always
+      Amount: 12
+      DelayMinMax: [20, 24]
+-  Biomes: [Mountains]
+   Entities:
+   -  Name: AlienAssassinsInfectedHerd
+      Period: Always
+      Amount: 10
+      DelayMinMax: [20, 24]
